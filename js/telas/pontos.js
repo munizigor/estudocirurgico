@@ -98,19 +98,21 @@ function telaPonto(raiz, rota, app) {
   const assunto = cat.assunto(ponto.assuntoId);
   const tentativas = cat.tentativasDoPonto(ponto.id);
   const outros = app.caderno.diario.pontos.filter((x) => !x.apagadoEm && !x.fundidoEm && x.id !== ponto.id && !x.exemplo);
-  const resumo = !p ? "Sem tentativas."
-    : [
-      `${plural(p.tentativas, "tentativa", "tentativas")} desde ${br(p.primeiraData)}.`,
-      p.voltarTeoria ? "Dois erros seguidos: reveja a teoria." : p.proxima ? `Próxima revisão em ${br(p.proxima)}.` : "",
-      p.situacao === "resolvido" ? `Alta em ${br(p.resolvidoEm)}.` : "",
-      p.reincidencias ? `O erro já voltou ${p.reincidencias === 1 ? "uma vez" : p.reincidencias + " vezes"}.` : "",
-      p.causaPendente ? "Há registro antigo sem causa." : "",
-    ].filter(Boolean).join(" ");
+  // O estado do assunto em etiquetas curtas, como nos cartões da tela de hoje. Os dados vêm do cálculo.
+  const etiquetas = !p ? [] : [
+    pill(p.situacao, SITUACOES[p.situacao]),
+    p.voltarTeoria ? pill("ec", "Voltar à teoria") : p.proxima ? pill("neutra", `Revisão ${brCurta(p.proxima)}`) : "",
+    p.situacao === "resolvido" ? pill("ac", `Alta ${brCurta(p.resolvidoEm)}`) : "",
+    p.reincidencias ? pill("ed", p.reincidencias === 1 ? "Erro voltou" : `Erro voltou ${p.reincidencias} vezes`) : "",
+    p.causaPendente ? pill("tratar", "Sem causa") : "",
+    pill("neutra", plural(p.tentativas, "tentativa", "tentativas")),
+  ].filter(Boolean);
 
   raiz.innerHTML = `<div class="pilha"><h1 tabindex="-1">${esc(ponto.nome)}</h1>
-      <div class="linha">${p ? pill(p.situacao, SITUACOES[p.situacao]) : ""}</div>
-      <p id="resumo-ponto">${resumo}</p>
-      <div class="linha">${p ? `<a class="botao pri" href="${link("revisar", ponto.id)}">Revisar</a>` : ""}${p && p.situacao === "tratar" ? `<a class="botao" href="${link("tratar", ponto.id)}">Anotar a mudança</a>` : ""}${p && p.voltarTeoria ? `<button type="button" data-acao="teoria">Revi a teoria</button>` : ""}</div></div>
+      <div class="linha" id="resumo-ponto">${etiquetas.join("")}</div>
+      <div class="linha">${!p ? "" : p.voltarTeoria
+        ? `<button type="button" class="pri" data-acao="teoria">Revi a teoria</button><a class="botao" href="${link("revisar", ponto.id)}">Revisar</a>`
+        : `${p.situacao === "tratar" ? `<a class="botao pri" href="${link("tratar", ponto.id)}">Anotar a mudança</a>` : ""}<a class="botao${p.situacao === "tratar" ? "" : " pri"}" href="${link("revisar", ponto.id)}">Revisar</a>`}</div></div>
     <section class="bloco"><h2>Histórico</h2><div class="pilha" id="historico">
       ${tentativas.length ? tentativas.map((t) => {
         const cod = app.nucleo.leitura(t);

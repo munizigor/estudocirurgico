@@ -1,12 +1,13 @@
 // Tela "Mais": prova e rotina, edital, cópia entre aparelhos, estado do armazenamento e ajuda.
 
-import { $, esc, plural, novoId, hojeISO, mostrarErros, RECURSOS } from "./base.js";
+import { $, esc, pill, plural, novoId, hojeISO, mostrarErros, RECURSOS } from "./base.js";
 
 const TIPOS = [["certoErrado", "Certo ou errado"], ["multipla5", "Múltipla escolha com cinco alternativas"], ["multipla4", "Múltipla escolha com quatro alternativas"]];
+// O estado do armazenamento numa etiqueta. A explicação longa fica na tela Como usar e no aviso da tela de hoje.
 const ARMAZENAMENTO = {
-  protegido: "Guardado, e o navegador confirmou que não apaga sozinho.",
-  comum: "Guardado neste navegador, que pode apagar os dados depois de um tempo sem uso (no iPhone, sete dias). Guarde uma cópia toda semana.",
-  indisponivel: "Este navegador não deixou guardar. O diário vale só com esta página aberta.",
+  protegido: ["ac", "Protegido"],
+  comum: ["acomp", "Pode ser apagado se ficar sem uso"],
+  indisponivel: ["ec", "Não está sendo guardado"],
 };
 
 function textoDoLembrete(l) {
@@ -29,7 +30,7 @@ function telaMenu(raiz, rota, app) {
       <a href="#mais/ajuda"><b>Como usar</b></a>
     </nav>
     <section class="bloco"><h2>Armazenamento</h2>
-      <p id="estado-armazenamento">${app.semBanco && app.caderno.armazenamento !== "indisponivel" ? "Este navegador guarda só as questões avulsas. Sessões, simulados e a prova escolhida se perdem ao fechar a página." : ARMAZENAMENTO[app.caderno.armazenamento]}</p>
+      <div class="linha" id="estado-armazenamento">${app.semBanco && app.caderno.armazenamento !== "indisponivel" ? pill("acomp", "Guardado só em parte") : pill(...ARMAZENAMENTO[app.caderno.armazenamento])}<a href="#mais/copia">Guardar cópia</a></div>
       <p><a href="../">Página do curso</a></p>
     </section>`;
 
