@@ -1,7 +1,7 @@
 // Tela do dia: o que fazer hoje, em listas separadas e na ordem do método.
 // Primeiro o que falta tratar, depois a teoria, depois a revisão com questão (com teto) e só então as questões novas.
 
-import { $, esc, br, brCurta, diaDaSemana, plural, link, pill, LEITURAS, SITUACOES } from "./base.js";
+import { $, esc, brCurta, plural, link, pill, SITUACOES } from "./base.js";
 
 const iPhone = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 const naTelaInicial = () => navigator.standalone === true || (globalThis.matchMedia && matchMedia("(display-mode: standalone)").matches);
@@ -34,17 +34,17 @@ export function avisos(app) {
   return saida.join("");
 }
 
-function textoDoMotivo(m) {
-  if (m.principal === "erro-com-certeza") return "Erro com certeza na última tentativa.";
-  if (m.principal === "reincidencia") return `O erro já voltou ${m.reincidencias === 1 ? "uma vez" : m.reincidencias + " vezes"}.`;
-  if (m.principal === "atraso") return `Atrasada há ${plural(m.atrasoDias, "dia", "dias")}.`;
-  return "Vence hoje.";
+// Na lista de revisão, a etiqueta do cartão diz por que o ponto está ali (o motivo vem do núcleo).
+function etiquetaDoMotivo(m) {
+  if (m.principal === "erro-com-certeza") return pill("ec", "Erro com certeza");
+  if (m.principal === "reincidencia") return pill("ed", m.reincidencias === 1 ? "Erro voltou" : `Erro voltou ${m.reincidencias} vezes`);
+  if (m.principal === "atraso") return pill("tratar", `Atrasada ${plural(m.atrasoDias, "dia", "dias")}`);
+  return pill("neutra", "Vence hoje");
 }
 
-function cartaoDoPonto(app, p, corpo, acoes) {
+function cartaoDoPonto(app, p, corpo, acoes, etiqueta = pill(p.situacao, SITUACOES[p.situacao])) {
   return `<article class="cartao" data-ponto="${esc(p.pontoId)}">
-    <div class="topo"><b>${esc(p.nome)}</b>${pill(p.situacao, SITUACOES[p.situacao])}</div>
-    <p class="apoio">${esc(app.cat.onde(p.disciplinaId, p.assuntoId))}</p>
+    <div class="topo"><b>${esc(p.nome)}</b>${etiqueta}</div>
     ${corpo}
     <div class="linha">${acoes}</div>
   </article>`;
@@ -62,14 +62,9 @@ function emLotes(lista, chave, desenharItem, nome) {
 function desenharHoje(raiz, app) {
   const h = app.calc.hoje;
   const cat = app.cat;
-  const prova = cat.concurso.dataProva;
   const partes = [];
 
-  let cabecalho = `${diaDaSemana(app.hoje)}, ${br(app.hoje)}.`;
-  if (h.retaFinal.diasParaProva !== null && h.retaFinal.diasParaProva >= 0) {
-    cabecalho += h.retaFinal.diasParaProva === 0 ? " A prova é hoje." : ` ${h.retaFinal.diasParaProva === 1 ? "Falta 1 dia" : `Faltam ${h.retaFinal.diasParaProva} dias`} para a prova.`;
-  }
-  partes.push(`<div class="pilha"><h1 tabindex="-1">Hoje</h1><p class="apoio">${cabecalho}</p></div>`);
+  partes.push(`<h1 tabindex="-1">Hoje</h1>`);
   partes.push(avisos(app));
 
   if (app.decisao && app.decisao.assuntoId && cat.assunto(app.decisao.assuntoId)) {
@@ -77,8 +72,7 @@ function desenharHoje(raiz, app) {
   }
 
   if (h.retaFinal.ativa) {
-    partes.push(`<section class="bloco" id="s-reta"><h2>Revisão geral antes da prova</h2>
-      <p class="apoio">${plural(h.retaFinal.itens.length, "ponto", "pontos")}, com as suas anotações.</p>
+    partes.push(`<section class="bloco" id="s-reta"><h2>Revisão geral antes da prova (${h.retaFinal.itens.length})</h2>
       <div class="linha"><a class="botao" href="#retafinal">Abrir</a></div></section>`);
   }
 
@@ -86,44 +80,36 @@ function desenharHoje(raiz, app) {
   if (nTratar) {
     partes.push(`<section class="bloco" id="s-tratar"><h2>Tratar (${nTratar})</h2>
       ${emLotes(h.tratar.sessoes, "sessoes", (s) => `<article class="cartao" data-sessao="${esc(s.sessaoId)}">
-        <div class="topo"><b>Sessão de ${brCurta(s.data)}, ${esc(cat.nomeDaDisciplina(s.disciplinaId))}</b>${pill("tratar", "Falta detalhar")}</div>
-        <p class="apoio">${s.faltamDetalhar === 1 ? "Falta detalhar 1 questão" : `Faltam detalhar ${s.faltamDetalhar} questões`} das ${s.total}.</p>
+        <div class="topo"><b>Sessão de ${brCurta(s.data)}, ${esc(cat.nomeDaDisciplina(s.disciplinaId))}</b>${pill("tratar", s.faltamDetalhar === 1 ? "Falta 1" : `Faltam ${s.faltamDetalhar}`)}</div>
         <div class="linha"><a class="botao pri" href="${link("detalhar", s.sessaoId)}">Detalhar</a></div></article>`, ["sessão", "sessões"])}
       ${emLotes(h.tratar.pontos, "tratar", (p) => cartaoDoPonto(app, p,
-        `<p class="apoio">${LEITURAS[p.ultimaLeitura]} em ${brCurta(p.ultimaData)}. Falta anotar a mudança no material.</p>`,
+        "",
         `<a class="botao pri" href="${link("tratar", p.pontoId)}">Anotar a mudança</a>`), ["ponto", "pontos"])}
     </section>`);
   }
 
   if (h.voltarTeoria.length) {
     partes.push(`<section class="bloco" id="s-teoria"><h2>Voltar à teoria (${h.voltarTeoria.length})</h2>
-      <p class="apoio">Dois erros seguidos. Estude antes da próxima questão.</p>
       ${emLotes(h.voltarTeoria, "teoria", (p) => cartaoDoPonto(app, p,
-        p.teoriaRevisoes > 0 ? `<p class="apoio">Teoria já revista ${p.teoriaRevisoes === 1 ? "uma vez" : p.teoriaRevisoes + " vezes"}, e o erro voltou. Refaça o diagnóstico.</p>` : "",
+        p.teoriaRevisoes > 0 ? `<div>${pill("tratar", "Refazer o diagnóstico")}</div>` : "",
         `<button type="button" class="pri" data-acao="teoria" data-id="${esc(p.pontoId)}">Revi a teoria</button><a class="botao" href="${link("ponto", p.pontoId)}">Ver o ponto</a>`), ["ponto", "pontos"])}
     </section>`);
   }
 
   const r = h.revisar;
-  const resumoDoTeto = `${r.feitasHoje} de ${r.teto} feitas hoje. Use uma questão diferente em cada ponto.`;
   partes.push(`<section class="bloco" id="s-revisar"><h2>Revisar (${r.itens.length})</h2>
-    <p class="apoio" id="resumo-teto">${resumoDoTeto}</p>
-    ${r.itens.length ? r.itens.map((p) => cartaoDoPonto(app, p,
-      `<p class="apoio">${textoDoMotivo(p.motivo)}</p>`,
-      `<a class="botao pri" href="${link("revisar", p.pontoId)}">Revisar</a>`)).join("")
+    ${r.itens.length ? r.itens.map((p) => cartaoDoPonto(app, p, "",
+      `<a class="botao pri" href="${link("revisar", p.pontoId)}">Revisar</a>`, etiquetaDoMotivo(p.motivo))).join("")
       : `<p class="vazio">${r.foraDoTeto ? "Teto de hoje cumprido." : "Nenhuma revisão para hoje."}</p>`}
-    ${r.foraDoTeto ? `<p class="apoio" id="fora-do-teto">${r.foraDoTeto === 1 ? "Mais 1 ponto vencido fica" : `Mais ${r.foraDoTeto} pontos vencidos ficam`} para depois, pelo teto. <a href="#mais/concurso">Mudar o teto</a></p>` : ""}
   </section>`);
 
   const t = h.testar.itens;
   const itemDeTeste = (x) => `<article class="cartao">
     <div class="topo"><b>${esc(cat.nomeDoAssunto(x.assuntoId))}</b>${pill("neutra", x.tipo === "nunca" ? "Nunca testado" : "Frio")}</div>
-    <p class="apoio">${esc(cat.nomeDaDisciplina(x.disciplinaId))}${x.tipo === "nunca" ? "" : `. Última questão há ${x.diasSemQuestao} dias`}.</p>
     <div class="linha"><a class="botao" href="#registrar?d=${encodeURIComponent(x.disciplinaId)}&a=${encodeURIComponent(x.assuntoId)}">Registrar sessão</a></div></article>`;
   partes.push(`<section class="bloco" id="s-testar"><h2>Questões novas</h2>
-    ${t.length ? `<p class="apoio">${plural(t.length, "assunto", "assuntos")} sem questão nos últimos 30 dias, por peso na prova.</p>
-      ${t.slice(0, 3).map(itemDeTeste).join("")}
-      ${t.length > 3 ? `<details><summary>Ver mais assuntos</summary><div class="pilha">${t.slice(3, 40).map(itemDeTeste).join("")}${t.length > 40 ? `<p class="apoio">E mais ${t.length - 40}.</p>` : ""}</div></details>` : ""}`
+    ${t.length ? `${t.slice(0, 3).map(itemDeTeste).join("")}
+      ${t.length > 3 ? `<details><summary>Ver mais assuntos</summary><div class="pilha">${t.slice(3, 40).map(itemDeTeste).join("")}</div></details>` : ""}`
       : `<p class="vazio">Todos os assuntos têm questão recente.</p>`}
     <div class="linha"><a class="botao pri" href="#registrar">Registrar sessão</a></div>
   </section>`);
@@ -155,22 +141,17 @@ function desenharHoje(raiz, app) {
   });
 }
 
-const MOTIVOS_DA_RETA = { "erro-com-certeza": "Teve erro com certeza", reincidencia: "erro voltou", "nao-resolvido": "não resolvido" };
-
 function desenharRetaFinal(raiz, app) {
   const ativa = app.calc.hoje.retaFinal;
   const reta = ativa.ativa ? ativa : app.nucleo.calcularRetaFinal(app.caderno.diario, app.hoje, { concursoId: app.caderno.concursoAtivo });
   const limite = 60;
-  raiz.innerHTML = `<div class="pilha"><h1 tabindex="-1">Revisão geral</h1>
-    <p class="apoio">${reta.diasParaProva === null ? "Sem data de prova informada." : reta.diasParaProva < 0 ? "A data da prova já passou." : reta.diasParaProva === 0 ? "A prova é hoje." : `${reta.diasParaProva === 1 ? "Falta 1 dia" : `Faltam ${reta.diasParaProva} dias`} para a prova.`}
-    Pontos que já deram trabalho, por peso na prova. Releia as anotações.</p></div>
+  raiz.innerHTML = `<div class="pilha"><h1 tabindex="-1">Revisão geral</h1></div>
     ${reta.itens.length ? reta.itens.slice(0, limite).map((p) => {
       const notas = p.anotacoes;
       return `<article class="cartao"><div class="topo"><b>${esc(p.nome)}</b>${pill(p.situacao, SITUACOES[p.situacao])}</div>
-        <p class="apoio">${esc(app.cat.onde(p.disciplinaId, p.assuntoId))}. ${p.motivos.map((m) => MOTIVOS_DA_RETA[m]).join(", ")}.</p>
-        ${notas.length ? `<ul>${notas.map((n) => `<li><span class="data">${brCurta(n.data)}</span> ${esc(n.texto)}</li>`).join("")}</ul>` : `<p class="apoio">Sem anotação.</p>`}
+        ${notas.length ? `<ul>${notas.map((n) => `<li><span class="data">${brCurta(n.data)}</span> ${esc(n.texto)}</li>`).join("")}</ul>` : ""}
         <div class="linha"><a class="botao" href="${link("ponto", p.pontoId)}">Ver o ponto</a></div></article>`;
-    }).join("") + (reta.itens.length > limite ? `<p class="apoio">E mais ${reta.itens.length - limite} pontos.</p>` : "")
+    }).join("") 
       : `<p class="vazio">Nenhum ponto por enquanto.</p>`}
     <p><a href="#hoje">Voltar</a></p>`;
 }

@@ -77,15 +77,6 @@ export function pill(codigo, texto) {
 export function porcento(p) {
   return !p || p.valor === null ? "Sem questões" : Math.round(p.valor * 100) + "%";
 }
-// As ressalvas que o cálculo manda junto com o percentual.
-export function ressalvas(p) {
-  const r = [];
-  if (!p || p.valor === null) return r;
-  if (p.amostraPequena) r.push("Menos de 10 questões: sem conclusão.");
-  if (p.incompleto) r.push("Há sessão a detalhar, e ela conta como erro.");
-  return r;
-}
-
 // Grupo de opções de escolha única, em botões grandes.
 export function grupoOps(nome, opcoes, marcado = "") {
   return opcoes.map((o) => {

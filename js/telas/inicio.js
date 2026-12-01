@@ -42,10 +42,10 @@ function telaInicio(raiz, rota, app) {
   const antigos = app.calc.aClassificar.filter((p) => !(app.cat.ponto(p.pontoId) || {}).exemplo).length;
 
   raiz.innerHTML = `<div class="pilha"><h1 tabindex="-1">${outra ? "Outra prova" : "Escolha a sua prova"}</h1>
-      ${outra ? "" : `<p class="apoio">O diário fica só neste aparelho, sem conta.</p>`}</div>
+</div>
     ${!outra && tentativas ? `<p class="aviso bom" id="veio-da-v1">O seu diário veio inteiro: ${plural(tentativas, "questão", "questões")} em ${plural(antigos, "ponto", "pontos")}. Depois da prova, você classifica os pontos.</p>` : ""}
     <form id="form" class="pilha" novalidate autocomplete="off">
-      <fieldset><legend>Prova</legend><div class="pilha" id="modelos"><p class="apoio">Carregando.</p></div>
+      <fieldset><legend>Prova</legend><div class="pilha" id="modelos"></div>
         <label class="caixa-marcar"><input type="radio" name="prova" value="__manual"><span>Outra prova (informo as disciplinas)</span></label>
       </fieldset>
       <div id="manual" class="pilha oculto">
@@ -60,14 +60,14 @@ function telaInicio(raiz, rota, app) {
       <div id="erros" aria-live="assertive"></div>
       <div class="linha"><button class="pri" type="submit" id="salvar">${outra ? "Acrescentar" : "Começar"}</button>${outra ? `<a href="#mais/concurso">Cancelar</a>` : ""}</div>
     </form>
-    ${outra ? "" : `<p class="apoio"><a href="#mais/copia">Trazer cópia de outro aparelho</a> · <a href="#mais/ajuda">Como usar</a></p>`}`;
+    ${outra ? "" : `<p class="linha"><a href="#mais/copia">Trazer cópia de outro aparelho</a><a href="#mais/ajuda">Como usar</a></p>`}`;
 
   const form = $("#form", raiz);
   const alternar = () => $("#manual", raiz).classList.toggle("oculto", (form.querySelector('input[name="prova"]:checked') || {}).value !== "__manual");
   form.addEventListener("change", alternar);
   app.caderno.modelosDisponiveis().then((modelos) => {
     if (!raiz.isConnected) return;
-    $("#modelos", raiz).innerHTML = modelos.map((m, i) => `<label class="caixa-marcar"><input type="radio" name="prova" value="${esc(m.id)}"${i === 0 && modelos.length === 1 ? " checked" : ""}><span><b>${esc(m.nome)}</b><br><span class="apoio">Edital pronto. ${esc(m.banca)}.</span></span></label>`).join("");
+    $("#modelos", raiz).innerHTML = modelos.map((m, i) => `<label class="caixa-marcar"><input type="radio" name="prova" value="${esc(m.id)}"${i === 0 && modelos.length === 1 ? " checked" : ""}><span><b>${esc(m.nome)}</b></span></label>`).join("");
     alternar();
   }).catch(() => {
     if (raiz.isConnected) $("#modelos", raiz).innerHTML = `<p class="aviso alerta">A lista de editais não carregou. Recarregue a página ou informe as disciplinas.</p>`;
@@ -128,8 +128,7 @@ function telaClassificar(raiz, rota, app) {
   const lote = todos.slice(0, 20);
   const opcoesAss = (disciplinaId) => `<option value="">Escolha o assunto</option>${cat.assuntosDe(disciplinaId).map((a) => `<option value="${esc(a.id)}">${esc(cat.nomeDoAssunto(a.id))}</option>`).join("")}${disciplinaId ? `<option value="__novo">Criar assunto novo</option>` : ""}`;
 
-  raiz.innerHTML = `<div class="pilha"><h1 tabindex="-1">Classificar pontos</h1>
-      <p class="apoio" id="faltam">${todos.length === 1 ? "Falta 1 ponto" : `Faltam ${todos.length} pontos`}. Dá para continuar depois.</p></div>
+  raiz.innerHTML = `<div class="pilha"><h1 tabindex="-1" id="faltam">Classificar pontos (${todos.length})</h1></div>
     ${lote.map((p, i) => `<form class="cartao" data-ponto="${esc(p.pontoId)}" novalidate>
       <div class="topo"><b>${esc(p.nome)}</b><span class="data">${plural(contagem.get(p.pontoId) || 0, "tentativa", "tentativas")}</span></div>
       <div class="campo"><label for="c-disc-${i}">Disciplina</label><select id="c-disc-${i}" data-c="disc"><option value="">Escolha a disciplina</option>${cat.disciplinas.map((x) => `<option value="${esc(x.id)}"${x.id === p.disciplinaSugeridaId ? " selected" : ""}>${esc(x.nome)}</option>`).join("")}</select></div>

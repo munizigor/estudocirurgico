@@ -42,19 +42,15 @@ function telaSessao(raiz, rota, app) {
   const disciplinaId = editando ? editando.disciplinaId : rota.q.get("d") || preferida;
   const assuntoId = editando ? editando.assuntoId || "" : rota.q.get("a") || "";
   const titulo = editando ? "Corrigir sessão" : medicao ? "Medição" : "Sessão de questões";
-  const intro = medicao
-    ? "30 questões do seu concurso. Registre uma sessão por disciplina."
-    : "";
 
   raiz.innerHTML = `${editando ? "" : abas(medicao ? "medicao" : "sessao")}
-    <div class="pilha"><h1 tabindex="-1">${titulo}</h1>${intro ? `<p class="apoio">${intro}</p>` : ""}</div>
+    <div class="pilha"><h1 tabindex="-1">${titulo}</h1></div>
     <form id="form" class="pilha" novalidate autocomplete="off">
       ${camposDeAssunto(cat, { disciplinaId, assuntoId, opcional: true })}
       <div class="dupla">
         <div class="campo"><label for="f-total">Questões feitas</label><input type="number" inputmode="numeric" min="1" step="1" id="f-total" value="${editando ? editando.total : ""}"${disciplinaId ? " data-foco" : ""}></div>
         <div class="campo"><label for="f-ac">Acertos com certeza</label><input type="number" inputmode="numeric" min="0" step="1" id="f-ac" value="${editando ? editando.acertosCerteza : ""}"></div>
       </div>
-      <p class="apoio" id="resto" aria-live="polite"></p>
       <details${editando ? " open" : ""}><summary>Dia e tempo</summary><div class="pilha">
         <div class="campo"><label for="f-data">Dia</label><input type="date" id="f-data" value="${editando ? editando.data : app.hoje}" max="${app.hoje}"></div>
         <div class="campo"><label for="f-tempo">Minutos (opcional)</label><input type="number" inputmode="numeric" min="0" class="curto" id="f-tempo" value="${editando && editando.tempoMinutos != null ? editando.tempoMinutos : ""}"></div>
@@ -67,15 +63,6 @@ function telaSessao(raiz, rota, app) {
   ligarAssunto(raiz, app);
   const total = $("#f-total", raiz);
   const ac = $("#f-ac", raiz);
-  const resto = () => {
-    const t = inteiro(total.value), a = inteiro(ac.value);
-    $("#resto", raiz).textContent = Number.isInteger(t) && Number.isInteger(a) && a >= 0 && a <= t
-      ? (t - a === 0 ? "Nada para detalhar." : `${t - a === 1 ? "Sobra 1 questão" : `Sobram ${t - a} questões`} para detalhar.`)
-      : "";
-  };
-  total.addEventListener("input", resto);
-  ac.addEventListener("input", resto);
-  resto();
   if (medicao && !editando) mostrarMedicao(raiz, app);
 
   $("#form", raiz).addEventListener("submit", async (ev) => {
@@ -126,10 +113,10 @@ function telaSessao(raiz, rota, app) {
 function mostrarMedicao(raiz, app) {
   const m = app.calc.indicadores.medicao;
   if (!m.primeira) return;
-  const linha = (x) => `<div class="num"><span>${br(x.data)}</span><b>${porcento(x.geral)}</b><span>acerto com certeza em ${plural(x.geral.questoes, "questão", "questões")}</span></div>`;
+  const linha = (x) => `<div class="num"><span>${br(x.data)}</span><b>${porcento(x.geral)}</b><span>${x.geral.numerador} de ${x.geral.questoes}</span></div>`;
   $("#depois", raiz).innerHTML = `<h2>${m.comparavel ? "Partida e medição mais recente" : "Ponto de partida"}</h2>
     <div class="grade" id="medicoes">${linha(m.primeira)}${m.maisRecente ? linha(m.maisRecente) : ""}</div>
-    <p class="apoio">${m.comparavel ? "" : "Sessões do mesmo dia formam uma medição. "}<a href="#semana">Ver na semana</a></p>`;
+`;
 }
 
 /* ---------- Formulário de uma questão ---------- */
@@ -151,12 +138,11 @@ const AVISOS = {
 function blocoDaCausa(causa, mudanca) {
   return `<div id="bloco-erro" class="pilha oculto">
     <fieldset id="g-causa"><legend>Causa</legend>
-      ${CAUSAS_POR_FAMILIA.map(([familia, causas]) => `<div class="pilha" style="gap:4px"><span class="apoio">${esc(familia)}</span><div class="ops">${grupoOps("causa", causas, causa)}</div></div>`).join("")}
+      ${CAUSAS_POR_FAMILIA.map(([familia, causas]) => `<div class="ops" role="group" aria-label="${esc(familia)}">${grupoOps("causa", causas, causa)}</div>`).join("")}
     </fieldset>
     <p class="aviso oculto" id="prescricao" aria-live="polite"></p>
     <div class="campo"><label for="f-mudanca">O que mudei no material</label>
-      <textarea id="f-mudanca" placeholder="O que marquei, o que é o certo e como reconhecer da próxima vez.">${esc(mudanca)}</textarea>
-      <p class="apoio">Em branco, o ponto fica em falta tratar.</p></div>
+      <textarea id="f-mudanca" placeholder="O que marquei, o que é o certo e como reconhecer da próxima vez.">${esc(mudanca)}</textarea></div>
   </div>`;
 }
 function ligarCausa(raiz) {
@@ -191,7 +177,7 @@ function montarQuestao(raiz, app, cfg) {
 
   const campoDoPonto = `<div class="campo" id="c-ponto"><label for="f-ponto">Ponto do conteúdo</label>
     <input type="text" id="f-ponto" list="lista-pontos" value="${esc(pontoDaEdicao ? pontoDaEdicao.nome : "")}" placeholder="Ex.: penas vedadas na Constituição"${disciplinaId && !t ? " data-foco" : ""}>
-    <datalist id="lista-pontos"></datalist><p class="apoio" id="ponto-existe" aria-live="polite"></p></div>`;
+    <datalist id="lista-pontos"></datalist></div>`;
 
   raiz.innerHTML = `${cfg.cabecalho || ""}
     <div class="pilha"><h1 tabindex="-1">${cfg.titulo}</h1>${cfg.intro || ""}</div>
@@ -206,7 +192,7 @@ function montarQuestao(raiz, app, cfg) {
       <fieldset id="b-memoria" class="${ehMemoria ? "" : "oculto"}"><legend>Acertei sem olhar?</legend><div class="ops" id="g-acertou">${grupoOps("acertou", [["sim", "Acertei"], ["nao", "Errei"]], t && ehMemoria ? (t.acertou ? "sim" : "nao") : "")}</div></fieldset>
       <fieldset><legend>Certeza ou dúvida?</legend><div class="ops" id="g-certeza">${grupoOps("certeza", [["certeza", "Certeza"], ["duvida", "Dúvida"]], t ? t.certeza : "")}</div></fieldset>
       <fieldset id="b-gabarito" class="${ehMemoria ? "oculto" : ""}"><legend>Gabarito</legend><div class="ops" id="g-gabarito">${grupoOps("gabarito", alts, t ? t.gabarito : "")}</div></fieldset>
-      <p id="leitura-viva" aria-live="polite" class="apoio"></p>
+      <p id="leitura-viva" aria-live="polite"></p>
       ${blocoDaCausa(t ? t.causa : "", t ? t.mudanca : "")}
       ${referenciaAVista ? campoReferencia : ""}
       <div id="avisos" class="pilha" aria-live="polite"></div>
@@ -230,10 +216,6 @@ function montarQuestao(raiz, app, cfg) {
     $("#c-assunto", raiz).classList.toggle("oculto", !!achado);
     if (achado) $("#c-assunto-novo", raiz).classList.add("oculto");
     else $("#c-assunto-novo", raiz).classList.toggle("oculto", $("#f-assunto", raiz).value !== "__novo");
-    const assunto = achado ? cat.assunto(achado.assuntoId) : null;
-    $("#ponto-existe", raiz).textContent = achado
-      ? `Ponto já existe${assunto ? " em " + cat.onde(assunto.disciplinaId, assunto.id) : ""}.`
-      : $("#f-ponto", raiz).value.trim() ? "Ponto novo. Escolha o assunto." : "Reuse o nome quando for o mesmo ponto.";
   };
   const sugerirPontos = () => {
     if (pontoFixo) return;
@@ -348,9 +330,6 @@ function telaQuestao(raiz, rota, app) {
   montarQuestao(raiz, app, {
     cabecalho: simulado ? "" : abas("questao"),
     titulo: simulado ? "Erro do simulado" : "Uma questão",
-    intro: simulado
-      ? `<p class="apoio">${esc(simulado.nome || "Simulado")}, ${br(simulado.data)}.</p>`
-      : "",
     origem: simulado ? "simulado" : "estudo",
     simuladoId: simulado ? simulado.id : null,
     dataFixa: simulado ? simulado.data : null,
@@ -418,8 +397,7 @@ function telaRevisar(raiz, rota, app) {
   }
   montarQuestao(raiz, app, {
     titulo: "Revisão",
-    intro: `<div class="cartao"><div class="topo"><b>${esc(ponto.nome)}</b>${pill(p.situacao, SITUACOES[p.situacao])}</div>
-      <p class="apoio">${esc(app.cat.onde(p.disciplinaId, p.assuntoId))}. Última tentativa em ${br(p.ultimaData)}.</p></div>
+    intro: `<div class="cartao"><div class="topo"><b>${esc(ponto.nome)}</b>${pill(p.situacao, SITUACOES[p.situacao])}</div></div>
       ${anotacoesDoPonto(app, ponto.id)}`,
     ponto,
     origem: "revisao",
@@ -463,8 +441,7 @@ function telaTratar(raiz, rota, app) {
   }
   const cod = app.nucleo.leitura(t);
   raiz.innerHTML = `<div class="pilha"><h1 tabindex="-1">Tratar o erro</h1>
-      <div class="cartao"><div class="topo"><b>${esc(p.nome)}</b>${pill(cod, LEITURAS[cod])}</div>
-      <p class="apoio">${esc(app.cat.onde(p.disciplinaId, p.assuntoId))}. ${br(t.data)}${t.modo === "memoria" ? ", de memória" : `: marquei ${esc(t.marquei)}, gabarito ${esc(t.gabarito)}`}.${t.referencia ? " " + esc(t.referencia) + "." : ""}</p></div></div>
+      <div class="cartao"><div class="topo"><b>${esc(p.nome)}</b>${pill(cod, LEITURAS[cod])}</div></div></div>
     <form id="form" class="pilha" novalidate>
       ${blocoDaCausa(t.causa, t.mudanca)}
       <div id="erros" aria-live="assertive"></div>
@@ -491,8 +468,7 @@ function telaTratar(raiz, rota, app) {
 function telaSimulado(raiz, rota, app) {
   const cat = app.cat;
   raiz.innerHTML = `${abas("simulado")}
-    <div class="pilha"><h1 tabindex="-1">Simulado</h1>
-      <p class="apoio">O que sobrar do total conta como em branco. Disciplina sem acertos e erros fica de fora.</p></div>
+    <div class="pilha"><h1 tabindex="-1">Simulado</h1></div>
     <form id="form" class="pilha" novalidate autocomplete="off">
       <div class="campo"><label for="f-nome">Nome (opcional)</label><input type="text" id="f-nome"></div>
       <div class="campo"><label for="f-data">Dia</label><input type="date" id="f-data" value="${app.hoje}" max="${app.hoje}"></div>

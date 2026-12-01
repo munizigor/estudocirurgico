@@ -1,9 +1,16 @@
 // Leitura da semana: os três números do curso com a semana anterior ao lado, as recomendações em texto e a decisão.
 // Os números, as ressalvas e as recomendações vêm do núcleo. O cálculo roda em segundo plano, para a tela não congelar.
 
-import { $, esc, br, brCurta, plural, num, porcento, ressalvas, textoDoTratamento, NOMES_DAS_FAMILIAS } from "./base.js";
+import { $, esc, br, brCurta, plural, num, pill, porcento, textoDoTratamento, NOMES_DAS_FAMILIAS } from "./base.js";
 
-const nota = (p) => ressalvas(p).map((r) => `<p class="apoio nota">${r}</p>`).join("");
+// As ressalvas do cálculo viram etiquetas: amostra pequena não permite conclusão, e sessão a detalhar deixa o número incompleto.
+const nota = (p) => {
+  if (!p || p.valor === null) return "";
+  const e = [];
+  if (p.amostraPequena) e.push(pill("neutra", "Poucas questões"));
+  if (p.incompleto) e.push(pill("tratar", "Há sessão a detalhar"));
+  return e.length ? `<div class="linha nota">${e.join("")}</div>` : "";
+};
 const deQuantas = (p) => (p && p.valor !== null ? `${num(p.numerador)} de ${plural(p.questoes, "questão", "questões")}` : "sem questões");
 
 function cartaoPercentual(titulo, explicacao, bloco) {
@@ -58,17 +65,15 @@ function desenharLeitura(raiz, app, ind, leitura) {
   const cob = ind.coberturaDoEdital;
   const semDados = ind.questoesFeitas.total === 0 && !sims.length;
 
-  raiz.innerHTML = `<div class="pilha"><h1 tabindex="-1">Semana de ${brCurta(s.inicio)} a ${brCurta(s.fim)}</h1>
-      <p class="apoio" id="periodo">Comparada com ${brCurta(s.anteriorInicio)} a ${brCurta(s.anteriorFim)}. A semana em andamento tem ${plural(ind.tendencia.geral[ind.tendencia.geral.length - 1].questoes, "questão", "questões")} e entra no domingo.</p></div>
+  raiz.innerHTML = `<div class="pilha"><h1 tabindex="-1">Semana de ${brCurta(s.inicio)} a ${brCurta(s.fim)}</h1></div>
     ${semDados ? `<p class="aviso">Sem questões registradas ainda.</p>` : ""}
 
     <section class="bloco"><h2>Os três números</h2>
       <div class="tres" id="tres-numeros">
         ${cartaoPercentual("Acerto tendo certeza", "", ind.acertoCerteza.semana)}
-        ${cartaoContagem("Erros que voltam", "em pontos já errados antes", ind.errosQueVoltam.semana)}
-        ${cartaoContagem("Pontos resolvidos", "receberam alta", ind.pontosResolvidosNaSemana.semana)}
+        ${cartaoContagem("Erros que voltam", "nesta semana", ind.errosQueVoltam.semana)}
+        ${cartaoContagem("Pontos resolvidos", "nesta semana", ind.pontosResolvidosNaSemana.semana)}
       </div>
-      ${ind.revisoesAtrasadas.total ? `<p class="apoio">${plural(ind.revisoesAtrasadas.total, "revisão atrasada", "revisões atrasadas")}, a mais antiga desde ${br(ind.revisoesAtrasadas.maisAntiga)}.</p>` : ""}
     </section>
 
     <section class="bloco"><h2>Sugestões</h2>
@@ -82,8 +87,7 @@ function desenharLeitura(raiz, app, ind, leitura) {
           ${pendentes.length ? `<optgroup label="Mais pendências">${pendentes.map((a) => opcao(a.assuntoId)).join("")}</optgroup>` : ""}
           ${cat.disciplinas.map((d) => `<optgroup label="${esc(d.nome)}">${cat.assuntosDe(d.id).map((a) => opcao(a.id)).join("")}</optgroup>`).join("")}
         </select></div>
-        <div class="linha"><button type="submit" class="pri" id="salvar-decisao">Guardar</button><span class="apoio" id="msg-decisao" aria-live="polite">${app.decisao && app.decisao.semana === s.inicio ? `Guardado em ${brCurta(app.decisao.em)}.` : ""}</span></div>
-        <p class="apoio">Para fechar a leitura, <a href="#mais/copia">guarde uma cópia do diário</a>.</p>
+        <div class="linha"><button type="submit" class="pri" id="salvar-decisao">Guardar</button><span id="msg-decisao" aria-live="polite">${app.decisao && app.decisao.semana === s.inicio ? `Guardado em ${brCurta(app.decisao.em)}.` : ""}</span></div>
       </form>
     </section>
 
@@ -92,8 +96,7 @@ function desenharLeitura(raiz, app, ind, leitura) {
           <div class="num"><span>Ponto de partida, ${br(med.primeira.data)}</span><b>${porcento(med.primeira.geral)}</b><span>${deQuantas(med.primeira.geral)}</span></div>
           <div class="num"><span>Mais recente, ${br(med.maisRecente.data)}</span><b>${porcento(med.maisRecente.geral)}</b><span>${deQuantas(med.maisRecente.geral)}</span></div>
         </div>${nota(med.primeira.geral)}${nota(med.maisRecente.geral)}
-        ${med.porDisciplina.length ? `<table><thead><tr><th>Disciplina</th><th class="n">Partida</th><th class="n">Agora</th></tr></thead><tbody>${med.porDisciplina.map((l) => `<tr><td>${esc(cat.nomeDaDisciplina(l.disciplinaId))}</td><td class="n">${porcento(l.primeira)} (${l.primeira.questoes})</td><td class="n">${porcento(l.maisRecente)} (${l.maisRecente.questoes})</td></tr>`).join("")}</tbody></table>
-          <p class="apoio">Entre parênteses, o número de questões. Com poucas, vale só como pista.</p>` : ""}`
+        ${med.porDisciplina.length ? `<table><thead><tr><th>Disciplina</th><th class="n">Partida</th><th class="n">Agora</th></tr></thead><tbody>${med.porDisciplina.map((l) => `<tr><td>${esc(cat.nomeDaDisciplina(l.disciplinaId))}</td><td class="n">${porcento(l.primeira)} (${l.primeira.questoes})</td><td class="n">${porcento(l.maisRecente)} (${l.maisRecente.questoes})</td></tr>`).join("")}</tbody></table>` : ""}`
         : med.primeira ? `<div class="grade" id="medicoes"><div class="num"><span>Ponto de partida, ${br(med.primeira.data)}</span><b>${porcento(med.primeira.geral)}</b><span>${deQuantas(med.primeira.geral)}</span></div></div>`
           : `<p class="vazio">Sem ponto de partida ainda (30 questões do seu concurso).</p>`}
       <div class="linha"><a class="botao" href="#registrar?tipo=medicao">${med.primeira ? "Nova medição" : "Registrar ponto de partida"}</a></div>
@@ -113,10 +116,9 @@ function desenharLeitura(raiz, app, ind, leitura) {
       <details><summary>Causas dos erros (4 semanas)</summary><div class="pilha">
         ${causas.total ? `<h3>Por família</h3>${barras(Object.keys(NOMES_DAS_FAMILIAS).map((f) => [NOMES_DAS_FAMILIAS[f], causas.familias[f] || 0]))}
           <h3>Por causa</h3>${barras(Object.entries(causas.causas))}` : `<p class="vazio">Nenhum erro com causa no período.</p>`}
-        ${ind.causas.semCausa ? `<p class="apoio">${plural(ind.causas.semCausa, "registro antigo", "registros antigos")} sem causa.</p>` : ""}
       </div></details>
       <details><summary>Pendências por disciplina</summary><div class="pilha">
-        <p class="apoio">Falta tratar: ${sit.tratar}. Em acompanhamento: ${sit.acomp}. Resolvidos: ${sit.resolvido}. Voltar à teoria: ${sit.voltarTeoria}.</p>
+        <p>Falta tratar: ${sit.tratar}. Em acompanhamento: ${sit.acomp}. Resolvidos: ${sit.resolvido}. Voltar à teoria: ${sit.voltarTeoria}.</p>
         ${ind.pendenciasPonderadas.disciplinas.length ? `<table><thead><tr><th>Disciplina</th><th class="n">Pontos em aberto</th><th class="n">Peso na prova</th></tr></thead><tbody>${ind.pendenciasPonderadas.disciplinas.map((l) => `<tr><td>${esc(cat.nomeDaDisciplina(l.disciplinaId))}</td><td class="n">${l.pontos}</td><td class="n">${Math.round(l.pesoRelativo * 100)}%</td></tr>`).join("")}</tbody></table>` : `<p class="vazio">Nenhum ponto em aberto.</p>`}
       </div></details>
       <details><summary>Cobertura do edital</summary><div class="pilha">
@@ -130,15 +132,13 @@ function desenharLeitura(raiz, app, ind, leitura) {
           <tr><td>Acertos quando tive certeza</td><td class="n">${porcento(ind.calibracaoDaCerteza.geral)}</td><td class="n">${num(ind.calibracaoDaCerteza.geral.questoes)}</td></tr>
           <tr><td>Acertos quando tive dúvida</td><td class="n">${porcento(ind.aproveitamentoNaDuvida.geral)}</td><td class="n">${num(ind.aproveitamentoNaDuvida.geral.questoes)}</td></tr>
         </tbody></table>
-        <p class="apoio">O acerto total engana na fase de aprendizado.</p>
       </div></details>
       <details><summary>Últimas 12 semanas</summary><div class="pilha">
-        <table><thead><tr><th>Semana de</th><th class="n">Questões</th><th class="n">Acerto tendo certeza</th></tr></thead><tbody>${ind.tendencia.geral.slice().reverse().map((p) => `<tr><td>${brCurta(p.inicio)}${p.parcial ? " (em andamento)" : ""}</td><td class="n">${num(p.questoes)}</td><td class="n">${p.acertoCerteza.valor === null ? "" : porcento(p.acertoCerteza) + (p.acertoCerteza.amostraPequena ? " *" : "")}</td></tr>`).join("")}</tbody></table>
-        <p class="apoio">* Menos de 10 questões.</p>
+        <table><thead><tr><th>Semana de</th><th class="n">Questões</th><th class="n">Acerto tendo certeza</th></tr></thead><tbody>${ind.tendencia.geral.slice().reverse().map((p) => `<tr><td>${brCurta(p.inicio)}${p.parcial ? " (em andamento)" : ""}</td><td class="n">${num(p.questoes)}</td><td class="n">${p.acertoCerteza.valor === null ? "" : porcento(p.acertoCerteza) + (p.acertoCerteza.amostraPequena ? " (poucas)" : "")}</td></tr>`).join("")}</tbody></table>
       </div></details>
       <details${sims.length ? " open" : ""}><summary>Simulados</summary><div class="pilha" id="simulados">
         ${sims.length ? sims.slice().reverse().map((x) => `<div class="cartao"><div class="topo"><b>${esc(x.nome || "Simulado")}</b><span class="data">${br(x.data)}</span></div>
-          <p class="apoio">${x.acertos} acertos, ${x.erros} erros e ${x.brancos} em branco, de ${x.total}.${x.notaLiquida !== x.notaBruta ? ` Nota líquida: ${x.notaLiquida}.` : ""}${x.tempo.usadoMinutos !== null ? ` Tempo: ${x.tempo.usadoMinutos} minutos${x.tempo.limiteMinutos ? ` de ${x.tempo.limiteMinutos}` : ""}.` : ""}</p>
+          <p>${x.acertos} acertos, ${x.erros} erros e ${x.brancos} em branco, de ${x.total}.${x.notaLiquida !== x.notaBruta ? ` Nota líquida: ${x.notaLiquida}.` : ""}${x.tempo.usadoMinutos !== null ? ` Tempo: ${x.tempo.usadoMinutos} minutos${x.tempo.limiteMinutos ? ` de ${x.tempo.limiteMinutos}` : ""}.` : ""}</p>
           <div class="linha"><a class="botao" href="#questao?simulado=${encodeURIComponent(x.simuladoId)}">Registrar erro</a></div></div>`).join("")
           : `<p class="vazio">Nenhum simulado registrado.</p>`}
         <div class="linha"><a class="botao" href="#simulado">Registrar simulado</a></div>
@@ -158,7 +158,7 @@ function desenharLeitura(raiz, app, ind, leitura) {
 }
 
 export function desenhar(raiz, rota, app) {
-  raiz.innerHTML = `<h1 tabindex="-1">Semana</h1><p class="apoio" aria-live="polite">Calculando.</p>`;
+  raiz.innerHTML = `<h1 tabindex="-1">Semana</h1>`;
   const versao = app.caderno.versao;
   app.caderno.calcularEmSegundoPlano(app.hoje, { partes: ["indicadores", "leituraDaSemana"] }).then((r) => {
     if (!raiz.isConnected) return;

@@ -27,17 +27,14 @@ function telaLista(raiz, rota, app) {
     <div class="campo"><label for="filtro">Mostrar</label><select id="filtro">
       <option value="">Todos</option><option value="tratar">Falta tratar</option><option value="acomp">Em acompanhamento</option>
       <option value="resolvido">Resolvidos</option><option value="teoria">Voltar à teoria</option><option value="sem">Sem pendência</option></select></div>
-    <p class="apoio" id="conta" aria-live="polite"></p>
     <div class="pilha" id="lista"></div>
     <div class="linha"><button type="button" id="mais" class="oculto">Mostrar mais</button></div>`;
   const listar = () => {
     const termo = sem($("#busca", raiz).value.trim());
     const filtro = $("#filtro", raiz).value;
     const achados = pontos.filter((p) => (!termo || sem(p.nome).includes(termo)) && (!filtro || (filtro === "teoria" ? p.voltarTeoria : p.situacao === filtro)));
-    $("#conta", raiz).textContent = pontos.length ? `${plural(achados.length, "ponto", "pontos")}.` : "";
     $("#lista", raiz).innerHTML = achados.length ? achados.slice(0, limite).map((p) => `<a class="cartao" href="${link("ponto", p.pontoId)}">
-        <div class="topo"><b>${esc(p.nome)}</b>${pill(p.situacao, SITUACOES[p.situacao])}</div>
-        <p class="apoio">${esc(cat.onde(p.disciplinaId, p.assuntoId))}. ${plural(p.tentativas, "tentativa", "tentativas")}${p.proxima ? `, revisão em ${br(p.proxima)}` : ""}.${p.voltarTeoria ? " Voltar à teoria." : ""}</p></a>`).join("")
+        <div class="topo"><b>${esc(p.nome)}</b>${pill(p.situacao, SITUACOES[p.situacao])}</div></a>`).join("")
       : `<p class="vazio">${pontos.length ? "Nenhum ponto encontrado." : "Sem pontos ainda. Eles nascem quando você detalha um erro."}</p>`;
     $("#mais", raiz).classList.toggle("oculto", achados.length <= limite);
   };
@@ -58,14 +55,14 @@ function telaSessoes(raiz, rota, app) {
     <section class="bloco"><h2>Sessões</h2>
       ${sessoes.length ? sessoes.slice(0, 60).map((s) => {
         const r = app.nucleo.resumoSessao(d, s.id);
-        return `<article class="cartao" data-sessao="${esc(s.id)}"><div class="topo"><b>${brCurta(s.data)}, ${esc(cat.nomeDaDisciplina(s.disciplinaId))}</b>${s.tipo === "medicao" ? pill("neutra", "Medição") : ""}</div>
-          <p class="apoio">${s.assuntoId ? esc(cat.nomeDoAssunto(s.assuntoId)) + ". " : ""}${plural(s.total, "questão", "questões")}, ${plural(s.acertosCerteza, "acerto com certeza", "acertos com certeza")}.${r.incompleta ? ` Faltam detalhar ${r.faltamDetalhar}.` : ""}${r.inconsistente ? " Há mais detalhes do que a sessão comporta." : ""}</p>
+        return `<article class="cartao" data-sessao="${esc(s.id)}"><div class="topo"><b>${brCurta(s.data)}, ${esc(cat.nomeDaDisciplina(s.disciplinaId))}</b>${s.tipo === "medicao" ? pill("neutra", "Medição") : ""}${r.incompleta ? pill("tratar", `Faltam ${r.faltamDetalhar}`) : ""}${r.inconsistente ? pill("ec", "Números não fecham") : ""}</div>
+          <p>${s.acertosCerteza} de ${s.total} com certeza</p>
           <div class="linha">${r.incompleta ? `<a class="botao pri" href="${link("detalhar", s.id)}">Detalhar</a>` : ""}<a class="botao" href="#registrar?editar=${encodeURIComponent(s.id)}">Corrigir</a><button type="button" class="perigo" data-apagar-sessao="${esc(s.id)}">Apagar</button></div></article>`;
-      }).join("") + (sessoes.length > 60 ? `<p class="apoio">As 60 mais recentes.</p>` : "") : `<p class="vazio">Nenhuma sessão.</p>`}
+      }).join("") : `<p class="vazio">Nenhuma sessão.</p>`}
     </section>
     <section class="bloco"><h2>Simulados</h2>
       ${simulados.length ? simulados.map((s) => `<article class="cartao"><div class="topo"><b>${esc(s.nome || "Simulado")}</b><span class="data">${br(s.data)}</span></div>
-        <p class="apoio">${plural((s.disciplinas || []).reduce((n, l) => n + l.total, 0), "questão", "questões")} em ${plural((s.disciplinas || []).length, "disciplina", "disciplinas")}.</p>
+        <p>${plural((s.disciplinas || []).reduce((n, l) => n + l.total, 0), "questão", "questões")}</p>
         <div class="linha"><a class="botao" href="#questao?simulado=${encodeURIComponent(s.id)}">Registrar erro</a><button type="button" class="perigo" data-apagar-simulado="${esc(s.id)}">Apagar</button></div></article>`).join("") : `<p class="vazio">Nenhum simulado.</p>`}
     </section>`;
   raiz.addEventListener("click", async (ev) => {
@@ -111,16 +108,15 @@ function telaPonto(raiz, rota, app) {
     ].filter(Boolean).join(" ");
 
   raiz.innerHTML = `<div class="pilha"><h1 tabindex="-1">${esc(ponto.nome)}</h1>
-      <div class="linha">${p ? pill(p.situacao, SITUACOES[p.situacao]) : ""}<span class="apoio">${esc(assunto ? cat.onde(assunto.disciplinaId, assunto.id) : "")}</span></div>
+      <div class="linha">${p ? pill(p.situacao, SITUACOES[p.situacao]) : ""}</div>
       <p id="resumo-ponto">${resumo}</p>
       <div class="linha">${p ? `<a class="botao pri" href="${link("revisar", ponto.id)}">Revisar</a>` : ""}${p && p.situacao === "tratar" ? `<a class="botao" href="${link("tratar", ponto.id)}">Anotar a mudança</a>` : ""}${p && p.voltarTeoria ? `<button type="button" data-acao="teoria">Revi a teoria</button>` : ""}</div></div>
     <section class="bloco"><h2>Histórico</h2><div class="pilha" id="historico">
       ${tentativas.length ? tentativas.map((t) => {
         const cod = app.nucleo.leitura(t);
         return `<article class="cartao" data-tentativa="${esc(t.id)}"><div class="topo"><span class="data">${br(t.data)}${ORIGENS[t.origem] ? " · " + ORIGENS[t.origem] : t.sessaoId ? " · Sessão" : ""}</span>${pill(cod, LEITURAS[cod])}</div>
-          <p class="apoio">${t.modo === "memoria" ? "De memória." : `Marquei ${esc(t.marquei)}, gabarito ${esc(t.gabarito)}.`}${t.referencia ? " " + esc(t.referencia) : ""}</p>
-          ${cod !== "ac" ? `<p>${t.causa ? `<b>${esc(t.causa)}.</b> ${esc(fraseDaCausa(t.causa))}` : `<span class="apoio">Sem causa.</span>`}</p>` : ""}
-          ${t.mudanca ? `<p>${esc(t.mudanca)}</p>` : cod !== "ac" ? `<p class="apoio">Falta anotar a mudança no material.</p>` : ""}
+          ${cod !== "ac" ? `<p>${t.causa ? `<b>${esc(t.causa)}</b>` : pill("tratar", "Sem causa")}</p>` : ""}
+          ${t.mudanca ? `<p>${esc(t.mudanca)}</p>` : ""}
           <div class="linha"><a class="botao" href="${link("editar", t.id)}">Corrigir</a><button type="button" class="perigo" data-apagar="${esc(t.id)}">Apagar</button></div></article>`;
       }).join("") : `<p class="vazio">Nenhuma tentativa.</p>`}</div>
     </section>
@@ -133,7 +129,6 @@ function telaPonto(raiz, rota, app) {
         <div class="linha"><button type="submit">Mover</button></div></form></details>
       ${outros.length ? `<details><summary>Juntar com outro ponto</summary><form id="form-juntar" class="pilha" novalidate>
         <div class="campo"><label for="f-outro">Outro ponto</label><input type="text" id="f-outro" list="lista-outros" autocomplete="off"><datalist id="lista-outros">${outros.slice(0, 500).map((x) => `<option value="${esc(x.nome)}">`).join("")}</datalist></div>
-        <p class="apoio">As tentativas do outro passam para este. Fica o nome deste.</p>
         <div class="linha"><button type="submit">Juntar</button></div></form></details>` : ""}
       <div id="erros" aria-live="assertive"></div>
     </section>

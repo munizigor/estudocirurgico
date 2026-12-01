@@ -17,25 +17,21 @@ function textoDoLembrete(l) {
 }
 
 function telaMenu(raiz, rota, app) {
-  const l = app.caderno.lembreteDeCopia();
   const aClassificar = app.calc.aClassificar.filter((p) => !(app.cat.ponto(p.pontoId) || {}).exemplo).length;
   raiz.innerHTML = `<div class="pilha"><h1 tabindex="-1">Mais</h1></div>
     <nav class="menu" aria-label="Ajustes">
-      <a href="#mais/copia"><b>Cópia entre aparelhos</b><span class="apoio">${textoDoLembrete(l)}</span></a>
-      <a href="#mais/concurso"><b>Prova e rotina</b><span class="apoio">Data da prova, teto de revisões, meta de questões.</span></a>
-      <a href="#mais/edital"><b>Edital</b><span class="apoio">Disciplinas, assuntos, questões e peso.</span></a>
-      ${aClassificar ? `<a href="#classificar"><b>Classificar pontos antigos</b><span class="apoio">${aClassificar === 1 ? "Falta 1 ponto" : `Faltam ${aClassificar} pontos`}.</span></a>` : ""}
-      <a href="#retafinal"><b>Revisão geral</b><span class="apoio">Pontos que já deram trabalho, com as anotações.</span></a>
-      <a href="#mais/ajuda"><b>Como usar</b><span class="apoio">As seis etapas do método e a rotina.</span></a>
+      <a href="#mais/copia"><b>Cópia entre aparelhos</b></a>
+      <a href="#mais/concurso"><b>Prova e rotina</b></a>
+      <a href="#mais/edital"><b>Edital</b></a>
+      ${aClassificar ? `<a href="#classificar"><b>Classificar pontos antigos (${aClassificar})</b></a>` : ""}
+      <a href="#retafinal"><b>Revisão geral</b></a>
+      <a href="#mais/ajuda"><b>Como usar</b></a>
     </nav>
     <section class="bloco"><h2>Armazenamento</h2>
       <p id="estado-armazenamento">${app.semBanco && app.caderno.armazenamento !== "indisponivel" ? "Este navegador guarda só as questões avulsas. Sessões, simulados e a prova escolhida se perdem ao fechar a página." : ARMAZENAMENTO[app.caderno.armazenamento]}</p>
-      <p class="apoio">Só neste aparelho, sem conta e sem servidor. <span id="espaco"></span></p>
-      <p class="apoio"><a href="../">Página do curso</a></p>
+      <p><a href="../">Página do curso</a></p>
     </section>`;
-  app.caderno.espaco().then((e) => {
-    if (e && e.usado != null && raiz.isConnected) $("#espaco", raiz).textContent = `Ocupa ${(e.usado / 1048576).toFixed(1).replace(".", ",")} MB.`;
-  });
+
 }
 
 function telaConcurso(raiz, rota, app) {
@@ -46,8 +42,7 @@ function telaConcurso(raiz, rota, app) {
     <form id="form" class="pilha" novalidate autocomplete="off">
       <div class="campo"><label for="f-nome">Nome da prova</label><input type="text" id="f-nome" value="${esc(c.nome)}"></div>
       <div class="campo"><label for="f-banca">Banca</label><input type="text" id="f-banca" value="${esc(c.banca)}"></div>
-      <div class="campo"><label for="f-prova">Data da prova</label><input type="date" id="f-prova" value="${esc(c.dataProva || "")}">
-        <p class="apoio">A revisão geral abre 21 dias antes.</p></div>
+      <div class="campo"><label for="f-prova">Data da prova</label><input type="date" id="f-prova" value="${esc(c.dataProva || "")}"></div>
       <div class="campo"><label for="f-teto">Teto de revisões por dia</label><input type="number" inputmode="numeric" min="0" class="curto" id="f-teto" value="${c.tetoRevisoesDia ?? ""}" placeholder="15"></div>
       <div class="campo"><label for="f-meta">Meta de questões por dia (opcional)</label><input type="number" inputmode="numeric" min="0" class="curto" id="f-meta" value="${c.metaQuestoesDia ?? ""}"></div>
       <div class="campo"><label for="f-tipo">Tipo de questão</label><select id="f-tipo">${TIPOS.map(([v, t]) => `<option value="${v}"${v === c.tipoQuestao ? " selected" : ""}>${t}</option>`).join("")}</select></div>
@@ -83,8 +78,7 @@ function telaConcurso(raiz, rota, app) {
 function telaEdital(raiz, rota, app) {
   const cat = app.cat;
   const aberta = rota.q.get("d");
-  raiz.innerHTML = `<div class="pilha"><h1 tabindex="-1">Edital</h1>
-      <p class="apoio">Questões e peso definem quanto a disciplina pesa nas listas.</p></div>
+  raiz.innerHTML = `<div class="pilha"><h1 tabindex="-1">Edital</h1></div>
     ${cat.disciplinas.map((x, i) => {
       const assuntos = cat.assuntosDe(x.id);
       return `<details data-disc="${esc(x.id)}"${x.id === aberta ? " open" : ""}><summary>${esc(x.nome)}</summary><div class="pilha">
@@ -161,7 +155,6 @@ function telaCopia(raiz, rota, app) {
   } catch (e) { /* fica como dentro de quadro */ }
 
   raiz.innerHTML = `<div class="pilha"><h1 tabindex="-1">Cópia do diário</h1>
-      <p class="apoio">Um arquivo com tudo o que você registrou, para guardar ou levar a outro aparelho.</p>
       <p id="estado-copia" class="aviso">${textoDoLembrete(c.lembreteDeCopia())}</p></div>
     <section class="bloco"><h2>Enviar deste aparelho</h2>
       <div class="linha">
@@ -177,7 +170,6 @@ function telaCopia(raiz, rota, app) {
       <details><summary>Colar o texto da cópia</summary><div class="pilha">
         <div class="campo"><label for="imp">Texto da cópia</label><textarea id="imp" class="mono"></textarea></div>
         <div class="linha"><button type="button" id="importar">Trazer</button></div></div></details>
-      <p class="apoio">Os diários são juntados registro por registro, e vale a edição mais recente.</p>
       <p id="msg-imp" aria-live="polite"></p>
       <div class="linha"><button type="button" id="desfazer" class="oculto">Desfazer a última importação</button></div>
     </section>

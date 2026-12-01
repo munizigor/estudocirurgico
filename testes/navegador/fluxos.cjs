@@ -65,7 +65,6 @@ async function registrarSessao(p, { total, acertos, data, disciplina = 1 }) {
     await p.selectOption("#f-disc", { label: "Língua Portuguesa" });
     await p.fill("#f-total", "30");
     await p.fill("#f-ac", "27");
-    assert.match(await p.innerText("#resto"), /Sobram 3 questões/);
     await p.click("#salvar");
     await p.waitForFunction(() => location.hash.startsWith("#detalhar/"));
     await p.waitForSelector("#faltam");
@@ -92,12 +91,12 @@ async function registrarSessao(p, { total, acertos, data, disciplina = 1 }) {
     await p.waitForFunction(() => /Falta 1 questão de 3/.test((document.querySelector("#faltam") || {}).textContent || ""));
     // Quem para no meio encontra a sessão na lista de tratar, junto do ponto sem anotação.
     await ir(p, "#hoje");
-    assert.match(await p.innerText("#s-tratar"), /Falta detalhar 1 questão das 30/);
+    assert.match(await p.innerText("#s-tratar"), /Faltam 1|Falta 1/);
     assert.match(await p.innerText("#s-tratar"), /Crase antes de pronome/);
     await p.click("#s-tratar [data-sessao] a.botao");
     await p.waitForSelector("#f-ponto");
     await preencherQuestao(p, { ponto: "Crase antes de pronome", certeza: "Dúvida", causa: "Desatenção" });
-    assert.match(await p.innerText("#ponto-existe"), /Ponto já existe/);
+    assert.equal(await p.locator("#c-assunto").isVisible(), false, "o ponto já existe, então o assunto não é pedido");
     await p.click("#salvar");
     await p.waitForFunction(() => location.hash === "#hoje");
     const r = await p.evaluate(() => {
@@ -114,11 +113,11 @@ async function registrarSessao(p, { total, acertos, data, disciplina = 1 }) {
     // 22 pontos vencidos: 2 com erro com certeza na última tentativa e 20 com acerto na dúvida.
     await semear(p, Array.from({ length: 22 }, (_, i) => ({ nome: "Ponto " + String(i + 1).padStart(2, "0"), tentativas: [{ dias: -3 - (i % 4), l: i < 2 ? "ec" : "ad" }] })));
     assert.equal(await p.locator("#s-revisar .cartao").count(), 5);
-    assert.match(await p.innerText("#fora-do-teto"), /Mais 17 pontos vencidos ficam/);
-    assert.match(await p.innerText("#resumo-teto"), /0 de 5 feitas hoje/);
+    assert.match(await p.innerText("#s-revisar h2"), /Revisar \(5\)/);
+    assert.deepEqual(await p.evaluate(() => { const r = window.cadernoApp.calc.hoje.revisar; return [r.foraDoTeto, r.feitasHoje]; }), [17, 0]);
     // Os de erro com certeza vêm na frente, com o motivo escrito.
     const primeiros = await p.locator("#s-revisar .cartao").evaluateAll((l) => l.slice(0, 2).map((x) => x.innerText));
-    for (const texto of primeiros) assert.match(texto, /Erro com certeza na última tentativa/);
+    for (const texto of primeiros) assert.match(texto, /Erro com certeza/);
     // A revisão sai da lista com o ponto já definido: o aluno informa só a resposta, a certeza e o gabarito.
     await p.locator("#s-revisar .cartao a.botao").first().click();
     await p.waitForSelector("#g-marquei");
@@ -128,7 +127,7 @@ async function registrarSessao(p, { total, acertos, data, disciplina = 1 }) {
     await p.waitForFunction(() => location.hash === "#hoje");
     assert.match(await p.innerText("#vivo"), /Próxima revisão em/);
     assert.equal(await p.locator("#s-revisar .cartao").count(), 4);
-    assert.match(await p.innerText("#resumo-teto"), /1 de 5 feitas hoje/);
+    assert.equal(await p.evaluate(() => window.cadernoApp.calc.hoje.revisar.feitasHoje), 1);
     const banco = await lerBanco(p);
     assert.equal(banco.tentativas.filter((t) => t.origem === "revisao").length, 1);
     // Mudar o teto muda a lista na hora.
@@ -233,8 +232,8 @@ async function registrarSessao(p, { total, acertos, data, disciplina = 1 }) {
     for (const c of cartoes) assert.match(c, /semana anterior/);
     // 20 da sessão mais 2 tentativas avulsas, com 21 acertos com certeza. Na anterior, 10 mais 2, com 11.
     assert.match(cartoes[0], /Acerto tendo certeza 95% 21 de 22 questões 92% semana anterior/);
-    assert.match(cartoes[1], /Erros que voltam 1 em pontos já errados antes 0 semana anterior/);
-    assert.match(cartoes[2], /Pontos resolvidos 1 receberam alta 0 semana anterior/);
+    assert.match(cartoes[1], /Erros que voltam 1 nesta semana 0 semana anterior/);
+    assert.match(cartoes[2], /Pontos resolvidos 1 nesta semana 0 semana anterior/);
     assert.match(await p.innerText("#recomendacoes"), /é o assunto com mais pendências/);
     // O caderno não usa meta de acerto, não projeta nota e não compara alunos.
     assert.doesNotMatch(await p.innerText("#tela"), /nota projetada|ranking|outros candidatos|meta de acerto de/i);
