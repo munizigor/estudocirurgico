@@ -392,6 +392,57 @@ async function registrarSessao(p, { total, acertos, data, disciplina = 1 }) {
     await ctx.close();
   });
 
+  await caso("o número no ícone acompanha a lista de hoje, e a previsão fica no banco para o service worker ler com o caderno fechado", async () => {
+    const ctx = await navegador.newContext({ ...CELULAR });
+    // O número no ícone é anotado aqui, em vez de ir para o sistema.
+    await ctx.addInitScript(() => {
+      window.__selo = [];
+      navigator.setAppBadge = (n) => { window.__selo.push(n); return Promise.resolve(); };
+      navigator.clearAppBadge = () => { window.__selo.push(0); return Promise.resolve(); };
+    });
+    const p = await novaPagina(ctx, base);
+    await escolherProva(p, { teto: 5 });
+    await semear(p, Array.from({ length: 9 }, (_, i) => ({ nome: "Ponto " + (i + 1), tentativas: [{ dias: i < 7 ? -3 : 2 - i, l: "ad" }] })));
+    const naTela = Number(await p.innerText("#conta-hoje"));
+    assert.ok(naTela > 0, "a tela de hoje deveria ter pendências");
+    await p.waitForFunction((n) => window.__selo.at(-1) === n, naTela);
+    // A previsão chega ao banco um instante depois e começa no número de hoje.
+    const previsaoNoBanco = () => p.evaluate(async () => {
+      const b = await new Promise((r) => { const q = indexedDB.open("qr-caderno"); q.onsuccess = () => r(q.result); });
+      const v = await new Promise((r) => { const g = b.transaction("meta").objectStore("meta").get("previsao"); g.onsuccess = () => r(g.result && g.result.valor); });
+      b.close();
+      return JSON.stringify(v) === JSON.stringify(window.cadernoApp.calc.previsao);
+    });
+    for (let i = 0; i < 40 && !(await previsaoNoBanco()); i++) await p.waitForTimeout(50);
+    assert.ok(await previsaoNoBanco(), "a previsão deveria estar no banco");
+    const previsao = await p.evaluate(() => window.cadernoApp.calc.previsao);
+    assert.equal(previsao.contas[0], naTela);
+    assert.equal(previsao.contas.length, 14);
+    // O service worker lê a mesma previsão e põe o mesmo número no ícone, mas só depois que o caderno abriu instalado.
+    await p.evaluate(() => navigator.serviceWorker.ready);
+    const sw = ctx.serviceWorkers()[0] || (await ctx.waitForEvent("serviceworker"));
+    const seloDoServiceWorker = () => sw.evaluate(async () => {
+      const anotados = [];
+      Object.defineProperty(self.navigator, "setAppBadge", { value: (n) => { anotados.push(n); return Promise.resolve(); }, configurable: true });
+      Object.defineProperty(self.navigator, "clearAppBadge", { value: () => { anotados.push(0); return Promise.resolve(); }, configurable: true });
+      await atualizarSelo();
+      return anotados;
+    });
+    assert.deepEqual(await seloDoServiceWorker(), []);
+    await p.evaluate(() => window.cadernoApp.caderno.guardarMeta("instalado", true));
+    const doServiceWorker = await seloDoServiceWorker();
+    assert.deepEqual(doServiceWorker, [naTela]);
+    // Sem pendências, o número some.
+    await p.evaluate(async () => {
+      const c = window.cadernoApp.caderno;
+      for (const t of c.diario.tentativas.filter((x) => !x.apagadoEm)) await c.apagar("tentativas", t.id);
+    });
+    await ir(p, "#hoje");
+    await p.waitForFunction(() => window.__selo.at(-1) === 0);
+    assert.deepEqual(p.erros, []);
+    await ctx.close();
+  });
+
   await caso("no celular, os alvos de toque têm pelo menos 44 px, a tela não rola de lado e o foco vai para o título", async () => {
     const { ctx, p } = await abrirComProva(navegador, base);
     await semear(p, [{ nome: "Ponto de teste", tentativas: [{ dias: -2, l: "ec" }] }]);

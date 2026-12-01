@@ -2,7 +2,7 @@
 // O contexto é montado uma vez e usado por todas as partes, e por isso este é o caminho mais barato para a interface.
 
 import { criarContexto } from "./contexto.js";
-import { calcularHoje } from "./fila.js";
+import { calcularHoje, calcularPrevisao } from "./fila.js";
 import { prepararBase, calcularIndicadores } from "./indicadores.js";
 import { calcularCausaDominante, calcularLeituraDaSemana } from "./prescricao.js";
 import { pontosAClassificar } from "./migracao.js";
@@ -13,13 +13,15 @@ export function calcularTudo(diario, hoje, opcoes = {}) {
   const base = prepararBase(ctx, opcoes);
   const indicadores = calcularIndicadores(diario, hoje, { ...opcoes, ctx, base });
   const causaDominante = calcularCausaDominante(ctx);
+  const calculoDeHoje = calcularHoje(diario, hoje, { ...opcoes, ctx });
   return {
-    hoje: calcularHoje(diario, hoje, { ...opcoes, ctx }),
+    hoje: calculoDeHoje,
     indicadores,
     causaDominante,
     leituraDaSemana: calcularLeituraDaSemana(ctx, indicadores, causaDominante),
     pontos: ctx.pontos.map((p) => publico(p)),
     aClassificar: pontosAClassificar(diario),
+    previsao: calcularPrevisao(diario, hoje, { ...opcoes, ctx, calculoDeHoje }),
   };
 }
 
@@ -53,6 +55,7 @@ export function calcularPorDemanda(diario, hoje, opcoes = {}) {
     leituraDaSemana: memo("leituraDaSemana", () => calcularLeituraDaSemana(contexto(), partes.indicadores(), partes.causaDominante())),
     pontos: memo("pontos", () => contexto().pontos.map((p) => publico(p))),
     aClassificar: memo("aClassificar", () => pontosAClassificar(diario)),
+    previsao: memo("previsao", () => calcularPrevisao(diario, hoje, { ...opcoes, ctx: contexto(), calculoDeHoje: partes.hoje() })),
   };
   const resultado = {};
   for (const nome of Object.keys(partes)) Object.defineProperty(resultado, nome, { enumerable: true, get: partes[nome] });

@@ -22,7 +22,7 @@ export {
   novaTentativa, novaSessao, novoConcurso, novaDisciplina, novoAssunto, novoPonto, novoSimulado,
 } from "./registro.js";
 export { fundirPontos, moverPonto, moverAssunto, registrarTeoriaRevista, criarConcursoDoModelo, validarModelo, criarEntidade, atualizarEntidade, apagarNoDiario } from "./edicao.js";
-export { calcularHoje, calcularRetaFinal } from "./fila.js";
+export { calcularHoje, calcularRetaFinal, calcularPrevisao, contarPendentes, DIAS_DE_PREVISAO } from "./fila.js";
 export { calcularIndicadores, referenciaSemanal } from "./indicadores.js";
 export { PRESCRICOES, prescricaoDaCausa, calcularCausaDominante, calcularLeituraDaSemana } from "./prescricao.js";
 export { calcularTudo, calcularPorDemanda } from "./tudo.js";

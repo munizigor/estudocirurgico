@@ -134,16 +134,50 @@ function atualizarMoldura() {
   $("#prova").textContent = cat.temProva ? cat.concurso.nome : "";
   let pendentes = 0;
   if (cat.temProva) {
-    const h = app.calc.hoje;
-    pendentes = h.tratar.pontos.length + h.tratar.sessoes.length + h.voltarTeoria.length + h.revisar.itens.length;
+    pendentes = nucleo.contarPendentes(app.calc.hoje);
   }
   $("#conta-hoje").textContent = pendentes ? String(pendentes) : "";
+  atualizarSelo(cat.temProva, pendentes);
   const lembrete = app.caderno.lembreteDeCopia();
   $("#conta-mais").textContent = lembrete.atrasada ? "cópia" : "";
   for (const a of $$("nav.pe a")) {
     if (a.dataset.t === ABAS[telaAtual]) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
   }
+}
+
+function abertoInstalado() {
+  try {
+    return matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  } catch (e) {
+    return false;
+  }
+}
+
+// O número no ícone do app instalado. Com o caderno aberto, ele acompanha a lista de hoje.
+// A previsão dos próximos dias fica guardada no banco, para o service worker acertar o número com o caderno fechado.
+let ultimaPrevisao = "";
+let relogioDaPrevisao = 0;
+
+function atualizarSelo(temProva, pendentes) {
+  const nav = globalThis.navigator;
+  try {
+    if (nav && nav.setAppBadge) (pendentes ? nav.setAppBadge(pendentes) : nav.clearAppBadge()).catch(() => {});
+  } catch (e) { /* o navegador não mostra número no ícone */ }
+  // A previsão é calculada fora do caminho da tela, um instante depois, e só é regravada quando muda.
+  clearTimeout(relogioDaPrevisao);
+  relogioDaPrevisao = setTimeout(() => {
+    let previsao = null;
+    try {
+      previsao = temProva ? app.calc.previsao : null;
+    } catch (e) {
+      return;
+    }
+    const texto = JSON.stringify(previsao);
+    if (texto === ultimaPrevisao) return;
+    ultimaPrevisao = texto;
+    app.caderno.guardarMeta("previsao", previsao).catch(() => {});
+  }, 300);
 }
 
 async function desenhar({ foco = true } = {}) {
@@ -215,6 +249,7 @@ async function abrir() {
     if (document.visibilityState !== "visible" || hojeISO() === app.hoje) return;
     app.hoje = hojeISO();
     if (REDESENHAVEIS.has(telaAtual)) desenhar({ foco: false });
+    else atualizarMoldura();
   });
   app.caderno.lerMeta("decisaoDaSemana").then((d) => {
     if (!d) return;
@@ -223,6 +258,9 @@ async function abrir() {
   });
   $("#vivo").addEventListener("click", () => { $("#vivo").textContent = ""; });
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+  // Aberto como app instalado, o caderno anota isso no banco. É o sinal para o service worker cuidar do número no ícone.
+  if (abertoInstalado()) app.caderno.guardarMeta("instalado", true).catch(() => {});
+  window.addEventListener("appinstalled", () => { app.caderno.guardarMeta("instalado", true).catch(() => {}); });
 }
 
 globalThis.cadernoApp = app; // para os testes de navegador e para depuração

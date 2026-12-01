@@ -35,6 +35,8 @@ Para o aluno não perder o diário, o caderno oferece uma cópia em texto. Ao tr
 
 Depois da primeira visita, o service worker (`caderno/sw.js`) permite abrir e usar o caderno sem internet.
 
+Quando o caderno está instalado como app, o ícone mostra quantos itens há na tela de hoje. Com o caderno aberto, o número acompanha cada registro. Para ele continuar certo com o caderno fechado, a página guarda no banco a previsão dos próximos 14 dias (`calcularPrevisao`, em `js/nucleo/fila.js`), e o service worker só lê a linha do dia, sem repetir a lógica do método. O service worker só mexe no ícone depois que a página anotou no banco que o caderno já abriu instalado.
+
 Se o caderno estiver aberto em duas abas, cada gravação avisa a outra, que se atualiza sozinha. O cálculo pesado pode rodar num Web Worker (`js/armazenamento/calculo.worker.js`), que lê o banco por conta própria.
 
 ## Como o projeto está organizado

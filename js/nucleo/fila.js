@@ -4,6 +4,7 @@
 import { criarContexto, situacaoDaSessao } from "./contexto.js";
 import { anotacoesDoPonto } from "./agenda.js";
 import { MEMORIA, EXEMPLO, REVISAO } from "./colunas.js";
+import { somaDias } from "./datas.js";
 
 function item(p) {
   return {
@@ -113,6 +114,36 @@ export function retaFinalDoContexto(ctx, { sempre = false } = {}) {
 export function calcularRetaFinal(diario, hoje, opcoes = {}) {
   const ctx = opcoes.ctx || criarContexto(diario, hoje, opcoes);
   return retaFinalDoContexto(ctx, { sempre: true });
+}
+
+// Quantos itens a tela de hoje terá em cada um dos próximos dias, supondo que o aluno não faça nada até lá.
+// Serve ao número no ícone do app e ao lembrete, que o service worker lê do banco sem repetir a lógica do método.
+// O primeiro dia é a conta exata da tela de hoje. Nos seguintes, tratar, voltar à teoria e as sessões incompletas continuam
+// iguais (só mudam com um registro), e entram as revisões vencidas até aquele dia, limitadas pelo teto, já que nenhuma foi feita.
+export const DIAS_DE_PREVISAO = 14;
+
+export function contarPendentes(h) {
+  return h.tratar.pontos.length + h.tratar.sessoes.length + h.voltarTeoria.length + h.revisar.itens.length;
+}
+
+export function calcularPrevisao(diario, hoje, opcoes = {}) {
+  const ctx = opcoes.ctx || criarContexto(diario, hoje, opcoes);
+  const h = opcoes.calculoDeHoje || calcularHoje(diario, hoje, { ...opcoes, ctx });
+  const fixos = h.tratar.pontos.length + h.tratar.sessoes.length + h.voltarTeoria.length;
+  const teto = tetoDoConcurso(ctx);
+  // A data da próxima revisão de cada ponto que pode entrar na lista, em ordem, para contar as vencidas de cada dia.
+  const datas = ctx.pontos
+    .filter((p) => !p.voltarTeoria && p.situacao !== "sem" && p.situacao !== "tratar" && p.proxima)
+    .map((p) => p.proxima)
+    .sort();
+  const contas = [contarPendentes(h)];
+  let i = 0;
+  for (let n = 1; n < DIAS_DE_PREVISAO; n++) {
+    const dia = somaDias(hoje, n);
+    while (i < datas.length && datas[i] <= dia) i++;
+    contas.push(fixos + Math.min(i, teto));
+  }
+  return { de: hoje, contas };
 }
 
 export function calcularHoje(diario, hoje, opcoes = {}) {
