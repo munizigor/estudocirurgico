@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Caderno digital do Questão Resolvida</title>
+<title>Caderno digital do método Erro Certo</title>
 <link rel="icon" type="image/png" href="assets/marca/icone.png">
 <link rel="apple-touch-icon" href="assets/marca/icone.png">
 <meta name="theme-color" content="#14213D">
@@ -27,6 +27,7 @@ body{background:var(--surface);color:var(--ink);font-family:var(--font);font-siz
 header{display:flex;flex-direction:column;gap:6px}
 .marca{display:flex;align-items:center;gap:10px}
 .marca .caixa{width:26px;height:26px;background:var(--ink);display:grid;place-items:center}
+h1 em{font-style:normal;color:var(--accent-strong)}
 h1{font-family:var(--f-titulo);font-size:21px;margin:0;font-weight:600;letter-spacing:-0.02em;text-wrap:balance}
 h2{font-family:var(--f-titulo);font-size:17px;margin:0;font-weight:600;letter-spacing:-0.01em;text-wrap:balance}
 a{color:var(--accent-strong);text-underline-offset:3px}
@@ -80,8 +81,8 @@ button.perigo{color:var(--bad);border-color:var(--bad)}
 <body>
 <div class="wrap">
   <header>
-    <div class="marca"><div class="caixa" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 96 96"><path d="M18 50 L40 72 L80 26" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="square" stroke-linejoin="miter"></path></svg></div><h1>Questão Resolvida</h1></div>
-    <p class="apoio">Este é o seu caderno digital. Cada questão que você resolve vira um registro no seu diário.</p>
+    <div class="marca"><div class="caixa" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 96 96"><path d="M18 50 L40 72 L80 26" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="square" stroke-linejoin="miter"></path></svg></div><h1>Aprender <em>Errando</em></h1></div>
+    <p class="apoio">Este é o caderno digital do método Erro Certo. Cada questão que você resolve vira um registro no seu diário.</p>
   </header>
 
   <nav aria-label="Telas">
@@ -147,7 +148,7 @@ button.perigo{color:var(--bad);border-color:var(--bad)}
 
   <section id="t-ajuda" aria-labelledby="h-ajuda">
     <h2 id="h-ajuda">Veja como usar o caderno digital</h2>
-    <p>O caderno guarda cada questão que você resolve e mostra, com base nesses registros, o que revisar e quando. Ele funciona em cinco passos, e cada um tem uma tela.</p>
+    <p>O caderno é a ferramenta do método Erro Certo. Ele guarda cada questão que você resolve e mostra, com base nesses registros, o que revisar e quando, para você parar de repetir os mesmos erros nas provas. Ele funciona em cinco passos, e cada um tem uma tela.</p>
     <div class="cartao"><b>1. Registre cada questão logo depois de resolver.</b><p>Na tela de registro, você informa o dia, a questão e o ponto do conteúdo que ela cobrou. Depois marca o que respondeu, se respondeu tendo certeza ou com dúvida, e o gabarito. O caderno mostra na hora se você acertou tendo certeza, acertou na dúvida, errou na dúvida ou errou tendo certeza.</p></div>
     <div class="cartao"><b>2. Quando não acertar tendo certeza, diga o motivo.</b><p>O caderno pede uma de seis causas: não sabia, esqueci, confundi, interpretei mal, pegadinha ou desatenção. Escolha a que mais se aproxima. Isso leva menos de um minuto.</p></div>
     <div class="cartao"><b>3. Escreva o que você mudou no seu material.</b><p>Pode ser uma marcação na lei, uma linha no resumo ou um flashcard novo. Escreva o que marcou, o que é o certo e como vai reconhecer isso da próxima vez. Enquanto esse campo estiver vazio, o ponto fica como "falta tratar".</p></div>
@@ -355,7 +356,7 @@ function resumo(registros,hoje){
       $("baixar").classList.remove("oculto");
       $("baixar").addEventListener("click",function(){
         var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([$("exp").value],{type:"application/json"}));
-        a.download="questao-resolvida-"+hojeISO()+".json";document.body.appendChild(a);a.click();a.remove();
+        a.download="erro-certo-"+hojeISO()+".json";document.body.appendChild(a);a.click();a.remove();
         $("msg-exp").textContent="O arquivo foi baixado.";marcarCopia();
       });
     }
