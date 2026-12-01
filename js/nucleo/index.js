@@ -1,0 +1,15 @@
+// Ponto de entrada da lógica do caderno. Nada aqui lê o relógio, a página ou o armazenamento:
+// as funções recebem o diário e a data de hoje e devolvem o resultado.
+
+export { PARAMETROS } from "./parametros.js";
+export { numeroDoDia, dataValida, somaDias, difDias, inicioDaSemana } from "./datas.js";
+export {
+  ESQUEMA, COLECOES, CAUSAS, FAMILIAS, ORIGENS, MODOS,
+  diarioVazio, normalizarNome, leitura, validarDiario,
+} from "./modelo.js";
+export { calcularPontos, calcularPonto } from "./agenda.js";
+export {
+  migrarV1, ehFormatoV1, pontosAClassificar, sugerirDisciplina, idDoPontoV1,
+  ID_CONCURSO_V1, ID_DISCIPLINA_A_CLASSIFICAR, ID_ASSUNTO_A_CLASSIFICAR,
+} from "./migracao.js";
+export { exportarCopia, lerCopia, importarCopia, fundirDiarios, semExemplo, FORMATO_COPIA } from "./fusao.js";

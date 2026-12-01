@@ -12,8 +12,9 @@
     "provaAplicadaEm": "2023-05-21",
     "observacoes": [
       "A retificação reescreveu Língua Portuguesa, Atualidades e Legislação aplicável à PMDF. As demais disciplinas seguem o edital de abertura.",
-      "O edital dá 40 questões para os Conhecimentos Específicos sem dividir entre as sete disciplinas. O número de cada uma é uma divisão em partes iguais, marcada como estimada."
-    ]
+      "O edital dá 40 questões para os Conhecimentos Específicos sem dividir entre as sete disciplinas. O número de cada uma foi contado no caderno da prova aplicada."
+    ],
+    "prova": "Caderno de questões da prova 01, turno da tarde, aplicada em 21/05/2023"
   },
   "disciplinas": [
     {
@@ -394,9 +395,8 @@
     {
       "nome": "Noções de Direito Constitucional e de Direitos Humanos",
       "grupo": "Conhecimentos Específicos",
-      "questoesNaProva": 5.714285714285714,
+      "questoesNaProva": 6,
       "peso": 1,
-      "questoesEstimadas": true,
       "assuntos": [
         {
           "item": "1",
@@ -537,9 +537,8 @@
     {
       "nome": "Noções de Direito Administrativo",
       "grupo": "Conhecimentos Específicos",
-      "questoesNaProva": 5.714285714285714,
+      "questoesNaProva": 6,
       "peso": 1,
-      "questoesEstimadas": true,
       "assuntos": [
         {
           "item": "1",
@@ -598,9 +597,8 @@
     {
       "nome": "Noções de Direito Penal",
       "grupo": "Conhecimentos Específicos",
-      "questoesNaProva": 5.714285714285714,
+      "questoesNaProva": 6,
       "peso": 1,
-      "questoesEstimadas": true,
       "assuntos": [
         {
           "item": "1",
@@ -849,9 +847,8 @@
     {
       "nome": "Noções de Direito Processual Penal",
       "grupo": "Conhecimentos Específicos",
-      "questoesNaProva": 5.714285714285714,
+      "questoesNaProva": 6,
       "peso": 1,
-      "questoesEstimadas": true,
       "assuntos": [
         {
           "item": "1",
@@ -949,9 +946,8 @@
     {
       "nome": "Noções de Direito Penal Militar",
       "grupo": "Conhecimentos Específicos",
-      "questoesNaProva": 5.714285714285714,
+      "questoesNaProva": 6,
       "peso": 1,
-      "questoesEstimadas": true,
       "assuntos": [
         {
           "item": "1",
@@ -1022,9 +1018,8 @@
     {
       "nome": "Noções de Direito Processual Penal Militar",
       "grupo": "Conhecimentos Específicos",
-      "questoesNaProva": 5.714285714285714,
+      "questoesNaProva": 6,
       "peso": 1,
-      "questoesEstimadas": true,
       "assuntos": [
         {
           "item": "1",
@@ -1083,9 +1078,8 @@
     {
       "nome": "Criminologia",
       "grupo": "Conhecimentos Específicos",
-      "questoesNaProva": 5.714285714285714,
+      "questoesNaProva": 4,
       "peso": 1,
-      "questoesEstimadas": true,
       "assuntos": [
         {
           "item": "1.1",

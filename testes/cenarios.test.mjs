@@ -6,7 +6,10 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { performance } from "node:perf_hooks";
 
-import {
+// A importação é pelo módulo inteiro para que cada cenário falhe sozinho enquanto a função dele não existir.
+import * as nucleo from "../js/nucleo/index.js";
+
+const {
   calcularPontos,
   calcularHoje,
   calcularIndicadores,
@@ -16,7 +19,7 @@ import {
   importarCopia,
   migrarV1,
   calcularTudo,
-} from "../js/nucleo/index.js";
+} = nucleo;
 
 import { Montador, dia, logicaV1, aleatorio } from "./auxiliares.mjs";
 

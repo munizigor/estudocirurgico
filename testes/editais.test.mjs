@@ -40,9 +40,8 @@ describe("Editais modelo", () => {
     assert.ok(Math.abs(soma("Conhecimentos Gerais") - 40) < 1e-9);
     assert.ok(Math.abs(soma("Conhecimentos Específicos") - 40) < 1e-9);
     assert.equal(e.disciplinas.length, 12);
-    assert.deepEqual(
-      e.disciplinas.filter((d) => !d.questoesEstimadas).map((d) => [d.nome, d.questoesNaProva]),
-      [["Língua Portuguesa", 10], ["Língua Inglesa", 4], ["Matemática e Raciocínio Lógico", 9], ["Atualidades", 7], ["Legislação aplicável à PMDF", 10]],
-    );
+    // Os números das disciplinas específicas foram contados no caderno da prova aplicada em 21/05/2023.
+    assert.deepEqual(e.disciplinas.map((d) => d.questoesNaProva), [10, 4, 9, 7, 10, 6, 6, 6, 6, 6, 6, 4]);
+    assert.ok(e.disciplinas.every((d) => !d.questoesEstimadas));
   });
 });
