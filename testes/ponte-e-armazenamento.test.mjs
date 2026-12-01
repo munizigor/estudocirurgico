@@ -4,7 +4,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, statSync } from "node:fs";
-import { join } from "node:path";
+import { join, posix } from "node:path";
 
 import {
   migrarV1, registrosDoDiario, diarioDosRegistros, validarDiario, calcularPontos, copiaAtrasada, classificarArmazenamento,
@@ -165,10 +165,11 @@ describe("Uso sem rede", () => {
   });
 
   it("o service worker guarda todo arquivo de js, de editais e o ícone", () => {
-    const texto = readFileSync(join(raiz, "sw.js"), "utf8");
+    // O service worker fica em caderno/, e os nomes da lista são relativos a essa pasta.
+    const texto = readFileSync(join(raiz, "caderno", "sw.js"), "utf8");
     const lista = texto.slice(texto.indexOf("const ARQUIVOS = ["), texto.indexOf("];", texto.indexOf("const ARQUIVOS = [")));
-    const guardados = new Set([...lista.matchAll(/"([^"]+)"/g)].map((m) => m[1]));
-    const esperados = [...arquivos("js"), ...arquivos("editais"), "assets/marca/icone.png", "index.html"];
+    const guardados = new Set([...lista.matchAll(/"([^"]+)"/g)].map((m) => (m[1] === "./" ? "./" : posix.normalize("caderno/" + m[1]))));
+    const esperados = [...arquivos("js"), ...arquivos("editais"), "assets/marca/icone.png", "caderno/index.html"];
     for (const e of esperados) assert.ok(guardados.has(e), "falta no service worker: " + e);
     for (const g of guardados) if (g !== "./") assert.ok(esperados.includes(g), "o service worker guarda um arquivo que não existe: " + g);
   });

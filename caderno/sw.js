@@ -1,4 +1,6 @@
 // Service worker do caderno: depois da primeira visita, a página abre e funciona sem internet.
+// Ele fica em /caderno/ e só controla o caderno. A página do curso, na raiz do site, não passa por ele.
+// Os arquivos do código (js), dos editais e da marca ficam na raiz do site, um nível acima.
 // A estratégia é rede primeiro, com a cópia guardada como reserva. Assim a página nova chega assim que há
 // sinal, e o aluno sem sinal (biblioteca, transporte) abre o que já tinha. Se a rede demora, vale a cópia.
 // Todo arquivo novo da pasta js, da pasta editais ou da marca precisa entrar na lista abaixo (há um teste que confere).
@@ -9,30 +11,30 @@ const ESPERA_DA_REDE_MS = 3000;
 const ARQUIVOS = [
   "./",
   "index.html",
-  "assets/marca/icone.png",
-  "editais/indice.json",
-  "editais/pmdf-cfp-2023.json",
-  "js/armazenamento/banco.js",
-  "js/armazenamento/calculo.worker.js",
-  "js/armazenamento/caderno.js",
-  "js/armazenamento/index.js",
-  "js/nucleo/agenda.js",
-  "js/nucleo/colunas.js",
-  "js/nucleo/contexto.js",
-  "js/nucleo/copia.js",
-  "js/nucleo/datas.js",
-  "js/nucleo/edicao.js",
-  "js/nucleo/fila.js",
-  "js/nucleo/fusao.js",
-  "js/nucleo/indicadores.js",
-  "js/nucleo/index.js",
-  "js/nucleo/migracao.js",
-  "js/nucleo/modelo.js",
-  "js/nucleo/parametros.js",
-  "js/nucleo/ponte.js",
-  "js/nucleo/prescricao.js",
-  "js/nucleo/registro.js",
-  "js/nucleo/tudo.js",
+  "../assets/marca/icone.png",
+  "../editais/indice.json",
+  "../editais/pmdf-cfp-2023.json",
+  "../js/armazenamento/banco.js",
+  "../js/armazenamento/calculo.worker.js",
+  "../js/armazenamento/caderno.js",
+  "../js/armazenamento/index.js",
+  "../js/nucleo/agenda.js",
+  "../js/nucleo/colunas.js",
+  "../js/nucleo/contexto.js",
+  "../js/nucleo/copia.js",
+  "../js/nucleo/datas.js",
+  "../js/nucleo/edicao.js",
+  "../js/nucleo/fila.js",
+  "../js/nucleo/fusao.js",
+  "../js/nucleo/indicadores.js",
+  "../js/nucleo/index.js",
+  "../js/nucleo/migracao.js",
+  "../js/nucleo/modelo.js",
+  "../js/nucleo/parametros.js",
+  "../js/nucleo/ponte.js",
+  "../js/nucleo/prescricao.js",
+  "../js/nucleo/registro.js",
+  "../js/nucleo/tudo.js",
 ];
 
 const FONTES = ["fonts.googleapis.com", "fonts.gstatic.com"];

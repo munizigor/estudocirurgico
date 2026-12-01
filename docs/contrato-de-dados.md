@@ -7,8 +7,9 @@ A lógica fica em `js/nucleo/` e não depende da página. Ela recebe o diário e
 ## Como usar
 
 ```js
-import { abrirCaderno } from "./js/armazenamento/index.js";
-import { novaTentativa, validarNovaTentativa, avisosDaTentativa } from "./js/nucleo/index.js";
+// A página do caderno fica em /caderno/, e o código na raiz do site, um nível acima.
+import { abrirCaderno } from "../js/armazenamento/index.js";
+import { novaTentativa, validarNovaTentativa, avisosDaTentativa } from "../js/nucleo/index.js";
 
 const caderno = await abrirCaderno();           // lê o banco, migra a versão 1 se precisar
 const tudo = caderno.calcular("2026-12-14");    // listas do dia, indicadores e leitura da semana

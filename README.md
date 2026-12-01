@@ -1,6 +1,6 @@
-# Questão Resolvida, caderno digital
+# Estudo Cirúrgico: página do curso e caderno digital
 
-Este é o caderno digital do curso Questão Resolvida. Ele serve para o candidato registrar cada questão que resolve, entender por que errou, ajustar o próprio material e revisar no tempo certo.
+Este é o caderno digital do curso Estudo Cirúrgico. Ele serve para o candidato registrar cada questão que resolve, entender por que errou, ajustar o próprio material e revisar no tempo certo.
 
 ## Como o caderno funciona
 
@@ -22,23 +22,26 @@ O diário da versão 1, que ficava no localStorage, é migrado sozinho na primei
 
 Para o aluno não perder o diário, o caderno oferece uma cópia em texto. Ao trazer uma cópia de volta, os registros são fundidos um a um: vale a versão editada por último, e o registro apagado continua apagado. O resultado é o mesmo em qualquer ordem de importação, e cópias da versão 1 também são aceitas.
 
-Depois da primeira visita, o service worker (`sw.js`) permite abrir e usar o caderno sem internet.
+Depois da primeira visita, o service worker (`caderno/sw.js`) permite abrir e usar o caderno sem internet.
 
 Se o caderno estiver aberto em duas abas, cada gravação avisa a outra, que se atualiza sozinha. O cálculo pesado pode rodar num Web Worker (`js/armazenamento/calculo.worker.js`), que lê o banco por conta própria.
 
 ## Como o projeto está organizado
 
-- `index.html`: a página, com a estrutura, o estilo e o script. O visual segue o design system da Didatum.
+A raiz (`index.html`) é a página de apresentação do curso, com o botão que leva ao checkout da Hotmart. O link do checkout fica na constante `CHECKOUT`, no fim do arquivo; enquanto ela estiver vazia, o botão avisa a data de abertura das vendas. O caderno fica em `caderno/` e é aberto e gratuito, como amostra do método. Todo o caderno está no arquivo `caderno/index.html`: a estrutura da página, o estilo e o código. O visual segue o design system da Didatum. A página é publicada pelo GitHub Pages a partir da branch `main`.
+
+- `caderno/index.html`: a página do caderno, com a estrutura, o estilo e o script. O visual segue o design system da Didatum.
 - `js/nucleo/`: a lógica pura, sem dependência da página, do relógio ou do armazenamento. Recebe o diário e a data de hoje e devolve o resultado. Roda no Node.
 - `js/armazenamento/`: a parte que depende do navegador (IndexedDB, localStorage e pedido de proteção dos dados), reunida numa fachada que a página usa.
 - `editais/`: os editais modelo em JSON, com disciplinas, assuntos e número de questões.
 - `docs/contrato-de-dados.md`: o contrato de dados da lógica (entidades, vocabulário, o que cada cálculo devolve e o que fica para a interface). É o documento de quem vai fazer as telas.
-- `sw.js`: o service worker. Todo arquivo novo de `js/`, de `editais/` ou da marca precisa entrar na lista dele, e um teste confere isso.
+- `caderno/sw.js`: o service worker, que só controla o caderno. Todo arquivo novo de `js/`, de `editais/` ou da marca precisa entrar na lista dele, e um teste confere isso.
 - `testes/`: os testes, descritos abaixo.
+
 
 Enquanto a página não é refeita, ela ainda fala em "registros" da versão 1. A ponte em `js/nucleo/ponte.js` converte esses registros para o diário do esquema 2 e de volta.
 
-A página usa módulos do navegador, então precisa ser aberta por um endereço (como o do GitHub Pages) e não direto pelo arquivo. A página é publicada pelo GitHub Pages a partir da branch `main`.
+A página usa módulos do navegador, então precisa ser aberta por um endereço (como o do GitHub Pages) e não direto pelo arquivo. A página é publicada pelo GitHub Pages a partir da branch `main`, e o caderno fica no endereço `/caderno/`.
 
 ## Como testar
 
@@ -47,7 +50,7 @@ A página usa módulos do navegador, então precisa ser aberta por um endereço 
 - `npm run teste:gravacao` mede quanto custa guardar uma mudança num diário de 20 mil tentativas, pela página atual e pela tela nova.
 - `npm run teste:volume` mede o recálculo completo com 20 mil tentativas e 3 mil sessões no Chromium com a CPU limitada a 4x, para imitar um celular intermediário. `npm run teste:volume-tela` compara a primeira tela com o cálculo completo, a frio. Os números e o que eles pedem da interface estão no fim do contrato de dados.
 
-O bloco entre os marcadores `LOGICA-INICIO` e `LOGICA-FIM` do `index.html` é a lógica de revisão da versão 1. Ela ainda é a que a página usa, e os testes a usam como referência para conferir que a migração preserva a situação de cada ponto.
+O bloco entre os marcadores `LOGICA-INICIO` e `LOGICA-FIM` do `caderno/index.html` é a lógica de revisão da versão 1. Ela ainda é a que a página usa, e os testes a usam como referência para conferir que a migração preserva a situação de cada ponto.
 
 ## Licença
 
@@ -55,4 +58,4 @@ O código do caderno é aberto, sob a licença MIT. Você pode usar, mudar e dis
 
 ## Marca
 
-Os arquivos da marca ficam em `assets/marca`: o ícone usado como favicon e na tela inicial do celular, o logo horizontal, a miniatura quadrada da Hotmart e o cabeçalho da área de membros. A marca é a caixa marcada em azul-marinho com o nome na Sora, na mesma família visual da Didatum.
+Os arquivos da marca ficam em `assets/marca`: o ícone usado como favicon e na tela inicial do celular, o logo horizontal, a miniatura quadrada da Hotmart e o cabeçalho da área de membros. A marca é a caixa marcada em azul-marinho com o nome "Estudo Cirúrgico" na Sora, com "Cirúrgico" no verde da resposta certa, na mesma família visual da Didatum.

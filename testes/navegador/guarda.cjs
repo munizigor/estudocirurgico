@@ -14,7 +14,8 @@ function servir() {
   return new Promise((resolve) => {
     const servidor = http.createServer((req, res) => {
       const url = decodeURIComponent(new URL(req.url, "http://x").pathname);
-      let arquivo = path.join(RAIZ, url === "/" ? "index.html" : url);
+      let arquivo = path.join(RAIZ, url);
+      if (fs.existsSync(arquivo) && fs.statSync(arquivo).isDirectory()) arquivo = path.join(arquivo, "index.html");
       if (!arquivo.startsWith(RAIZ) || !fs.existsSync(arquivo) || fs.statSync(arquivo).isDirectory()) {
         res.writeHead(404);
         res.end("não achei");
@@ -45,7 +46,7 @@ async function novaPagina(contexto, base, { semIndexedDB = false } = {}) {
   await pagina.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
   if (semIndexedDB) await pagina.addInitScript(() => { Object.defineProperty(window, "indexedDB", { value: undefined, configurable: true }); });
   pagina.erros = erros;
-  await pagina.goto(base + "/");
+  await pagina.goto(base + "/caderno/");
   await pagina.waitForFunction(() => document.querySelector("#lista-diario") && document.querySelector("#exp").value !== undefined);
   return pagina;
 }
@@ -255,7 +256,7 @@ async function caso(nome, fn) {
     await p.reload(); // a segunda visita já passa pelo service worker
     await p.waitForFunction(() => navigator.serviceWorker.controller !== null);
     const guardados = await p.evaluate(async () => (await (await caches.open((await caches.keys())[0])).keys()).map((r) => new URL(r.url).pathname));
-    for (const f of ["/index.html", "/js/nucleo/index.js", "/js/armazenamento/caderno.js", "/editais/pmdf-cfp-2023.json"]) assert.ok(guardados.includes(f), "não guardou " + f);
+    for (const f of ["/caderno/index.html", "/js/nucleo/index.js", "/js/armazenamento/caderno.js", "/editais/pmdf-cfp-2023.json"]) assert.ok(guardados.includes(f), "não guardou " + f);
     await ctx.setOffline(true);
     await p.reload();
     await p.waitForFunction(() => document.querySelectorAll("#lista-diario .cartao").length > 0);
@@ -288,7 +289,7 @@ async function caso(nome, fn) {
       Object.defineProperty(window, "indexedDB", { value: undefined, configurable: true });
       Object.defineProperty(window, "localStorage", { get() { throw new Error("bloqueado"); }, configurable: true });
     });
-    await p.goto(base + "/");
+    await p.goto(base + "/caderno/");
     await p.waitForFunction(() => document.querySelector("#exp").value !== undefined);
     await registrar(p, { questao: "Memória", ponto: "Só memória", marquei: "Certo", gabarito: "Certo" }).catch(() => {});
     await p.waitForFunction(() => /só vale enquanto a página estiver aberta/.test(document.querySelector("#msg-form").textContent));
@@ -481,7 +482,7 @@ async function caso(nome, fn) {
         navigator.storage.persisted = async () => protegido;
         navigator.storage.persist = async () => { window.__pedidos++; return true; };
       }, jaProtegido);
-      await p.goto(base + "/");
+      await p.goto(base + "/caderno/");
       await p.waitForFunction(() => document.querySelector("#exp").value !== undefined);
       await p.waitForTimeout(300);
       assert.equal(await p.evaluate(() => window.__pedidos), jaProtegido ? 0 : 1);

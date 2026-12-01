@@ -1,7 +1,7 @@
 {
   "name": "questao-resolvida",
   "private": true,
-  "description": "Caderno digital do Questão Resolvida. Site estático; este arquivo existe só para rodar os testes da lógica no Node.",
+  "description": "Caderno digital do Estudo Cirúrgico. Site estático; este arquivo existe só para rodar os testes da lógica no Node.",
   "type": "module",
   "license": "MIT",
   "engines": {

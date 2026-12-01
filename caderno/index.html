@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caderno digital do Estudo Cirúrgico</title>
+<link rel="icon" type="image/png" href="../assets/marca/icone.png">
+<link rel="apple-touch-icon" href="../assets/marca/icone.png">
+<meta name="theme-color" content="#14213D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Sora:wght@600&display=swap" rel="stylesheet">
+<style>
+/* Design system da Didatum: branco e azul-marinho, um único ponto de cor (o verde-azulado do dado).
+   Layout: uma coluna de leitura (máx. 640px), abas no topo, cada registro é um cartão do diário. Só tema claro. */
+:root{
+  color-scheme:light;
+  --surface:#ffffff; --surface-2:#f2f4f7; --ink:#14213d; --ink-2:#5b6170; --line:#d9dee7;
+  --accent:#12a594; --accent-strong:#0b7a6d; --tint:#e3f5f2;
+  --good:#0b7a6d; --good-bg:#e3f5f2; --warn:#7a5200; --warn-bg:#fdf1d3; --bad:#b3261e; --bad-bg:#fbe9e7;
+  --f-titulo:"Sora",system-ui,sans-serif;
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--surface);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:640px;margin:0 auto;padding:16px 16px 48px;display:flex;flex-direction:column;gap:16px}
+header{display:flex;flex-direction:column;gap:6px}
+.marca{display:flex;align-items:center;gap:10px}
+.marca .caixa{width:26px;height:26px;background:var(--ink);display:grid;place-items:center}
+h1 em{font-style:normal;color:var(--accent-strong)}
+h1{font-family:var(--f-titulo);font-size:21px;margin:0;font-weight:600;letter-spacing:-0.02em;text-wrap:balance}
+h2{font-family:var(--f-titulo);font-size:17px;margin:0;font-weight:600;letter-spacing:-0.01em;text-wrap:balance}
+a{color:var(--accent-strong);text-underline-offset:3px}
+p{margin:0}
+.apoio{color:var(--ink-2);font-size:14px}
+nav{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto}
+nav a{flex:1 0 auto;text-align:center;padding:10px 8px;color:var(--ink-2);text-decoration:none;font-size:14px;font-weight:600;border-bottom:3px solid transparent;white-space:nowrap}
+nav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
+nav a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,label.op:focus-within{outline:3px solid var(--accent-strong);outline-offset:3px}
+section{display:none;flex-direction:column;gap:14px}
+section.on{display:flex}
+.campo{display:flex;flex-direction:column;gap:6px}
+.campo>label,.campo>.rot{font-size:14px;font-weight:600}
+input[type=text],input[type=date],textarea{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--ink-2);border-radius:8px;padding:10px 12px;width:100%}
+textarea{min-height:84px;resize:vertical}
+.ops{display:flex;flex-wrap:wrap;gap:6px}
+label.op{position:relative;cursor:pointer}
+label.op input{position:absolute;opacity:0;inset:0;cursor:pointer}
+label.op span{display:block;padding:8px 12px;border:1px solid var(--ink-2);border-radius:8px;font-size:14px;background:var(--surface)}
+label.op input:checked+span{background:var(--tint);border-color:var(--accent-strong);font-weight:600}
+label.op input:checked+span::before{content:"✓ "}
+button{font:inherit;cursor:pointer;border-radius:8px;min-height:44px;padding:10px 16px;border:1px solid var(--ink-2);background:var(--surface);color:var(--ink);font-weight:600;font-size:14px}
+button.pri{background:var(--accent-strong);border-color:var(--accent-strong);color:#ffffff}
+button.perigo{color:var(--bad);border-color:var(--bad)}
+.linha{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cartao{border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;background:var(--surface)}
+.cartao .topo{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.data{font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.pill{display:inline-block;font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:0;white-space:nowrap}
+.pill.ac{background:var(--good-bg);color:var(--good)}
+.pill.ad,.pill.acomp,.pill.tratar{background:var(--warn-bg);color:var(--warn)}
+.pill.ed,.pill.ec{background:var(--bad-bg);color:var(--bad)}
+.pill.resolvido{background:var(--good-bg);color:var(--good)}
+.pill.neutra{background:var(--surface-2);color:var(--ink-2)}
+.aviso{background:var(--surface-2);border-radius:16px;padding:10px 12px;font-size:14px;display:flex;flex-direction:column;gap:8px}
+.aviso.alerta{background:var(--warn-bg);color:var(--ink)}
+.leitura-viva{font-size:14px;display:flex;gap:8px;align-items:center;min-height:26px}
+.grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.num{border:1px solid var(--line);border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.num b{font-family:var(--f-titulo);font-weight:600;font-size:24px;font-variant-numeric:tabular-nums;line-height:1.1}
+.num span{font-size:13px;color:var(--ink-2)}
+.barras{display:flex;flex-direction:column;gap:6px}
+.barra{display:grid;grid-template-columns:120px 1fr 28px;gap:8px;align-items:center;font-size:14px}
+.barra i{display:block;height:10px;border-radius:0;background:var(--accent);min-width:2px}
+.barra em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.vazio{color:var(--ink-2);font-size:14px;padding:8px 0}
+.oculto{display:none!important}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;min-height:120px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="marca"><div class="caixa" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 96 96"><path d="M18 50 L40 72 L80 26" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="square" stroke-linejoin="miter"></path></svg></div><h1>Estudo <em>Cirúrgico</em></h1></div>
+    <p class="apoio">Este é o caderno digital do curso <a href="../">Estudo Cirúrgico</a>. Cada questão que você resolve vira um registro no seu diário.</p>
+  </header>
+
+  <nav aria-label="Telas">
+    <a href="#registrar" data-t="registrar">Registrar</a>
+    <a href="#hoje" data-t="hoje">Revisar hoje <span id="conta-hoje"></span></a>
+    <a href="#diario" data-t="diario">Ver o diário</a>
+    <a href="#leitura" data-t="leitura">Ler a semana</a>
+    <a href="#copia" data-t="copia">Guardar cópia</a>
+    <a href="#ajuda" data-t="ajuda">Como usar</a>
+  </nav>
+
+  <div id="aviso-exemplo" class="aviso oculto">
+    <p>Os registros que aparecem aqui são um exemplo, para você ver o caderno funcionando.</p>
+    <div class="linha"><button type="button" id="apagar-exemplo">Apagar o exemplo e começar o meu</button></div>
+  </div>
+  <div id="aviso-copia" class="aviso alerta oculto">
+    <p>Faz mais de sete dias que você não guarda uma cópia do diário. Ele fica só neste navegador.</p>
+    <div class="linha"><a href="#copia">Guardar uma cópia agora</a></div>
+  </div>
+
+  <section id="t-registrar" aria-labelledby="h-reg">
+    <h2 id="h-reg">Registre uma questão que você resolveu</h2>
+    <p class="apoio">Quer aprender a usar o caderno? <a href="#ajuda">Veja aqui como ele funciona.</a></p>
+    <form id="form" autocomplete="off">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="campo"><label for="f-data">Em que dia você resolveu a questão?</label><input type="date" id="f-data" required></div>
+        <div class="campo"><label for="f-questao">Qual foi a questão?</label><input type="text" id="f-questao" placeholder="Escreva a banca, o ano, o cargo e o número." required></div>
+        <div class="campo"><label for="f-ponto">Qual ponto do conteúdo a questão cobrou?</label><input type="text" id="f-ponto" list="lista-pontos" placeholder="Por exemplo, penas vedadas na Constituição." required><datalist id="lista-pontos"></datalist>
+          <p class="apoio">Escolha um ponto já usado quando a questão for sobre ele. É assim que o caderno junta as tentativas.</p></div>
+        <div class="campo"><span class="rot" id="r-marquei">O que você marcou?</span><div class="ops" role="radiogroup" aria-labelledby="r-marquei" id="g-marquei"></div></div>
+        <div class="campo"><span class="rot" id="r-certeza">Você respondeu tendo certeza ou com dúvida?</span><div class="ops" role="radiogroup" aria-labelledby="r-certeza" id="g-certeza"></div></div>
+        <div class="campo"><span class="rot" id="r-gabarito">Qual é o gabarito?</span><div class="ops" role="radiogroup" aria-labelledby="r-gabarito" id="g-gabarito"></div></div>
+        <div class="leitura-viva" id="leitura-viva" aria-live="polite"></div>
+        <div id="bloco-erro" class="oculto" style="display:flex;flex-direction:column;gap:14px">
+          <div class="campo"><span class="rot" id="r-causa">Por que você não acertou tendo certeza?</span><div class="ops" role="radiogroup" aria-labelledby="r-causa" id="g-causa"></div></div>
+          <div class="campo"><label for="f-mudanca">O que você mudou no seu material por causa deste erro?</label><textarea id="f-mudanca" placeholder="Escreva o que você marcou, o que é o certo e como vai reconhecer isso da próxima vez."></textarea>
+            <p class="apoio">Pode deixar em branco agora. O ponto fica como "a tratar" até você preencher.</p></div>
+        </div>
+        <div class="linha"><button class="pri" type="submit" id="salvar">Salvar no diário</button><button type="button" id="cancelar" class="oculto">Cancelar edição</button><span class="apoio" id="msg-form" aria-live="polite"></span></div>
+      </div>
+    </form>
+  </section>
+
+  <section id="t-hoje" aria-labelledby="h-hoje">
+    <h2 id="h-hoje">Estes pontos estão esperando revisão hoje</h2>
+    <p class="apoio">Aqui aparecem os pontos com revisão vencida e os que ainda não foram tratados. Para revisar, use uma questão diferente sobre o mesmo ponto.</p>
+    <div id="lista-hoje" style="display:flex;flex-direction:column;gap:10px"></div>
+  </section>
+
+  <section id="t-diario" aria-labelledby="h-diario">
+    <h2 id="h-diario">Aqui estão todos os seus registros, do mais recente ao mais antigo</h2>
+    <div id="lista-diario" style="display:flex;flex-direction:column;gap:10px"></div>
+  </section>
+
+  <section id="t-leitura" aria-labelledby="h-leitura">
+    <h2 id="h-leitura">Veja como está o seu estudo</h2>
+    <div class="grade" id="numeros"></div>
+    <h2>Estes foram os motivos dos erros e das dúvidas</h2>
+    <div class="barras" id="barras"></div>
+    <h2>Veja em que pé está cada ponto</h2>
+    <div id="lista-pontos-sit" style="display:flex;flex-direction:column;gap:8px"></div>
+  </section>
+
+  <section id="t-ajuda" aria-labelledby="h-ajuda">
+    <h2 id="h-ajuda">Veja como usar o caderno digital</h2>
+    <p>O caderno é a ferramenta do método do curso Estudo Cirúrgico. Ele guarda cada questão que você resolve e mostra, com base nesses registros, o que revisar e quando, para você parar de repetir os mesmos erros nas provas. Ele funciona em cinco passos, e cada um tem uma tela.</p>
+    <div class="cartao"><b>1. Registre cada questão logo depois de resolver.</b><p>Na tela de registro, você informa o dia, a questão e o ponto do conteúdo que ela cobrou. Depois marca o que respondeu, se respondeu tendo certeza ou com dúvida, e o gabarito. O caderno mostra na hora se você acertou tendo certeza, acertou na dúvida, errou na dúvida ou errou tendo certeza.</p></div>
+    <div class="cartao"><b>2. Quando não acertar tendo certeza, diga o motivo.</b><p>O caderno pede uma de seis causas: não sabia, esqueci, confundi, interpretei mal, pegadinha ou desatenção. Escolha a que mais se aproxima. Isso leva menos de um minuto.</p></div>
+    <div class="cartao"><b>3. Escreva o que você mudou no seu material.</b><p>Pode ser uma marcação na lei, uma linha no resumo ou um flashcard novo. Escreva o que marcou, o que é o certo e como vai reconhecer isso da próxima vez. Enquanto esse campo estiver vazio, o ponto fica como "falta tratar".</p></div>
+    <div class="cartao"><b>4. Abra a tela de revisão todos os dias.</b><p>Ela mostra os pontos que estão esperando você. Para revisar, resolva uma questão diferente sobre o mesmo ponto e registre de novo, usando o mesmo nome de ponto. O caderno marca a revisão seguinte para um dia, uma semana ou um mês depois, conforme os seus acertos. Um ponto fica resolvido quando você acerta tendo certeza duas vezes seguidas, com pelo menos uma semana entre as duas. Resolvido não quer dizer esquecido: como o paciente que continua se observando depois da alta, você volta a esse ponto numa revisão antes da prova, e o caderno continua sendo o seu jeito de estudar.</p></div>
+    <div class="cartao"><b>5. Uma vez por semana, leia como está o seu estudo e guarde uma cópia.</b><p>A tela da semana mostra quantos pontos estão resolvidos, quantos ainda faltam tratar e quais motivos de erro mais se repetem. Use isso para decidir onde colocar mais tempo na semana seguinte. Depois, guarde uma cópia do diário, porque ele fica só neste navegador. Se você usa iPhone, adicione esta página à tela inicial para o navegador não apagar o diário depois de alguns dias sem uso.</p></div>
+    <div class="linha"><a href="#registrar">Voltar para o registro</a></div>
+  </section>
+
+  <section id="t-copia" aria-labelledby="h-copia">
+    <h2 id="h-copia">Guarde uma cópia do seu diário</h2>
+    <p class="apoio">O diário fica guardado só neste navegador, neste aparelho. Se você trocar de celular ou limpar os dados do navegador, ele some. Guarde uma cópia toda semana.</p>
+    <div class="campo"><label for="exp">Este é o seu diário em formato de texto. Copie e guarde num lugar seguro.</label><textarea id="exp" class="mono" readonly></textarea></div>
+    <div class="linha"><button type="button" class="pri" id="copiar">Copiar o texto</button><button type="button" id="baixar" class="oculto">Baixar como arquivo</button><span class="apoio" id="msg-exp" aria-live="polite"></span></div>
+    <h2>Se precisar, traga uma cópia de volta</h2>
+    <div class="campo"><label for="imp-arq">Escolha o arquivo da cópia que você guardou.</label><input type="file" id="imp-arq" accept=".json,application/json,text/plain"></div>
+    <div class="campo"><label for="imp">Se preferir, cole aqui o texto da cópia.</label><textarea id="imp" class="mono"></textarea></div>
+    <div class="linha"><button type="button" id="importar">Trazer para este navegador</button><span class="apoio" id="msg-imp" aria-live="polite"></span></div>
+  </section>
+</div>
+
+<script type="module">
+import { abrirCaderno } from "../js/armazenamento/index.js";
+/*LOGICA-INICIO*/
+var CAUSAS=["Não sabia","Esqueci","Confundi","Interpretei mal","Pegadinha","Desatenção"];
+var LEITURAS={ac:"Acertei tendo certeza",ad:"Acertei na dúvida",ed:"Errei na dúvida",ec:"Errei tendo certeza"};
+var SITS={sem:"Está sem pendência",tratar:"Falta tratar",acomp:"Está em acompanhamento",resolvido:"Está resolvido"};
+var FRASES={ac:"você acertou tendo certeza",ad:"você acertou na dúvida",ed:"você errou na dúvida",ec:"você errou tendo certeza"};
+function norm(s){return String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/\s+/g," ").trim();}
+function somaDias(iso,n){var p=iso.split("-");var d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);}
+function difDias(a,b){var x=a.split("-"),y=b.split("-");return Math.round((Date.UTC(+y[0],+y[1]-1,+y[2])-Date.UTC(+x[0],+x[1]-1,+x[2]))/86400000);}
+function leitura(r){var ok=r.marquei===r.gabarito;var c=r.certeza==="certeza";return ok?(c?"ac":"ad"):(c?"ec":"ed");}
+function ordenar(rs){return rs.slice().sort(function(a,b){return a.data<b.data?-1:a.data>b.data?1:(a.criado||0)-(b.criado||0);});}
+/* Junta as tentativas por ponto e calcula a situação e a próxima revisão. */
+function pontos(registros){
+  var mapa={},ordem=[];
+  ordenar(registros).forEach(function(r){var k=norm(r.ponto);if(!mapa[k]){mapa[k]={chave:k,nome:r.ponto,seq:[]};ordem.push(k);}mapa[k].seq.push(r);});
+  return ordem.map(function(k){
+    var p=mapa[k],seq=p.seq,cods=seq.map(leitura),ult=seq[seq.length-1];
+    var prim=cods.findIndex(function(c){return c!=="ac";});
+    p.ultimo=ult;p.ultimaLeitura=cods[cods.length-1];p.voltou=0;p.resolvidoEm=null;
+    if(prim<0){p.sit="sem";p.proxima=null;return p;}
+    for(var i=prim+1;i<cods.length;i++){if(cods[i]==="ec"||cods[i]==="ed")p.voltou++;}
+    var serie=0;for(var j=cods.length-1;j>=0&&cods[j]==="ac";j--)serie++;
+    if(serie===0){p.sit=ult.mudanca&&ult.mudanca.trim()?"acomp":"tratar";p.proxima=somaDias(ult.data,1);return p;}
+    var ini=seq[seq.length-serie];
+    if(serie>=2&&difDias(ini.data,ult.data)>=7){
+      p.sit="resolvido";p.proxima=somaDias(ult.data,30);
+      for(var m=seq.length-serie+1;m<seq.length;m++){if(difDias(ini.data,seq[m].data)>=7){p.resolvidoEm=seq[m].data;break;}}
+      return p;
+    }
+    p.sit="acomp";
+    p.proxima=serie===1?somaDias(ult.data,7):(function(){var a=somaDias(ult.data,1),b=somaDias(ini.data,7);return a>b?a:b;})();
+    return p;
+  });
+}
+function paraHoje(ps,hoje){return ps.filter(function(p){return p.sit==="tratar"||(p.proxima&&p.proxima<=hoje&&p.sit!=="sem");});}
+function resumo(registros,hoje){
+  var ps=pontos(registros),n=registros.length,ac=registros.filter(function(r){return leitura(r)==="ac";}).length;
+  var conta=function(s){return ps.filter(function(p){return p.sit===s;}).length;};
+  var causas={};CAUSAS.forEach(function(c){causas[c]=0;});
+  registros.forEach(function(r){if(leitura(r)!=="ac"&&r.causa&&causas[r.causa]!==undefined)causas[r.causa]++;});
+  var semana=somaDias(hoje,-6);
+  return {registros:n,pctCerteza:n?Math.round(100*ac/n):null,tratar:conta("tratar"),acomp:conta("acomp"),resolvido:conta("resolvido"),
+    resolvidosSemana:ps.filter(function(p){return p.resolvidoEm&&p.resolvidoEm>=semana&&p.resolvidoEm<=hoje;}).length,
+    voltou:ps.reduce(function(s,p){return s+p.voltou;},0),causas:causas,pontos:ps};
+}
+/*LOGICA-FIM*/
+
+(function(){
+  var caderno=null;
+  var estado={v:1,registros:[],ultimaCopia:null,exemplo:false};
+  var editando=null, pontoFixo=null, memoria=false;
+  function $(id){return document.getElementById(id);}
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function hojeISO(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+  function br(iso){if(!iso)return "";var p=iso.split("-");return p[2]+"/"+p[1]+"/"+p[0];}
+  function novoId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
+  /* O caderno guarda no IndexedDB. Aqui só se usa o estado no formato da versão 1 e se pede para guardar. */
+  function carregar(cad){
+    caderno=cad;memoria=cad.armazenamento==="indisponivel";
+    if(cad.estadoV1){estado=cad.estadoV1;return;}
+    var h=hojeISO();
+    estado={v:1,ultimaCopia:null,exemplo:true,registros:[
+      {id:"ex1",criado:1,exemplo:true,data:somaDias(h,-9),questao:"Cebraspe, PCDF 2021, Escrivão: pena de morte vedada em qualquer hipótese",ponto:"Constitucional, penas vedadas (art. 5º, XLVII)",marquei:"Certo",gabarito:"Errado",certeza:"certeza",causa:"Esqueci",mudanca:"Marquei Certo. O certo: a Constituição admite pena de morte em caso de guerra declarada. Da próxima vez, desconfio de \"em qualquer hipótese\" e procuro a exceção. Criei um flashcard."},
+      {id:"ex2",criado:2,exemplo:true,data:somaDias(h,-7),questao:"Outra questão sobre penas vedadas, com outra redação",ponto:"Constitucional, penas vedadas (art. 5º, XLVII)",marquei:"Errado",gabarito:"Errado",certeza:"certeza",causa:"",mudanca:""}
+    ]};
+  }
+  function salvar(){return caderno.gravar(estado).then(function(ok){if(!ok)memoria=true;return ok;});}
+
+  function grupo(id,nome,ops){
+    $(id).innerHTML=ops.map(function(o,i){var v=typeof o==="string"?o:o[0],t=typeof o==="string"?o:o[1];
+      return '<label class="op"><input type="radio" name="'+nome+'" id="'+nome+'-'+i+'" value="'+esc(v)+'"><span>'+esc(t)+'</span></label>';}).join("");
+  }
+  function valor(nome){var e=document.querySelector('input[name="'+nome+'"]:checked');return e?e.value:"";}
+  function marcar(nome,v){document.querySelectorAll('input[name="'+nome+'"]').forEach(function(e){e.checked=(e.value===v);});}
+
+  function atualizarLeitura(){
+    var m=valor("marquei"),g=valor("gabarito"),c=valor("certeza"),el=$("leitura-viva"),bloco=$("bloco-erro");
+    if(!m||!g||!c){el.innerHTML='<span class="apoio">Quando você preencher o que marcou, a certeza e o gabarito, o caderno mostra como este registro fica.</span>';bloco.classList.add("oculto");return;}
+    var cod=leitura({marquei:m,gabarito:g,certeza:c});
+    el.innerHTML='Este registro fica assim: <span class="pill '+cod+'">'+LEITURAS[cod]+'</span>';
+    bloco.classList.toggle("oculto",cod==="ac");
+  }
+  function limparForm(){
+    editando=null;pontoFixo=null;$("form").reset();$("f-data").value=hojeISO();
+    $("salvar").textContent="Salvar no diário";$("cancelar").classList.add("oculto");atualizarLeitura();
+  }
+  function abrirEdicao(r){
+    editando=r.id;$("f-data").value=r.data;$("f-questao").value=r.questao;$("f-ponto").value=r.ponto;
+    marcar("marquei",r.marquei);marcar("gabarito",r.gabarito);marcar("certeza",r.certeza);marcar("causa",r.causa||"");
+    $("f-mudanca").value=r.mudanca||"";$("salvar").textContent="Salvar alteração";$("cancelar").classList.remove("oculto");
+    atualizarLeitura();location.hash="#registrar";mostrar("registrar");window.scrollTo(0,0);
+  }
+
+  function cartaoRegistro(r){
+    var cod=leitura(r);
+    return '<div class="cartao"><div class="topo"><span class="data">'+br(r.data)+'</span><span class="pill '+cod+'">'+LEITURAS[cod]+'</span></div>'+
+      '<div><b>'+esc(r.ponto)+'</b></div><div class="apoio">'+esc(r.questao)+'</div>'+
+      '<div class="apoio">Você marcou '+esc(r.marquei)+', e o gabarito é '+esc(r.gabarito)+'.</div>'+
+      (cod!=="ac"?'<div><span class="pill neutra">'+(r.causa?esc(r.causa):"Falta dizer o motivo")+'</span></div>':'')+
+      (r.mudanca?'<div>'+esc(r.mudanca)+'</div>':(cod!=="ac"?'<div class="apoio">Falta escrever o que você mudou no material.</div>':''))+
+      '<div class="linha"><button type="button" data-editar="'+esc(r.id)+'">Editar</button><button type="button" class="perigo" data-apagar="'+esc(r.id)+'">Apagar</button></div></div>';
+  }
+  /* O texto da cópia pode ter megabytes, então só é gerado quando a tela da cópia está aberta ou vai ser usada. */
+  function atualizarCopia(){$("exp").value=caderno.texto();}
+  function desenhar(){
+    var h=hojeISO(),res=resumo(estado.registros,h),ps=res.pontos,hj=paraHoje(ps,h);
+    $("conta-hoje").textContent=hj.length?"("+hj.length+")":"";
+    $("aviso-exemplo").classList.toggle("oculto",!estado.registros.some(function(r){return r.exemplo;}));
+    var reais=estado.registros.filter(function(r){return !r.exemplo;}).length;
+    $("aviso-copia").classList.toggle("oculto",!(reais>0&&(!estado.ultimaCopia||difDias(estado.ultimaCopia,h)>7)));
+    $("lista-pontos").innerHTML=ps.map(function(p){return '<option value="'+esc(p.nome)+'">';}).join("");
+    $("lista-hoje").innerHTML=hj.length?hj.map(function(p){
+      return '<div class="cartao"><div class="topo"><b>'+esc(p.nome)+'</b><span class="pill '+p.sit+'">'+SITS[p.sit]+'</span></div>'+
+        '<div class="apoio">A última tentativa foi em '+br(p.ultimo.data)+', e '+FRASES[p.ultimaLeitura]+'. '+
+        (p.sit==="tratar"?'Falta escrever o que você mudou no material.':'A revisão está marcada para '+br(p.proxima)+'.')+'</div>'+
+        (p.sit==="tratar"?'<div class="linha"><button type="button" data-editar="'+esc(p.ultimo.id)+'">Escrever o que mudei</button></div>'
+          :'<div class="linha"><button type="button" class="pri" data-novo="'+esc(p.nome)+'">Registrar nova tentativa</button></div>')+'</div>';
+    }).join(""):'<p class="vazio">Você não tem nenhuma revisão para hoje.</p>';
+    var desc=ordenar(estado.registros).reverse();
+    $("lista-diario").innerHTML=desc.length?desc.map(cartaoRegistro).join(""):'<p class="vazio">O diário está vazio. Registre a primeira questão.</p>';
+    var tiles=[[res.registros,"questões estão registradas no diário."],[res.pctCerteza==null?"0%":res.pctCerteza+"%","das suas respostas foram acertos em que você tinha certeza."],[res.tratar,"pontos ainda estão sem tratamento."],[res.acomp,"pontos estão em acompanhamento."],[res.resolvido,"pontos já estão resolvidos."],[res.resolvidosSemana,"pontos foram resolvidos nos últimos sete dias."],[res.voltou,"vezes um erro voltou depois de tratado."],[hj.length,"revisões estão esperando você hoje."]];
+    $("numeros").innerHTML=tiles.map(function(t){return '<div class="num"><b>'+t[0]+'</b><span>'+t[1]+'</span></div>';}).join("");
+    var max=Math.max.apply(null,CAUSAS.map(function(c){return res.causas[c];}).concat([1]));
+    $("barras").innerHTML=CAUSAS.map(function(c){return '<div class="barra"><span>'+c+'</span><i style="width:'+Math.round(100*res.causas[c]/max)+'%"></i><em>'+res.causas[c]+'</em></div>';}).join("");
+    var comPend=ps.filter(function(p){return p.sit!=="sem";});
+    $("lista-pontos-sit").innerHTML=comPend.length?comPend.map(function(p){
+      return '<div class="cartao"><div class="topo"><b>'+esc(p.nome)+'</b><span class="pill '+p.sit+'">'+SITS[p.sit]+'</span></div><div class="apoio">Você fez '+p.seq.length+(p.seq.length===1?' tentativa':' tentativas')+' neste ponto, e a próxima revisão é em '+br(p.proxima)+'.</div></div>';
+    }).join(""):'<p class="vazio">Nenhum ponto está em aberto.</p>';
+    if($("t-copia").classList.contains("on"))atualizarCopia();
+  }
+
+  function mostrar(t){
+    var telas=["registrar","hoje","diario","leitura","copia","ajuda"];if(telas.indexOf(t)<0)t="registrar";
+    telas.forEach(function(x){$("t-"+x).classList.toggle("on",x===t);});
+    if(t==="copia"&&caderno)atualizarCopia();
+    document.querySelectorAll("nav a").forEach(function(a){if(a.dataset.t===t)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
+  }
+  function rota(){mostrar((location.hash||"#registrar").slice(1));}
+
+  function importarTexto(txt){
+    caderno.importar(txt).then(function(r){
+      if(!r.ok){$("msg-imp").textContent=r.codigo==="ilegivel"?"Esse texto não é uma cópia do diário. Confira se copiou tudo.":(r.codigo==="formato"||r.codigo==="sem-registros")?"Não encontrei nenhum registro nessa cópia.":r.erro;return;}
+      estado=r.estadoV1;desenhar();
+      $("msg-imp").textContent=(r.trazidos===1?"Um registro foi trazido":r.trazidos+" registros foram trazidos")+", e os que já estavam aqui continuam.";
+    });
+  }
+  function marcarCopia(){estado.ultimaCopia=hojeISO();salvar();desenhar();}
+
+  document.addEventListener("DOMContentLoaded",async function(){
+    grupo("g-marquei","marquei",["Certo","Errado","A","B","C","D","E"]);
+    grupo("g-gabarito","gabarito",["Certo","Errado","A","B","C","D","E"]);
+    grupo("g-certeza","certeza",[["certeza","Certeza"],["duvida","Dúvida"]]);
+    grupo("g-causa","causa",CAUSAS);
+    carregar(await abrirCaderno());limparForm();desenhar();rota();
+    caderno.aoMudar(function(){estado=caderno.estadoAtual();desenhar();});
+    if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
+    window.addEventListener("hashchange",rota);
+    $("form").addEventListener("change",atualizarLeitura);
+    $("form").addEventListener("submit",function(ev){
+      ev.preventDefault();
+      var m=valor("marquei"),g=valor("gabarito"),c=valor("certeza");
+      if(!m||!g||!c){$("msg-form").textContent="Falta marcar o que você respondeu, a certeza e o gabarito.";return;}
+      var r={id:editando||novoId(),criado:Date.now(),data:$("f-data").value,questao:$("f-questao").value.trim(),ponto:$("f-ponto").value.trim(),marquei:m,gabarito:g,certeza:c,causa:"",mudanca:""};
+      if(leitura(r)!=="ac"){r.causa=valor("causa");r.mudanca=$("f-mudanca").value.trim();}
+      if(editando){var i=estado.registros.findIndex(function(x){return x.id===editando;});if(i>=0){r.criado=estado.registros[i].criado;if(estado.registros[i].exemplo)r.exemplo=true;estado.registros[i]=r;}}
+      else estado.registros.push(r);
+      var guardou=salvar();limparForm();desenhar();
+      guardou.then(function(){$("msg-form").textContent=memoria?"Este navegador não deixou guardar o registro, então ele só vale enquanto a página estiver aberta.":"O registro foi salvo no diário.";});
+    });
+    $("cancelar").addEventListener("click",limparForm);
+    document.body.addEventListener("click",function(ev){
+      var b=ev.target.closest("button");if(!b)return;
+      if(b.dataset.editar){var r=estado.registros.find(function(x){return x.id===b.dataset.editar;});if(r)abrirEdicao(r);}
+      else if(b.dataset.novo){limparForm();$("f-ponto").value=b.dataset.novo;location.hash="#registrar";mostrar("registrar");window.scrollTo(0,0);$("f-questao").focus();}
+      else if(b.dataset.apagar){
+        if(b.dataset.certo){estado.registros=estado.registros.filter(function(x){return x.id!==b.dataset.apagar;});salvar();desenhar();}
+        else{b.dataset.certo="1";b.textContent="Sim, quero apagar este registro";}
+      }
+    });
+    $("apagar-exemplo").addEventListener("click",function(){estado.registros=estado.registros.filter(function(r){return !r.exemplo;});estado.exemplo=false;salvar();limparForm();desenhar();});
+    $("copiar").addEventListener("click",function(){
+      atualizarCopia();var t=$("exp");t.focus();t.select();
+      var ok=function(){$("msg-exp").textContent="O texto foi copiado. Cole num lugar seguro, como uma nota ou um e-mail para você mesmo.";marcarCopia();};
+      var falha=function(){$("msg-exp").textContent="Não consegui copiar sozinho, mas o texto está selecionado. Copie pelo menu do aparelho.";};
+      try{navigator.clipboard.writeText(t.value).then(ok,falha);}catch(e){falha();}
+    });
+    var dentroDeQuadro=true;try{dentroDeQuadro=window.self!==window.top;}catch(e){}
+    if(!dentroDeQuadro){
+      $("baixar").classList.remove("oculto");
+      $("baixar").addEventListener("click",function(){
+        atualizarCopia();var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([$("exp").value],{type:"application/json"}));
+        a.download="estudo-cirurgico-"+hojeISO()+".json";document.body.appendChild(a);a.click();a.remove();
+        $("msg-exp").textContent="O arquivo foi baixado.";marcarCopia();
+      });
+    }
+    $("imp-arq").addEventListener("change",function(ev){var f=ev.target.files[0];if(!f)return;var l=new FileReader();l.onload=function(){importarTexto(String(l.result));};l.readAsText(f);});
+    $("importar").addEventListener("click",function(){var t=$("imp").value.trim();if(!t){$("msg-imp").textContent="Cole o texto da cópia ou escolha o arquivo.";return;}importarTexto(t);});
+  });
+})();
+</script>
+</body>
+</html>

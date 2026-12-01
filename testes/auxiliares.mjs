@@ -70,12 +70,12 @@ export class Montador {
   }
 }
 
-// Carrega a lógica da versão 1 direto do index.html, entre os marcadores LOGICA-INICIO e LOGICA-FIM.
+// Carrega a lógica da versão 1 direto do caderno/index.html, entre os marcadores LOGICA-INICIO e LOGICA-FIM.
 export function logicaV1() {
-  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  const html = readFileSync(new URL("../caderno/index.html", import.meta.url), "utf8");
   const ini = html.indexOf("/*LOGICA-INICIO*/");
   const fim = html.indexOf("/*LOGICA-FIM*/");
-  if (ini < 0 || fim < 0) throw new Error("Marcadores da lógica da versão 1 não encontrados no index.html");
+  if (ini < 0 || fim < 0) throw new Error("Marcadores da lógica da versão 1 não encontrados no caderno/index.html");
   return new Function(html.slice(ini, fim) + "\nreturn { pontos, leitura, somaDias };")();
 }
 
