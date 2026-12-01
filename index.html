@@ -167,18 +167,27 @@ a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 </footer>
 
 <script>
-/* Link do checkout da Hotmart. Enquanto estiver vazio, o botão avisa a data de abertura em vez de levar à compra. */
+/* Enquanto VENDAS_ABERTAS for false, os botões levam à lista de espera, e o preço continua visível.
+   No dia da abertura, basta trocar para true para os botões levarem ao checkout da Hotmart. */
+var VENDAS_ABERTAS = false;
 var CHECKOUT = "https://pay.hotmart.com/V108737960H";
+var LISTA = "https://tally.so/r/4axBek";
 (function(){
+  var utm = new URLSearchParams(location.search);
+  var repassa = new URLSearchParams();
+  ["utm_source","utm_campaign","utm_content"].forEach(function(k){ if (utm.get(k)) repassa.set(k, utm.get(k)); });
+  var qs = repassa.toString() ? "?" + repassa.toString() : "";
+  var topo = document.querySelector(".comprar");
   var final = document.querySelector(".comprar-final");
   var aviso = document.querySelector(".aviso-venda");
-  if (CHECKOUT) {
-    final.href = CHECKOUT;
-    final.rel = "noopener";
+  if (VENDAS_ABERTAS) {
+    final.href = CHECKOUT + qs;
   } else {
-    final.textContent = "As vendas abrem em 11/12/2026";
-    final.setAttribute("aria-disabled", "true");
-    aviso.textContent = "Enquanto isso, você já pode testar o caderno digital.";
+    topo.textContent = "Quero ser avisado quando o curso abrir";
+    topo.href = LISTA + qs;
+    final.textContent = "Entrar na lista de espera";
+    final.href = LISTA + qs;
+    aviso.textContent = "As vendas abrem em 11/12/2026. Quem entra na lista recebe um e-mail no dia da abertura.";
   }
 })();
 </script>
