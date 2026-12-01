@@ -234,7 +234,10 @@ async function registrarSessao(p, { total, acertos, data, disciplina = 1 }) {
     assert.match(cartoes[0], /Acerto tendo certeza 95% 21 de 22 questões 92% semana anterior/);
     assert.match(cartoes[1], /Erros que voltam 1 nesta semana 0 semana anterior/);
     assert.match(cartoes[2], /Pontos resolvidos 1 nesta semana 0 semana anterior/);
-    assert.match(await p.innerText("#recomendacoes"), /é o assunto com mais pendências/);
+    assert.match(await p.innerText("#recomendacoes"), /Coloque mais tempo em/);
+    // O cartão de foco guarda a decisão da semana num toque.
+    await p.click("#recomendacoes button[data-foco-assunto]");
+    await p.waitForFunction(() => /Guardado/.test(document.querySelector("#msg-decisao").textContent));
     // O caderno não usa meta de acerto, não projeta nota e não compara alunos.
     assert.doesNotMatch(await p.innerText("#tela"), /nota projetada|ranking|outros candidatos|meta de acerto de/i);
     await p.click("#salvar-decisao");

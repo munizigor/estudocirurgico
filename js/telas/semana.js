@@ -25,21 +25,56 @@ function cartaoContagem(titulo, explicacao, bloco) {
     <div class="ant"><b>${num(bloco.anterior)}</b><br><span>semana anterior</span></div></div>`;
 }
 
-// As recomendações chegam como dado (tipo, números e itens). Aqui elas viram texto.
-function textoDaRecomendacao(r, cat) {
+// As recomendações chegam como dado (tipo, números e itens). Aqui cada uma vira um cartão de ação:
+// o que fazer, o número que justifica e o botão que leva a fazer.
+function cartaoDeAcao({ tipo, titulo, numero, rotulo, extras = "", acoes }) {
+  return `<article class="acao">
+    <span class="tipo">${tipo}</span>
+    <h3>${titulo}</h3>
+    <div class="destaque"><b>${numero}</b><span>${rotulo}</span></div>
+    ${extras}
+    <div class="linha">${acoes}</div>
+  </article>`;
+}
+
+function cartaoDaRecomendacao(r, cat, app, semana) {
   if (r.tipo === "assunto-com-mais-pendencias") {
     const n = r.numeros;
-    const ac = n.acertoCerteza;
-    const acerto = ac.atual.valor === null ? "sem questões na semana"
-      : `acerto com certeza de ${porcento(ac.atual)}${ac.anterior.valor === null ? "" : ` (${porcento(ac.anterior)} antes)`}${ac.atual.amostraPequena ? ", com menos de 10 questões" : ""}`;
-    return `<li><b>${esc(cat.nomeDoAssunto(r.itens.assuntoId))}</b> (${esc(cat.nomeDaDisciplina(r.itens.disciplinaId))}) é o assunto com mais pendências: ${plural(r.itens.pontosEmAberto, "ponto em aberto", "pontos em aberto")}. Nele: ${acerto}, ${plural(n.errosQueVoltam.atual, "erro voltou", "erros voltaram")} (${n.errosQueVoltam.anterior} antes), ${plural(n.pontosResolvidos.atual, "ponto resolvido", "pontos resolvidos")} (${n.pontosResolvidos.anterior} antes).</li>`;
+    const { assuntoId, disciplinaId, pontosEmAberto } = r.itens;
+    const etiquetas = [pill("neutra", esc(cat.nomeDaDisciplina(disciplinaId)))];
+    if (n.errosQueVoltam.atual) etiquetas.push(pill("ed", n.errosQueVoltam.atual === 1 ? "1 erro voltou" : `${n.errosQueVoltam.atual} erros voltaram`));
+    if (n.acertoCerteza.atual.valor !== null) etiquetas.push(pill(n.acertoCerteza.atual.amostraPequena ? "neutra" : "acomp", `${porcento(n.acertoCerteza.atual)} com certeza${n.acertoCerteza.atual.amostraPequena ? ", poucas questões" : ""}`));
+    if (n.pontosResolvidos.atual) etiquetas.push(pill("ac", n.pontosResolvidos.atual === 1 ? "1 resolvido" : `${n.pontosResolvidos.atual} resolvidos`));
+    const jaNoFoco = app.decisao && app.decisao.semana === semana && app.decisao.assuntoId === assuntoId;
+    return cartaoDeAcao({
+      tipo: "Foco",
+      titulo: `Coloque mais tempo em ${esc(cat.nomeDoAssunto(assuntoId))}`,
+      numero: pontosEmAberto,
+      rotulo: pontosEmAberto === 1 ? "ponto em aberto" : "pontos em aberto",
+      extras: `<div class="linha">${etiquetas.join("")}</div>`,
+      acoes: `<button type="button" class="pri" data-foco-assunto="${esc(assuntoId)}"${jaNoFoco ? " disabled" : ""}>${jaNoFoco ? "No foco da semana" : "Pôr no foco da semana"}</button>
+        <a class="botao" href="#registrar?d=${encodeURIComponent(disciplinaId)}&a=${encodeURIComponent(assuntoId)}">Registrar sessão</a>`,
+    });
   }
   if (r.tipo === "causa-dominante") {
-    return `<li><b>${esc(r.itens.causa)}</b> é a causa de ${r.numeros.tentativas} dos ${r.numeros.total} erros das últimas 4 semanas (${Math.round(r.numeros.fracao * 100)}%). ${esc(textoDoTratamento(r.itens.causa))}</li>`;
+    return cartaoDeAcao({
+      tipo: `Causa: ${esc(r.itens.causa)}`,
+      titulo: esc(textoDoTratamento(r.itens.causa)).replace(/\.$/, ""),
+      numero: `${Math.round(r.numeros.fracao * 100)}%`,
+      rotulo: `dos erros em 4 semanas`,
+      acoes: `<a class="botao pri" href="#hoje">Tratar os erros de hoje</a>`,
+    });
   }
   if (r.tipo === "assuntos-nunca-testados") {
-    const nomes = r.itens.assuntoIds.slice(0, 3).map((id) => esc(cat.nomeDoAssunto(id)));
-    return `<li><b>${esc(cat.nomeDaDisciplina(r.itens.disciplinaId))}</b> tem ${plural(r.numeros.assuntos, "assunto nunca testado", "assuntos nunca testados")}${nomes.length ? `: ${nomes.join("; ")}${r.numeros.assuntos > nomes.length ? "; e outros" : ""}` : ""}.</li>`;
+    const { disciplinaId, assuntoIds } = r.itens;
+    return cartaoDeAcao({
+      tipo: "Edital",
+      titulo: `Teste ${esc(cat.nomeDaDisciplina(disciplinaId))}`,
+      numero: r.numeros.assuntos,
+      rotulo: r.numeros.assuntos === 1 ? "assunto nunca testado" : "assuntos nunca testados",
+      extras: `<ul class="lista-curta">${assuntoIds.slice(0, 3).map((id) => `<li>${esc(cat.nomeDoAssunto(id))}</li>`).join("")}</ul>`,
+      acoes: `<a class="botao pri" href="#registrar?d=${encodeURIComponent(disciplinaId)}&a=${encodeURIComponent(assuntoIds[0])}">Registrar sessão</a>`,
+    });
   }
   return "";
 }
@@ -76,8 +111,8 @@ function desenharLeitura(raiz, app, ind, leitura) {
       </div>
     </section>
 
-    <section class="bloco"><h2>Sugestões</h2>
-      ${recs.length ? `<ol id="recomendacoes" class="pilha">${recs.map((r) => textoDaRecomendacao(r, cat)).join("")}</ol>` : `<p class="vazio" id="recomendacoes">Ainda sem registros suficientes.</p>`}
+    <section class="bloco"><h2>O que fazer agora</h2>
+      ${recs.length ? `<div id="recomendacoes" class="acoes">${recs.map((r) => cartaoDaRecomendacao(r, cat, app, s.inicio)).join("")}</div>` : `<p class="vazio" id="recomendacoes">Ainda sem registros suficientes.</p>`}
     </section>
 
     <section class="bloco"><h2>Foco da próxima semana</h2>
@@ -145,6 +180,17 @@ function desenharLeitura(raiz, app, ind, leitura) {
       </div></details>
     </section>`;
 
+  // O botão do cartão de foco guarda a decisão da semana sem passar pelo formulário.
+  raiz.addEventListener("click", async (ev) => {
+    const b = ev.target.closest("button[data-foco-assunto]");
+    if (!b) return;
+    const assuntoId = b.dataset.focoAssunto;
+    await app.salvarDecisao({ semana: s.inicio, assuntoId, em: app.hoje });
+    b.disabled = true;
+    b.textContent = "No foco da semana";
+    $("#f-decisao", raiz).value = assuntoId;
+    $("#msg-decisao", raiz).textContent = "Guardado. O foco aparece na tela de hoje.";
+  });
   $("#form-decisao", raiz).addEventListener("submit", async (ev) => {
     ev.preventDefault();
     const assuntoId = $("#f-decisao", raiz).value;
