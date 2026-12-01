@@ -97,6 +97,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .cartao .topo{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;justify-content:space-between}
 .cartao .topo b{overflow-wrap:anywhere}
 a.cartao{color:inherit;text-decoration:none}
+.materia{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent-strong);line-height:1.3}
 .data{font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums}
 .pill{display:inline-block;font-size:12.5px;font-weight:700;padding:3px 9px;white-space:nowrap}
 .pill.ac,.pill.resolvido{background:var(--good-bg);color:var(--good)}
@@ -147,10 +148,13 @@ details>.pilha{padding-top:4px}
 .menu{display:flex;flex-direction:column}
 .menu a{display:flex;flex-direction:column;gap:2px;padding:12px 0;min-height:44px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
 .menu a b{color:var(--accent-strong)}
-.linhas-sim{display:flex;flex-direction:column;gap:10px}
-.linhas-sim .lin{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 8px}
-.linhas-sim .lin b{grid-column:1/-1;font-size:14px}
-.linhas-sim .lin label{font-size:12.5px;color:var(--ink-2);display:flex;flex-direction:column;gap:2px}
+.sim-disc{border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:0;gap:8px}
+.sim-nome{font-family:var(--font);font-size:15px;font-weight:700}
+.sim-campos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sim-campos label{font-size:13px}
+.questao .topo h2{font-size:16px}
+button.menos{min-width:44px;padding:0 12px;font-size:22px;line-height:1}
+button.mais{width:100%;border-style:dashed;border-color:var(--accent-strong);color:var(--accent-strong)}
 nav.pe{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
 nav.pe ul{list-style:none;margin:0 auto;padding:0;max-width:640px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 nav.pe a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:var(--nav);color:var(--ink-2);text-decoration:none;font-size:12.5px;font-weight:600;border-top:3px solid transparent}
@@ -158,6 +162,14 @@ nav.pe a[aria-current="page"]{color:var(--ink);border-top-color:var(--accent)}
 nav.pe a .conta{font-size:11px;font-weight:700;color:var(--accent-strong);min-height:14px;font-variant-numeric:tabular-nums}
 #vivo{position:fixed;left:12px;right:12px;bottom:calc(var(--nav) + 10px + env(safe-area-inset-bottom));max-width:616px;margin:0 auto;background:var(--ink);color:#ffffff;border-radius:12px;padding:12px 14px;font-size:14px;z-index:6}
 #vivo:empty{display:none}
+.tour{position:fixed;inset:0;z-index:20}
+.tour-luz{position:fixed;border-radius:12px;box-shadow:0 0 0 9999px rgba(20,33,61,.62);pointer-events:none;transition:top .2s,left .2s,width .2s,height .2s}
+.tour-caixa{position:fixed;left:12px;right:12px;max-width:520px;margin:0 auto;background:var(--surface);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px;box-shadow:0 8px 30px rgba(20,33,61,.25)}
+.tour-caixa:focus{outline:none}
+.tour-passo{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-strong)}
+.tour-caixa h2{font-size:18px}
+.tour-espaco{flex:1}
+@media (prefers-reduced-motion:reduce){.tour-luz{transition:none}}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
 </head>

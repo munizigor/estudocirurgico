@@ -57,7 +57,7 @@ function telaSessoes(raiz, rota, app) {
         const r = app.nucleo.resumoSessao(d, s.id);
         return `<article class="cartao" data-sessao="${esc(s.id)}"><div class="topo"><b>${brCurta(s.data)}, ${esc(cat.nomeDaDisciplina(s.disciplinaId))}</b>${s.tipo === "medicao" ? pill("neutra", "Medição") : ""}${r.incompleta ? pill("tratar", `Faltam ${r.faltamDetalhar}`) : ""}${r.inconsistente ? pill("ec", "Números não fecham") : ""}</div>
           <p>${s.acertosCerteza} de ${s.total} com certeza</p>
-          <div class="linha">${r.incompleta ? `<a class="botao pri" href="${link("detalhar", s.id)}">Detalhar</a>` : ""}<a class="botao" href="#registrar?editar=${encodeURIComponent(s.id)}">Corrigir</a><button type="button" class="perigo" data-apagar-sessao="${esc(s.id)}">Apagar</button></div></article>`;
+          <div class="linha">${r.incompleta ? `<a class="botao pri" href="${link("detalhar", s.id)}">Detalhar</a>` : ""}<a class="botao" href="#sessao?editar=${encodeURIComponent(s.id)}">Corrigir</a><button type="button" class="perigo" data-apagar-sessao="${esc(s.id)}">Apagar</button></div></article>`;
       }).join("") : `<p class="vazio">Nenhuma sessão.</p>`}
     </section>
     <section class="bloco"><h2>Simulados</h2>

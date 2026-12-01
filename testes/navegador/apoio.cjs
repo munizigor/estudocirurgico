@@ -40,12 +40,22 @@ const pronto = (p) => p.waitForFunction(() => window.cadernoApp && window.cadern
 const vivas = (p) => p.evaluate(() => window.cadernoApp.caderno.diario.tentativas.filter((t) => !t.apagadoEm && !t.exemplo).length);
 const esperarVivas = (p, n, opcoes) => p.waitForFunction((q) => window.cadernoApp && window.cadernoApp.caderno && window.cadernoApp.caderno.diario.tentativas.filter((t) => !t.apagadoEm && !t.exemplo).length === q, n, opcoes);
 
-async function novaPagina(contexto, base, { semIndexedDB = false, semLocalStorage = false } = {}) {
+async function novaPagina(contexto, base, { semIndexedDB = false, semLocalStorage = false, comTour = false } = {}) {
   const pagina = await contexto.newPage();
   const erros = [];
   pagina.on("pageerror", (e) => erros.push("pageerror: " + e.message));
   pagina.on("console", (m) => { if (m.type() === "error" && !/fonts|ERR_FAILED|Failed to load resource/.test(m.text())) erros.push("console: " + m.text()); });
   await pagina.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
+  // O tour abre sozinho na primeira visita à tela de hoje. Os testes que não tratam dele começam com o tour já visto.
+  if (!comTour) {
+    await pagina.addInitScript(() => {
+      try {
+        const prefs = JSON.parse(localStorage.getItem("ec.caderno.prefs") || "{}");
+        prefs.tourVisto = true;
+        localStorage.setItem("ec.caderno.prefs", JSON.stringify(prefs));
+      } catch (e) { /* sem localStorage: o tour é fechado em escolherProva */ }
+    });
+  }
   if (semIndexedDB) await pagina.addInitScript(() => { Object.defineProperty(window, "indexedDB", { value: undefined, configurable: true }); });
   if (semLocalStorage) await pagina.addInitScript(() => { Object.defineProperty(window, "localStorage", { get() { throw new Error("bloqueado"); }, configurable: true }); });
   pagina.erros = erros;
@@ -70,13 +80,17 @@ async function comDiarioV1(p, registros = REGISTROS_V1) {
 }
 
 // Escolhe o edital da PMDF na tela de primeira abertura.
-async function escolherProva(p, { teto = null } = {}) {
+async function escolherProva(p, { teto = null, fecharTour = true } = {}) {
   await p.waitForSelector('input[name="prova"][value="pmdf-cfp-2023"]');
   await p.check('input[name="prova"][value="pmdf-cfp-2023"]');
   if (teto !== null) await p.fill("#f-teto", String(teto));
   await p.click("#salvar");
   await p.waitForFunction(() => location.hash === "#hoje" || location.hash === "#classificar");
   await p.waitForSelector("#tela h1");
+  if (fecharTour) {
+    await p.waitForTimeout(200);
+    if (await p.locator(".tour").count()) await p.click('.tour [data-tour="pular"]');
+  }
 }
 
 const marcar = (p, grupo, valor) => p.locator(`#g-${grupo} label.op`, { hasText: new RegExp("^" + valor + "$") }).click();
@@ -100,12 +114,27 @@ async function preencherQuestao(p, { ponto, assunto = 1, marquei = "A", gabarito
   if (referencia) await p.fill("#f-ref", referencia);
 }
 
-async function registrarQuestao(p, dados) {
-  await ir(p, "#questao");
+// Preenche o bloco i da tela de registrar questões.
+async function preencherBloco(p, i, { ponto, assunto = 1, marquei = "A", gabarito = "B", certeza = "Certeza", causa = "Esqueci", mudanca = "Anotação do teste" } = {}) {
+  if (!(await p.inputValue(`#q-disc-${i}`))) await p.selectOption(`#q-disc-${i}`, { index: 1 });
+  await p.fill(`#q-ponto-${i}`, ponto);
+  if (await p.locator(`#q-ass-${i}`).isVisible()) await p.selectOption(`#q-ass-${i}`, { index: assunto });
+  const op = (grupo, valor) => p.locator(`#q-${grupo}-${i} label.op`, { hasText: new RegExp("^" + valor + "$") }).click();
+  await op("marquei", marquei);
+  await op("certeza", certeza);
+  await op("gabarito", gabarito);
+  if (!(marquei === gabarito && certeza === "Certeza")) {
+    await op("causa", causa);
+    if (mudanca) await p.fill(`#q-mudanca-${i}`, mudanca);
+  }
+}
+
+async function registrarQuestao(p, dados, { esperar = true } = {}) {
+  await ir(p, "#registrar");
   const antes = await vivas(p);
-  await preencherQuestao(p, dados);
+  await preencherBloco(p, 1, dados);
   await p.click("#salvar");
-  await esperarVivas(p, antes + 1);
+  if (esperar) await esperarVivas(p, antes + 1);
 }
 
 async function lerBanco(pagina) {
@@ -144,4 +173,4 @@ function corredor() {
   };
 }
 
-module.exports = { servir, hoje, iso, diaIso, REGISTROS_V1, pronto, vivas, esperarVivas, novaPagina, ir, comDiarioV1, escolherProva, marcar, preencherQuestao, registrarQuestao, lerBanco, corredor };
+module.exports = { servir, hoje, iso, diaIso, REGISTROS_V1, pronto, vivas, esperarVivas, novaPagina, ir, comDiarioV1, escolherProva, marcar, preencherQuestao, preencherBloco, registrarQuestao, lerBanco, corredor };

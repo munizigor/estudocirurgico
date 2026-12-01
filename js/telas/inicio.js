@@ -63,10 +63,19 @@ function telaInicio(raiz, rota, app) {
     ${outra ? "" : `<p class="linha"><a href="#mais/copia">Trazer cópia de outro aparelho</a><a href="#mais/ajuda">Como usar</a></p>`}`;
 
   const form = $("#form", raiz);
-  const alternar = () => $("#manual", raiz).classList.toggle("oculto", (form.querySelector('input[name="prova"]:checked') || {}).value !== "__manual");
-  form.addEventListener("change", alternar);
+  // A data da prova vem do edital modelo como sugestão. Depois que o aluno mexe nela, ela não muda mais sozinha.
+  let modelosPorId = {};
+  let dataMexida = false;
+  $("#f-prova", raiz).addEventListener("input", () => { dataMexida = true; });
+  const alternar = () => {
+    const escolha = (form.querySelector('input[name="prova"]:checked') || {}).value;
+    $("#manual", raiz).classList.toggle("oculto", escolha !== "__manual");
+    if (!dataMexida) $("#f-prova", raiz).value = (modelosPorId[escolha] || {}).dataProva || "";
+  };
+  form.addEventListener("change", (ev) => { if (ev.target.name === "prova") alternar(); });
   app.caderno.modelosDisponiveis().then((modelos) => {
     if (!raiz.isConnected) return;
+    modelosPorId = Object.fromEntries(modelos.map((m) => [m.id, m]));
     $("#modelos", raiz).innerHTML = modelos.map((m, i) => `<label class="caixa-marcar"><input type="radio" name="prova" value="${esc(m.id)}"${i === 0 && modelos.length === 1 ? " checked" : ""}><span><b>${esc(m.nome)}</b></span></label>`).join("");
     alternar();
   }).catch(() => {

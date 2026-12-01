@@ -53,7 +53,7 @@ function cartaoDaRecomendacao(r, cat, app, semana) {
       rotulo: pontosEmAberto === 1 ? "ponto em aberto" : "pontos em aberto",
       extras: `<div class="linha">${etiquetas.join("")}</div>`,
       acoes: `<button type="button" class="pri" data-foco-assunto="${esc(assuntoId)}"${jaNoFoco ? " disabled" : ""}>${jaNoFoco ? "No foco da semana" : "Pôr no foco da semana"}</button>
-        <a class="botao" href="#registrar?d=${encodeURIComponent(disciplinaId)}&a=${encodeURIComponent(assuntoId)}">Registrar sessão</a>`,
+        <a class="botao" href="#registrar?d=${encodeURIComponent(disciplinaId)}&a=${encodeURIComponent(assuntoId)}">Registrar questões</a>`,
     });
   }
   if (r.tipo === "causa-dominante") {
@@ -73,7 +73,7 @@ function cartaoDaRecomendacao(r, cat, app, semana) {
       numero: r.numeros.assuntos,
       rotulo: r.numeros.assuntos === 1 ? "assunto nunca testado" : "assuntos nunca testados",
       extras: `<ul class="lista-curta">${assuntoIds.slice(0, 3).map((id) => `<li>${esc(cat.nomeDoAssunto(id))}</li>`).join("")}</ul>`,
-      acoes: `<a class="botao pri" href="#registrar?d=${encodeURIComponent(disciplinaId)}&a=${encodeURIComponent(assuntoIds[0])}">Registrar sessão</a>`,
+      acoes: `<a class="botao pri" href="#registrar?d=${encodeURIComponent(disciplinaId)}&a=${encodeURIComponent(assuntoIds[0])}">Registrar questões</a>`,
     });
   }
   return "";
@@ -134,7 +134,7 @@ function desenharLeitura(raiz, app, ind, leitura) {
         ${med.porDisciplina.length ? `<table><thead><tr><th>Disciplina</th><th class="n">Partida</th><th class="n">Agora</th></tr></thead><tbody>${med.porDisciplina.map((l) => `<tr><td>${esc(cat.nomeDaDisciplina(l.disciplinaId))}</td><td class="n">${porcento(l.primeira)} (${l.primeira.questoes})</td><td class="n">${porcento(l.maisRecente)} (${l.maisRecente.questoes})</td></tr>`).join("")}</tbody></table>` : ""}`
         : med.primeira ? `<div class="grade" id="medicoes"><div class="num"><span>Ponto de partida, ${br(med.primeira.data)}</span><b>${porcento(med.primeira.geral)}</b><span>${deQuantas(med.primeira.geral)}</span></div></div>`
           : `<p class="vazio">Sem ponto de partida ainda (30 questões do seu concurso).</p>`}
-      <div class="linha"><a class="botao" href="#registrar?tipo=medicao">${med.primeira ? "Nova medição" : "Registrar ponto de partida"}</a></div>
+      <div class="linha"><a class="botao" href="#sessao?tipo=medicao">${med.primeira ? "Nova medição" : "Registrar ponto de partida"}</a></div>
     </section>
 
     <section class="bloco"><h2>Mais números</h2>

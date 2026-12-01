@@ -34,6 +34,12 @@ export function avisos(app) {
   return saida.join("");
 }
 
+// A matéria do cartão, numa linha curta acima do nome, para o aluno não confundir assuntos de disciplinas diferentes.
+function materia(app, disciplinaId) {
+  const nome = app.cat.nomeDaDisciplina(disciplinaId);
+  return nome ? `<span class="materia">${esc(nome)}</span>` : "";
+}
+
 // Na lista de revisão, a etiqueta do cartão diz por que o ponto está ali (o motivo vem do núcleo).
 function etiquetaDoMotivo(m) {
   if (m.principal === "erro-com-certeza") return pill("ec", "Erro com certeza");
@@ -44,6 +50,7 @@ function etiquetaDoMotivo(m) {
 
 function cartaoDoPonto(app, p, corpo, acoes, etiqueta = pill(p.situacao, SITUACOES[p.situacao])) {
   return `<article class="cartao" data-ponto="${esc(p.pontoId)}">
+    ${materia(app, p.disciplinaId)}
     <div class="topo"><b>${esc(p.nome)}</b>${etiqueta}</div>
     ${corpo}
     <div class="linha">${acoes}</div>
@@ -105,13 +112,14 @@ function desenharHoje(raiz, app) {
 
   const t = h.testar.itens;
   const itemDeTeste = (x) => `<article class="cartao">
+    ${materia(app, x.disciplinaId)}
     <div class="topo"><b>${esc(cat.nomeDoAssunto(x.assuntoId))}</b>${pill("neutra", x.tipo === "nunca" ? "Nunca testado" : "Frio")}</div>
-    <div class="linha"><a class="botao" href="#registrar?d=${encodeURIComponent(x.disciplinaId)}&a=${encodeURIComponent(x.assuntoId)}">Registrar sessão</a></div></article>`;
+    <div class="linha"><a class="botao" href="#registrar?d=${encodeURIComponent(x.disciplinaId)}&a=${encodeURIComponent(x.assuntoId)}">Registrar questões</a></div></article>`;
   partes.push(`<section class="bloco" id="s-testar"><h2>Questões novas</h2>
     ${t.length ? `${t.slice(0, 3).map(itemDeTeste).join("")}
       ${t.length > 3 ? `<details><summary>Ver mais assuntos</summary><div class="pilha">${t.slice(3, 40).map(itemDeTeste).join("")}</div></details>` : ""}`
       : `<p class="vazio">Todos os assuntos têm questão recente.</p>`}
-    <div class="linha"><a class="botao pri" href="#registrar">Registrar sessão</a></div>
+    <div class="linha"><a class="botao pri" href="#registrar">Registrar questões</a></div>
   </section>`);
 
   raiz.innerHTML = partes.join("");
@@ -148,7 +156,7 @@ function desenharRetaFinal(raiz, app) {
   raiz.innerHTML = `<div class="pilha"><h1 tabindex="-1">Revisão geral</h1></div>
     ${reta.itens.length ? reta.itens.slice(0, limite).map((p) => {
       const notas = p.anotacoes;
-      return `<article class="cartao"><div class="topo"><b>${esc(p.nome)}</b>${pill(p.situacao, SITUACOES[p.situacao])}</div>
+      return `<article class="cartao">${materia(app, p.disciplinaId)}<div class="topo"><b>${esc(p.nome)}</b>${pill(p.situacao, SITUACOES[p.situacao])}</div>
         ${notas.length ? `<ul>${notas.map((n) => `<li><span class="data">${brCurta(n.data)}</span> ${esc(n.texto)}</li>`).join("")}</ul>` : ""}
         <div class="linha"><a class="botao" href="${link("ponto", p.pontoId)}">Ver o ponto</a></div></article>`;
     }).join("") 

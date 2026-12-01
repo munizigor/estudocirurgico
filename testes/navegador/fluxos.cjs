@@ -4,7 +4,7 @@
 
 const assert = require("node:assert/strict");
 const { chromium, devices } = require("playwright");
-const { servir, diaIso, pronto, novaPagina, ir, escolherProva, marcar, preencherQuestao, lerBanco, corredor } = require("./apoio.cjs");
+const { servir, diaIso, pronto, novaPagina, ir, escolherProva, marcar, preencherQuestao, preencherBloco, lerBanco, corredor } = require("./apoio.cjs");
 
 const { caso, fechar } = corredor();
 const CELULAR = devices["Pixel 7"];
@@ -60,7 +60,7 @@ async function registrarSessao(p, { total, acertos, data, disciplina = 1 }) {
 
   await caso("uma sessão de 30 questões pede dois números, e o detalhe cobra a causa de cada questão que sobrou", async () => {
     const { ctx, p } = await abrirComProva(navegador, base);
-    await ir(p, "#registrar");
+    await ir(p, "#sessao");
     const inicio = Date.now();
     await p.selectOption("#f-disc", { label: "Língua Portuguesa" });
     await p.fill("#f-total", "30");
@@ -217,9 +217,9 @@ async function registrarSessao(p, { total, acertos, data, disciplina = 1 }) {
     const s = await p.evaluate(() => window.cadernoApp.calc.indicadores.semana);
     const dias = (isoData) => Math.round((new Date(isoData + "T12:00:00") - new Date(diaIso0 + "T12:00:00")) / 86400000);
     const diaIso0 = diaIso(0);
-    await ir(p, "#registrar");
+    await ir(p, "#sessao");
     await registrarSessao(p, { total: 20, acertos: 20, data: s.inicio });
-    await ir(p, "#registrar");
+    await ir(p, "#sessao");
     await registrarSessao(p, { total: 10, acertos: 10, data: s.anteriorInicio });
     await semear(p, [
       { nome: "Voltou na semana", tentativas: [{ dias: dias(s.anteriorInicio), l: "ed" }, { dias: dias(s.inicio), l: "ec" }] },
@@ -250,15 +250,15 @@ async function registrarSessao(p, { total, acertos, data, disciplina = 1 }) {
 
   await caso("quem refaz o ponto de partida vê os dois resultados lado a lado", async () => {
     const { ctx, p } = await abrirComProva(navegador, base);
-    await ir(p, "#registrar?tipo=medicao");
+    await ir(p, "#sessao?tipo=medicao");
     await registrarSessao(p, { total: 30, acertos: 12, data: diaIso(-20) });
     // As questões que sobraram vão para o detalhamento, como em qualquer sessão. A medição já vale com os números da sessão.
     await p.waitForFunction(() => location.hash.startsWith("#detalhar/"));
-    await ir(p, "#registrar?tipo=medicao");
+    await ir(p, "#sessao?tipo=medicao");
     await p.waitForFunction(() => document.querySelectorAll("#medicoes .num").length === 1);
     await registrarSessao(p, { total: 30, acertos: 21 });
     await p.waitForFunction(() => location.hash.startsWith("#detalhar/"));
-    await ir(p, "#registrar?tipo=medicao");
+    await ir(p, "#sessao?tipo=medicao");
     await p.waitForFunction(() => document.querySelectorAll("#medicoes .num").length === 2);
     await ir(p, "#semana");
     await p.waitForSelector("#medicoes");
@@ -279,12 +279,14 @@ async function registrarSessao(p, { total, acertos, data, disciplina = 1 }) {
     await p.fill("#s-total-0", "10");
     await p.fill("#s-total-1", "10");
     await p.fill("#s-acertos-0", "6");
-    await p.fill("#s-erros-0", "3");
+    await p.fill("#s-brancos-0", "1");
+    // Os erros saem da conta, e a tela mostra o resultado na hora.
+    assert.match(await p.locator('.sim-disc[data-disc] [data-c="resultado"]').first().innerText(), /3 erros/);
     await p.fill("#s-acertos-1", "9");
-    await p.fill("#s-erros-1", "9");
+    await p.fill("#s-brancos-1", "5");
     await p.click("#salvar");
-    assert.match(await p.innerText("#erros"), /acertos e erros passam do total/);
-    await p.fill("#s-erros-1", "0");
+    assert.match(await p.innerText("#erros"), /acertos e brancos passam do total/);
+    await p.fill("#s-brancos-1", "1");
     await p.click("#salvar");
     await p.waitForFunction(() => location.hash.startsWith("#questao?simulado="));
     await p.waitForSelector("#f-ponto");
@@ -310,12 +312,12 @@ async function registrarSessao(p, { total, acertos, data, disciplina = 1 }) {
     await p.fill("#f-disciplinas", "Direito Penal\nLíngua Portuguesa");
     await p.click("#salvar");
     await p.waitForFunction(() => location.hash === "#hoje");
-    await ir(p, "#questao");
-    await p.selectOption("#f-disc", { label: "Direito Penal" });
-    await p.fill("#f-ponto", "Erro de tipo");
-    await p.selectOption("#f-assunto", "__novo");
-    await p.fill("#f-assunto-novo", "Teoria do crime");
-    await preencherQuestao(p, { marquei: "Certo", gabarito: "Errado" });
+    await ir(p, "#registrar");
+    await p.selectOption("#q-disc-1", { label: "Direito Penal" });
+    await p.fill("#q-ponto-1", "Erro de tipo");
+    await p.selectOption("#q-ass-1", "__novo");
+    await p.fill("#q-novo-1", "Teoria do crime");
+    await preencherBloco(p, 1, { ponto: "Erro de tipo", marquei: "Certo", gabarito: "Errado" });
     await p.click("#salvar");
     await p.waitForFunction(() => window.cadernoApp.caderno.diario.tentativas.length === 1);
     await p.reload();
@@ -323,6 +325,70 @@ async function registrarSessao(p, { total, acertos, data, disciplina = 1 }) {
     const banco = await lerBanco(p);
     assert.equal(banco.assuntos.find((a) => a.nome === "Teoria do crime").disciplinaId, banco.disciplinas.find((d) => d.nome === "Direito Penal").id);
     assert.equal(banco.pontos[0].assuntoId, banco.assuntos[0].id);
+    assert.deepEqual(p.erros, []);
+    await ctx.close();
+  });
+
+  await caso("o registro lança várias questões de uma vez, com + para acrescentar e − para tirar", async () => {
+    const { ctx, p } = await abrirComProva(navegador, base);
+    await ir(p, "#registrar");
+    assert.equal(await p.locator(".questao").count(), 1);
+    assert.equal(await p.locator('.questao [data-remover]').isVisible(), false, "a única questão não pode ser tirada");
+    await p.selectOption("#q-disc-1", { label: "Língua Portuguesa" });
+    await preencherBloco(p, 1, { ponto: "Crase antes de pronome", assunto: 5, marquei: "A", gabarito: "A" });
+    assert.equal(await p.locator('.questao[data-i="1"] [data-c="erro"]').isVisible(), false, "acerto com certeza não pede causa");
+    await p.click("#mais-questao");
+    // A questão nova já vem com a disciplina e o assunto da anterior.
+    assert.equal(await p.inputValue("#q-disc-2"), await p.inputValue("#q-disc-1"));
+    assert.equal(await p.inputValue("#q-ass-2"), await p.inputValue("#q-ass-1"));
+    await preencherBloco(p, 2, { ponto: "Regência do verbo assistir", causa: "Confundi" });
+    await p.click("#mais-questao");
+    assert.equal(await p.innerText("#salvar"), "Salvar 3 questões");
+    await p.click('.questao[data-i="3"] [data-remover]');
+    assert.equal(await p.locator(".questao").count(), 2);
+    assert.equal(await p.innerText("#salvar"), "Salvar 2 questões");
+    // Sem a causa do erro, nada é guardado e o aviso aparece na própria questão.
+    await p.locator('input[name="causa-2"]:checked').evaluate((e) => { e.checked = false; });
+    await p.click("#salvar");
+    assert.match(await p.innerText('.questao[data-i="2"] [data-c="erros"]'), /Escolha a causa/);
+    assert.equal(await p.evaluate(() => window.cadernoApp.caderno.diario.tentativas.filter((t) => !t.exemplo).length), 0);
+    await p.locator("#q-causa-2 label.op", { hasText: /^Confundi$/ }).click();
+    await p.click("#salvar");
+    await p.waitForFunction(() => window.cadernoApp.caderno.diario.tentativas.filter((t) => !t.exemplo && !t.apagadoEm).length === 2);
+    assert.match(await p.innerText("#vivo"), /2 questões registradas/);
+    const r = await p.evaluate(() => window.cadernoApp.calc.pontos.map((x) => [x.nome, x.situacao]).sort());
+    assert.deepEqual(r, [["Crase antes de pronome", "sem"], ["Regência do verbo assistir", "acomp"]]);
+    assert.deepEqual(p.erros, []);
+    await ctx.close();
+  });
+
+  await caso("o tour abre na primeira visita à tela de hoje, passa por todas as partes e não volta depois de visto", async () => {
+    const ctx = await navegador.newContext({ ...CELULAR });
+    const p = await novaPagina(ctx, base, { comTour: true });
+    // A data da prova já vem do edital modelo, e o aluno pode mudar.
+    await p.waitForSelector('input[name="prova"][value="pmdf-cfp-2023"]');
+    assert.equal(await p.inputValue("#f-prova"), "2027-06-30");
+    await escolherProva(p, { fecharTour: false });
+    await p.waitForSelector(".tour-caixa");
+    const total = Number((await p.innerText(".tour-passo")).match(/de (\d+)/i)[1]);
+    assert.ok(total >= 6, "o tour deveria ter pelo menos seis passos");
+    for (let i = 1; i < total; i++) {
+      assert.match(await p.innerText(".tour-passo"), new RegExp(`^${i} de ${total}$`, "i"));
+      await p.click('.tour [data-tour="proximo"]');
+    }
+    assert.equal(await p.innerText('.tour [data-tour="proximo"]'), "Começar");
+    await p.click('.tour [data-tour="proximo"]');
+    assert.equal(await p.locator(".tour").count(), 0);
+    await p.reload();
+    await pronto(p);
+    await p.waitForTimeout(300);
+    assert.equal(await p.locator(".tour").count(), 0, "o tour voltou depois de visto");
+    // Pelo Mais, o aluno revê o tour, e o Esc fecha.
+    await ir(p, "#mais");
+    await p.click("#ver-tour");
+    await p.waitForSelector(".tour-caixa");
+    await p.keyboard.press("Escape");
+    assert.equal(await p.locator(".tour").count(), 0);
     assert.deepEqual(p.erros, []);
     await ctx.close();
   });

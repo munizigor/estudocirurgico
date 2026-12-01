@@ -4,13 +4,8 @@
 import {
   $, $$, esc, br, brCurta, plural, link, pill, novoId, grupoOps, valorDe, alternativas, mostrarErros,
   LEITURAS, SITUACOES, CAUSAS_POR_FAMILIA, fraseDaCausa, porcento,
-  camposDeAssunto, ligarAssunto, assuntoEscolhido,
+  camposDeAssunto, ligarAssunto, assuntoEscolhido, opcoesDeDisciplina, opcoesDeAssunto,
 } from "./base.js";
-
-function abas(atual) {
-  const itens = [["sessao", "#registrar", "Sessão"], ["questao", "#questao", "Uma questão"], ["simulado", "#simulado", "Simulado"], ["medicao", "#registrar?tipo=medicao", "Medição"]];
-  return `<nav class="abas" aria-label="Tipos de registro">${itens.map(([id, href, nome]) => `<a href="${href}"${id === atual ? ' aria-current="page"' : ""}>${nome}</a>`).join("")}</nav>`;
-}
 
 const inteiro = (v) => (String(v).trim() === "" ? NaN : Number(v));
 
@@ -43,7 +38,7 @@ function telaSessao(raiz, rota, app) {
   const assuntoId = editando ? editando.assuntoId || "" : rota.q.get("a") || "";
   const titulo = editando ? "Corrigir sessão" : medicao ? "Medição" : "Sessão de questões";
 
-  raiz.innerHTML = `${editando ? "" : abas(medicao ? "medicao" : "sessao")}
+  raiz.innerHTML = `
     <div class="pilha"><h1 tabindex="-1">${titulo}</h1></div>
     <form id="form" class="pilha" novalidate autocomplete="off">
       ${camposDeAssunto(cat, { disciplinaId, assuntoId, opcional: true })}
@@ -104,7 +99,7 @@ function telaSessao(raiz, rota, app) {
       app.ir(link("detalhar", sessao.id));
     } else {
       app.dizer(`Sessão de ${plural(sessao.total, "questão", "questões")} registrada.`);
-      app.ir(medicao ? "#registrar?tipo=medicao" : "#registrar");
+      app.ir(medicao ? "#sessao?tipo=medicao" : "#sessao");
     }
   });
 }
@@ -323,12 +318,206 @@ function montarQuestao(raiz, app, cfg) {
   });
 }
 
-/* ---------- Telas que usam o formulário ---------- */
+/* ---------- Registrar: várias questões, uma por bloco ---------- */
+
+// Cada bloco é uma questão. O botão + acrescenta outra, já com a disciplina e o assunto da anterior, e o − tira a questão.
+// Os campos de cada bloco têm o número do bloco no id, para os rótulos e o leitor de tela acharem o campo certo.
+function blocoDeQuestao(i, app, { disciplinaId = "", assuntoId = "" } = {}) {
+  const cat = app.cat;
+  const alts = alternativas(cat.concurso.tipoQuestao);
+  return `<section class="questao cartao" data-i="${i}" aria-labelledby="q-titulo-${i}">
+    <div class="topo"><h2 id="q-titulo-${i}">Questão</h2>
+      <button type="button" class="menos" data-remover="${i}" aria-label="Tirar esta questão">−</button></div>
+    <div class="campo"><label for="q-disc-${i}">Disciplina</label><select id="q-disc-${i}" data-c="disc">${opcoesDeDisciplina(cat, disciplinaId)}</select></div>
+    <div class="campo"><label for="q-ponto-${i}">Ponto do conteúdo</label>
+      <input type="text" id="q-ponto-${i}" data-c="ponto" list="q-lista-${i}" placeholder="Ex.: penas vedadas na Constituição" autocomplete="off"><datalist id="q-lista-${i}"></datalist></div>
+    <div class="campo" data-c="caixa-assunto"><label for="q-ass-${i}">Assunto do ponto</label><select id="q-ass-${i}" data-c="ass">${opcoesDeAssunto(cat, disciplinaId, assuntoId, { opcional: false })}</select></div>
+    <div class="campo oculto" data-c="caixa-novo"><label for="q-novo-${i}">Nome do assunto novo</label><input type="text" id="q-novo-${i}" data-c="novo" autocomplete="off"></div>
+    <fieldset><legend>Marquei</legend><div class="ops" id="q-marquei-${i}">${grupoOps("marquei-" + i, alts)}</div></fieldset>
+    <fieldset><legend>Certeza ou dúvida?</legend><div class="ops" id="q-certeza-${i}">${grupoOps("certeza-" + i, [["certeza", "Certeza"], ["duvida", "Dúvida"]])}</div></fieldset>
+    <fieldset><legend>Gabarito</legend><div class="ops" id="q-gabarito-${i}">${grupoOps("gabarito-" + i, alts)}</div></fieldset>
+    <p data-c="leitura" aria-live="polite"></p>
+    <div class="pilha oculto" data-c="erro">
+      <fieldset id="q-causa-${i}"><legend>Causa</legend>
+        ${CAUSAS_POR_FAMILIA.map(([familia, causas]) => `<div class="ops" role="group" aria-label="${esc(familia)}">${grupoOps("causa-" + i, causas)}</div>`).join("")}
+      </fieldset>
+      <p class="aviso oculto" data-c="prescricao" aria-live="polite"></p>
+      <div class="campo"><label for="q-mudanca-${i}">O que mudei no material</label>
+        <textarea id="q-mudanca-${i}" data-c="mudanca" placeholder="O que marquei, o que é o certo e como reconhecer da próxima vez."></textarea></div>
+    </div>
+    <div data-c="erros" aria-live="assertive"></div>
+  </section>`;
+}
+
+const noBloco = (bloco, c) => bloco.querySelector(`[data-c="${c}"]`);
+const marcado = (bloco, nome) => valorDe(bloco, nome + "-" + bloco.dataset.i);
+
+function leituraDoBloco(app, bloco) {
+  const m = marcado(bloco, "marquei"), g = marcado(bloco, "gabarito"), c = marcado(bloco, "certeza");
+  return m && g && c ? app.nucleo.leitura({ marquei: m, gabarito: g, certeza: c }) : null;
+}
+
+function atualizarBloco(app, bloco) {
+  const cat = app.cat;
+  const ponto = app.nucleo.acharPontoPorNome(app.caderno.diario, noBloco(bloco, "ponto").value);
+  const ass = noBloco(bloco, "ass");
+  noBloco(bloco, "caixa-assunto").classList.toggle("oculto", !!ponto);
+  noBloco(bloco, "caixa-novo").classList.toggle("oculto", !!ponto || ass.value !== "__novo");
+  const cod = leituraDoBloco(app, bloco);
+  noBloco(bloco, "leitura").innerHTML = cod ? pill(cod, LEITURAS[cod]) : "";
+  noBloco(bloco, "erro").classList.toggle("oculto", !cod || cod === "ac");
+  const causa = marcado(bloco, "causa");
+  const pr = noBloco(bloco, "prescricao");
+  pr.classList.toggle("oculto", !causa);
+  pr.innerHTML = causa ? `<span><b>${esc(causa)}.</b> ${esc(fraseDaCausa(causa))}</span>` : "";
+  const lista = bloco.querySelector("datalist");
+  const disc = noBloco(bloco, "disc").value;
+  if (lista.dataset.disc !== disc) {
+    lista.dataset.disc = disc;
+    lista.innerHTML = cat.pontosDe(disc).slice(0, 400).map((p) => `<option value="${esc(p.nome)}">`).join("");
+  }
+}
+
+function telaQuestoes(raiz, rota, app) {
+  const cat = app.cat;
+  const preferida = cat.disciplinas.some((x) => x.id === app.prefs.disciplina) ? app.prefs.disciplina : "";
+  let proximo = 0;
+  raiz.innerHTML = `<div class="pilha"><h1 tabindex="-1">Registrar questões</h1></div>
+    <form id="form" class="pilha" novalidate autocomplete="off">
+      <div id="blocos" class="pilha"></div>
+      <div class="linha"><button type="button" id="mais-questao" class="mais">+ Questão</button></div>
+      <details><summary>Dia</summary><div class="campo"><label for="f-data">Dia</label><input type="date" id="f-data" value="${app.hoje}" max="${app.hoje}"></div></details>
+      <div id="erros" aria-live="assertive"></div>
+      <div class="linha"><button class="pri" type="submit" id="salvar">Salvar</button></div>
+    </form>
+    <p class="linha"><a href="#simulado">Registrar simulado</a></p>`;
+  const blocos = $("#blocos", raiz);
+
+  const numerar = () => {
+    const todos = $$(".questao", blocos);
+    todos.forEach((b, k) => {
+      $("h2", b).textContent = todos.length > 1 ? `Questão ${k + 1}` : "Questão";
+      b.querySelector("[data-remover]").classList.toggle("oculto", todos.length === 1);
+    });
+    $("#salvar", raiz).textContent = todos.length > 1 ? `Salvar ${todos.length} questões` : "Salvar";
+  };
+  const acrescentar = (base = {}) => {
+    const i = ++proximo;
+    blocos.insertAdjacentHTML("beforeend", blocoDeQuestao(i, app, base));
+    const bloco = blocos.lastElementChild;
+    atualizarBloco(app, bloco);
+    numerar();
+    return bloco;
+  };
+  const primeiro = acrescentar({ disciplinaId: rota.q.get("d") || preferida, assuntoId: rota.q.get("a") || "" });
+  const alvoInicial = noBloco(primeiro, noBloco(primeiro, "disc").value ? "ponto" : "disc");
+  alvoInicial.dataset.foco = "";
+
+  $("#mais-questao", raiz).addEventListener("click", () => {
+    const ultimo = blocos.lastElementChild;
+    const ass = ultimo ? noBloco(ultimo, "ass").value : "";
+    const bloco = acrescentar({ disciplinaId: ultimo ? noBloco(ultimo, "disc").value : "", assuntoId: ass === "__novo" ? "" : ass });
+    noBloco(bloco, noBloco(bloco, "disc").value ? "ponto" : "disc").focus();
+  });
+  blocos.addEventListener("click", (ev) => {
+    const b = ev.target.closest("[data-remover]");
+    if (!b || $$(".questao", blocos).length === 1) return;
+    const bloco = b.closest(".questao");
+    const vizinho = bloco.previousElementSibling || bloco.nextElementSibling;
+    bloco.remove();
+    numerar();
+    noBloco(vizinho, "ponto").focus();
+  });
+  blocos.addEventListener("change", (ev) => {
+    const bloco = ev.target.closest(".questao");
+    if (!bloco) return;
+    if (ev.target.dataset.c === "disc") noBloco(bloco, "ass").innerHTML = opcoesDeAssunto(cat, ev.target.value, "", { opcional: false });
+    atualizarBloco(app, bloco);
+    if (ev.target.dataset.c === "ass" && ev.target.value === "__novo") noBloco(bloco, "novo").focus();
+  });
+  blocos.addEventListener("input", (ev) => {
+    if (ev.target.dataset.c === "ponto") atualizarBloco(app, ev.target.closest(".questao"));
+  });
+
+  $("#form", raiz).addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const data = $("#f-data", raiz).value;
+    const todos = $$(".questao", blocos);
+    const lidos = [];
+    let primeiroComErro = null;
+    for (const bloco of todos) {
+      const msgs = [];
+      const nome = noBloco(bloco, "ponto").value.trim();
+      const achado = app.nucleo.acharPontoPorNome(app.caderno.diario, nome);
+      const cod = leituraDoBloco(app, bloco);
+      const dados = {
+        data, pontoId: achado ? achado.id : nome ? "ponto-novo" : "",
+        marquei: marcado(bloco, "marquei"), gabarito: marcado(bloco, "gabarito"), certeza: marcado(bloco, "certeza") || undefined,
+        causa: cod && cod !== "ac" ? marcado(bloco, "causa") : "", mudanca: cod && cod !== "ac" ? noBloco(bloco, "mudanca").value.trim() : "",
+        origem: "estudo",
+      };
+      for (const p of app.nucleo.validarNovaTentativa(app.nucleo.novaTentativa(dados, { id: "x", agora: 0 }))) msgs.push(ERROS_DA_QUESTAO[p.campo] || "Confira os campos.");
+      if (nome && !achado) {
+        const ass = noBloco(bloco, "ass").value;
+        if (!noBloco(bloco, "disc").value) msgs.push("Escolha a disciplina.");
+        else if (!ass || (ass === "__novo" && !noBloco(bloco, "novo").value.trim())) msgs.push("Escolha o assunto do ponto.");
+      }
+      noBloco(bloco, "erros").innerHTML = [...new Set(msgs)].map((m) => `<p class="erro">${esc(m)}</p>`).join("");
+      if (msgs.length && !primeiroComErro) primeiroComErro = bloco;
+      lidos.push({ bloco, nome, dados });
+    }
+    if (primeiroComErro) {
+      primeiroComErro.scrollIntoView({ block: "start" });
+      noBloco(primeiroComErro, "ponto").focus({ preventScroll: true });
+      return;
+    }
+    $("#salvar", raiz).disabled = true;
+    let guardadas = 0;
+    try {
+      for (const { bloco, nome, dados } of lidos) {
+        // Dois blocos com o mesmo ponto novo criam o ponto uma vez só: o segundo já o encontra pelo nome.
+        let ponto = app.nucleo.acharPontoPorNome(app.caderno.diario, nome);
+        if (!ponto) {
+          const disciplinaId = noBloco(bloco, "disc").value;
+          let assuntoId = noBloco(bloco, "ass").value;
+          if (assuntoId === "__novo") {
+            const nomeAss = noBloco(bloco, "novo").value.trim();
+            const existentes = app.cat.assuntosDe(disciplinaId);
+            const igual = existentes.find((a) => a.nome.trim().toLowerCase() === nomeAss.toLowerCase());
+            if (igual) assuntoId = igual.id;
+            else {
+              const assunto = app.nucleo.novoAssunto({ disciplinaId, nome: nomeAss, ordem: existentes.reduce((m, a) => Math.max(m, a.ordem || 0), 0) + 1 }, { id: novoId(), agora: Date.now() });
+              await app.caderno.registrar("assuntos", assunto);
+              assuntoId = assunto.id;
+            }
+          }
+          ponto = app.nucleo.novoPonto({ assuntoId, nome }, { id: novoId(), agora: Date.now() });
+          await app.caderno.registrar("pontos", ponto);
+        }
+        const t = app.nucleo.novaTentativa({ ...dados, pontoId: ponto.id }, { id: novoId(), agora: Date.now() });
+        await app.guardar(() => app.caderno.registrar("tentativas", t));
+        guardadas++;
+      }
+      await app.removerExemplo();
+      app.salvarPref("disciplina", noBloco(todos[todos.length - 1], "disc").value);
+    } catch (e) {
+      console.error(e);
+      $("#salvar", raiz).disabled = false;
+      mostrarErros(raiz, [guardadas ? `${plural(guardadas, "questão foi guardada", "questões foram guardadas")}, mas a seguinte não. Confira os campos.` : "Não consegui guardar. Confira os campos."]);
+      for (const { bloco } of lidos.slice(0, guardadas)) bloco.remove();
+      numerar();
+      return;
+    }
+    app.dizer(guardadas === 1 ? "Questão registrada." : `${guardadas} questões registradas.`);
+    app.ir("#registrar");
+  });
+}
+
+/* ---------- Telas que usam o formulário de uma questão ---------- */
 
 function telaQuestao(raiz, rota, app) {
   const simulado = rota.q.get("simulado") ? app.caderno.diario.simulados.find((s) => s.id === rota.q.get("simulado") && !s.apagadoEm) : null;
   montarQuestao(raiz, app, {
-    cabecalho: simulado ? "" : abas("questao"),
     titulo: simulado ? "Erro do simulado" : "Uma questão",
     origem: simulado ? "simulado" : "estudo",
     simuladoId: simulado ? simulado.id : null,
@@ -354,8 +543,8 @@ function telaDetalhar(raiz, rota, app) {
   if (!r.incompleta) {
     raiz.innerHTML = `<h1 tabindex="-1">Sessão completa</h1>
       <p>Sessão de ${br(sessao.data)}: ${plural(aDetalhar, "questão detalhada", "questões detalhadas")}.</p>
-      ${r.inconsistente ? `<p class="aviso alerta">Há mais questões detalhadas do que a sessão comporta. <a href="#registrar?editar=${encodeURIComponent(sessao.id)}">Corrigir a sessão</a></p>` : ""}
-      <div class="linha"><a class="botao pri" href="#hoje">Hoje</a><a class="botao" href="#registrar">Outra sessão</a></div>`;
+      ${r.inconsistente ? `<p class="aviso alerta">Há mais questões detalhadas do que a sessão comporta. <a href="#sessao?editar=${encodeURIComponent(sessao.id)}">Corrigir a sessão</a></p>` : ""}
+      <div class="linha"><a class="botao pri" href="#hoje">Hoje</a><a class="botao" href="#registrar">Registrar questões</a></div>`;
     return;
   }
   montarQuestao(raiz, app, {
@@ -465,9 +654,19 @@ function telaTratar(raiz, rota, app) {
 
 /* ---------- Simulado ---------- */
 
+// Questões, acertos e brancos de uma disciplina do simulado, e os erros que sobram. Devolve null quando os acertos estão em branco.
+function contaDoSimulado(lin) {
+  const v = (c) => inteiro($(`[data-c="${c}"]`, lin).value);
+  const acertos = v("acertos");
+  if (!Number.isInteger(acertos)) return null;
+  const brancos = Number.isInteger(v("brancos")) ? v("brancos") : 0;
+  const total = Number.isInteger(v("total")) ? v("total") : acertos + brancos;
+  return { total, acertos, brancos, erros: total - acertos - brancos };
+}
+
 function telaSimulado(raiz, rota, app) {
   const cat = app.cat;
-  raiz.innerHTML = `${abas("simulado")}
+  raiz.innerHTML = `
     <div class="pilha"><h1 tabindex="-1">Simulado</h1></div>
     <form id="form" class="pilha" novalidate autocomplete="off">
       <div class="campo"><label for="f-nome">Nome (opcional)</label><input type="text" id="f-nome"></div>
@@ -476,30 +675,39 @@ function telaSimulado(raiz, rota, app) {
         <div class="campo"><label for="f-usado">Minutos usados</label><input type="number" inputmode="numeric" min="0" id="f-usado"></div>
         <div class="campo"><label for="f-limite">Limite em minutos</label><input type="number" inputmode="numeric" min="0" id="f-limite"></div>
       </div>
-      <div class="linhas-sim" id="linhas">${cat.disciplinas.map((x, i) => `<div class="lin" data-disc="${esc(x.id)}"><b>${esc(x.nome)}</b>
-        <label>Total<input type="number" inputmode="numeric" min="0" data-c="total" id="s-total-${i}" value="${Number.isInteger(x.questoesNaProva) ? x.questoesNaProva : ""}"></label>
-        <label>Acertos<input type="number" inputmode="numeric" min="0" data-c="acertos" id="s-acertos-${i}"></label>
-        <label>Erros<input type="number" inputmode="numeric" min="0" data-c="erros" id="s-erros-${i}"></label></div>`).join("")}</div>
+      <div class="pilha" id="linhas">${cat.disciplinas.map((x, i) => `<fieldset class="sim-disc" data-disc="${esc(x.id)}" aria-labelledby="s-nome-${i}">
+        <h2 id="s-nome-${i}" class="sim-nome">${esc(x.nome)}</h2>
+        <div class="sim-campos">
+          <div class="campo"><label for="s-total-${i}">Questões</label><input type="number" inputmode="numeric" min="0" data-c="total" id="s-total-${i}" value="${Number.isInteger(x.questoesNaProva) ? x.questoesNaProva : ""}"></div>
+          <div class="campo"><label for="s-acertos-${i}">Acertos</label><input type="number" inputmode="numeric" min="0" data-c="acertos" id="s-acertos-${i}"></div>
+          <div class="campo"><label for="s-brancos-${i}">Em branco</label><input type="number" inputmode="numeric" min="0" data-c="brancos" id="s-brancos-${i}" placeholder="0"></div>
+        </div>
+        <p data-c="resultado" aria-live="polite"></p>
+      </fieldset>`).join("")}</div>
       <div id="erros" aria-live="assertive"></div>
       <div class="linha"><button class="pri" type="submit" id="salvar">Salvar</button></div>
     </form>`;
+  // Os erros saem da conta: questões menos acertos menos brancos. A disciplina sem acertos preenchidos fica de fora.
+  $("#linhas", raiz).addEventListener("input", (ev) => {
+    const lin = ev.target.closest(".sim-disc");
+    const c = contaDoSimulado(lin);
+    $('[data-c="resultado"]', lin).innerHTML = !c ? "" : c.erros < 0 ? `<span class="erro">Acertos e brancos passam do total.</span>` : pill(c.erros ? "ec" : "ac", c.erros === 1 ? "1 erro" : `${c.erros} erros`);
+  });
   $("#form", raiz).addEventListener("submit", async (ev) => {
     ev.preventDefault();
     const linhas = [];
     const mensagens = [];
-    for (const lin of $$("#linhas .lin", raiz)) {
-      const v = (c) => inteiro($(`[data-c="${c}"]`, lin).value);
-      if (Number.isNaN(v("acertos")) && Number.isNaN(v("erros"))) continue;
-      const acertos = v("acertos") || 0, erros = v("erros") || 0;
-      const total = Number.isNaN(v("total")) ? acertos + erros : v("total");
-      linhas.push({ disciplinaId: lin.dataset.disc, total, acertos, erros, brancos: total - acertos - erros });
+    for (const lin of $$("#linhas .sim-disc", raiz)) {
+      const c = contaDoSimulado(lin);
+      if (!c) continue;
+      linhas.push({ disciplinaId: lin.dataset.disc, total: c.total, acertos: c.acertos, erros: Math.max(c.erros, 0), brancos: c.brancos });
     }
-    if (!linhas.length) mensagens.push("Preencha acertos e erros de pelo menos uma disciplina.");
+    if (!linhas.length) mensagens.push("Preencha os acertos de pelo menos uma disciplina.");
     const num = (id) => { const x = inteiro($(id, raiz).value); return Number.isFinite(x) ? x : null; };
     const sim = app.nucleo.novoSimulado({ data: $("#f-data", raiz).value, nome: $("#f-nome", raiz).value.trim(), concursoId: app.caderno.concursoAtivo, tempoUsadoMinutos: num("#f-usado"), tempoLimiteMinutos: num("#f-limite"), disciplinas: linhas }, { id: novoId(), agora: Date.now() });
     for (const p of app.nucleo.validarNovoSimulado(sim)) {
       if (p.campo === "data") mensagens.push("Informe o dia.");
-      else if (p.motivo === "nao-fecha") mensagens.push(`Em ${cat.nomeDaDisciplina(linhas[+p.campo.split(".")[1]].disciplinaId)}, acertos e erros passam do total.`);
+      else if (p.motivo === "nao-fecha") mensagens.push(`Em ${cat.nomeDaDisciplina(linhas[+p.campo.split(".")[1]].disciplinaId)}, acertos e brancos passam do total.`);
     }
     if (mensagens.length) return mostrarErros(raiz, [...new Set(mensagens)]);
     $("#salvar", raiz).disabled = true;
@@ -511,6 +719,8 @@ function telaSimulado(raiz, rota, app) {
 }
 
 export function desenhar(raiz, rota, app) {
-  const telas = { registrar: telaSessao, questao: telaQuestao, detalhar: telaDetalhar, revisar: telaRevisar, tratar: telaTratar, editar: telaEditar, simulado: telaSimulado };
-  telas[rota.nome](raiz, rota, app);
+  const telas = { registrar: telaQuestoes, sessao: telaSessao, detalhar: telaDetalhar, revisar: telaRevisar, tratar: telaTratar, editar: telaEditar, simulado: telaSimulado };
+  // A tela de uma questão só fica para os erros do simulado. Sem simulado, vale a tela de registrar questões.
+  if (rota.nome === "questao") (rota.q.get("simulado") ? telaQuestao : telaQuestoes)(raiz, rota, app);
+  else telas[rota.nome](raiz, rota, app);
 }

@@ -11,7 +11,7 @@ const pontos = () => import("./pontos.js");
 const inicio = () => import("./inicio.js");
 const MODULOS = {
   hoje: () => telaHoje, retafinal: () => telaHoje,
-  registrar, questao: registrar, revisar: registrar, detalhar: registrar, tratar: registrar, editar: registrar, simulado: registrar,
+  registrar, sessao: registrar, questao: registrar, revisar: registrar, detalhar: registrar, tratar: registrar, editar: registrar, simulado: registrar,
   semana: () => import("./semana.js"),
   pontos, ponto: pontos,
   mais: () => import("./mais.js"),
@@ -20,7 +20,7 @@ const MODULOS = {
 // A aba do pé da tela que fica marcada em cada tela.
 const ABAS = {
   hoje: "hoje", retafinal: "hoje", revisar: "hoje", tratar: "hoje",
-  registrar: "registrar", questao: "registrar", detalhar: "registrar", simulado: "registrar",
+  registrar: "registrar", sessao: "registrar", questao: "registrar", detalhar: "registrar", simulado: "registrar",
   semana: "semana", pontos: "pontos", ponto: "pontos", editar: "pontos", mais: "mais", classificar: "mais", inicio: "",
 };
 // Telas sem formulário em andamento, que podem ser redesenhadas quando o diário muda em outra aba.
@@ -176,6 +176,11 @@ async function desenhar({ foco = true } = {}) {
     tela.innerHTML = `<h1 tabindex="-1">A tela teve um problema</h1><p>O diário continua guardado. Recarregue a página.</p><p class="apoio">${esc(e && e.message)}</p>`;
   }
   atualizarMoldura();
+  // Na primeira vez que o aluno chega à tela de hoje com a prova escolhida, o tour abre sozinho.
+  if (rota.nome === "hoje" && app.cat.temProva && !app.prefs.tourVisto) {
+    import("./tour.js").then((m) => { if (telaAtual === "hoje") m.iniciar(app); }).catch(() => {});
+    foco = false;
+  }
   const titulo = $("h1", tela);
   document.title = (titulo ? titulo.textContent + " · " : "") + "Caderno do Estudo Cirúrgico";
   if (foco) {

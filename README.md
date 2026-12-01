@@ -6,8 +6,8 @@ Este é o caderno digital do curso Estudo Cirúrgico. Ele serve para o candidato
 
 O método tem seis etapas, e o caderno acompanha cada uma.
 
-1. Exame. O aluno resolve as questões onde já resolve e registra a sessão pelo total: a disciplina, quantas fez e quantas acertou tendo certeza.
-2. Diagnóstico. Ele detalha só as questões que não foram acerto com certeza, e escolhe uma de seis causas: não sabia, esqueci, confundi, interpretei mal, pegadinha ou desatenção. A causa é obrigatória.
+1. Exame. O aluno resolve as questões onde já resolve e registra cada uma: o ponto, o que marcou, a certeza e o gabarito. A tela de registro aceita várias questões de uma vez, com um botão para acrescentar e outro para tirar.
+2. Diagnóstico. Nas questões que não foram acerto com certeza, ele escolhe uma de seis causas: não sabia, esqueci, confundi, interpretei mal, pegadinha ou desatenção. A causa é obrigatória.
 3. Tratamento. O caderno mostra o tratamento da causa, e o aluno escreve o que mudou no próprio material. Sem essa anotação, o ponto fica em "falta tratar".
 4. Novo exame. Em outro dia, ele resolve uma questão diferente sobre o mesmo ponto, ou responde de memória quando não há outra questão.
 5. Acompanhamento. A revisão seguinte fica para um dia, uma semana ou mais, conforme os acertos. A lista de revisão do dia tem um teto, e dois erros seguidos mandam o aluno de volta à teoria.
@@ -15,7 +15,9 @@ O método tem seis etapas, e o caderno acompanha cada uma.
 
 Uma vez por semana, o aluno lê três números com a semana anterior ao lado, decide qual assunto recebe mais tempo e guarda uma cópia do diário.
 
-As telas são cinco: Hoje (o que fazer, em listas separadas), Registrar (sessão, questão, simulado e medição), Semana (a leitura semanal), Pontos (o histórico de cada ponto) e Mais (prova, edital, cópia e ajuda). Na primeira abertura, o aluno escolhe um edital modelo ou cria a prova à mão, e quem vem da versão 1 classifica os pontos antigos.
+As telas são cinco: Hoje (o que fazer, em listas separadas), Registrar (várias questões de uma vez, e o simulado), Semana (a leitura semanal, a medição e as ações da semana), Pontos (o histórico de cada ponto) e Mais (prova, edital, cópia, tour e ajuda). Na primeira abertura, o aluno escolhe um edital modelo ou cria a prova à mão, e quem vem da versão 1 classifica os pontos antigos. Na primeira chegada à tela de hoje, um tour guiado apresenta as partes do caderno.
+
+O registro de sessão em lote (total e acertos com certeza) continua existindo para a medição e para corrigir sessões antigas, no endereço `#sessao`, mas saiu da tela de registro.
 
 ## Onde ficam os dados
 
@@ -36,7 +38,7 @@ Se o caderno estiver aberto em duas abas, cada gravação avisa a outra, que se 
 A raiz (`index.html`) é a página de apresentação do curso, com o botão que leva ao checkout da Hotmart. O link do checkout fica na constante `CHECKOUT`, no fim do arquivo; enquanto ela estiver vazia, o botão avisa a data de abertura das vendas. O caderno fica em `caderno/` e é aberto e gratuito, como amostra do método. O visual segue o design system da Didatum. A página é publicada pelo GitHub Pages a partir da branch `main`.
 
 - `caderno/index.html`: a moldura da página (cabeçalho, navegação e estilo). Feita primeiro para o celular.
-- `js/telas/`: as telas. `app.js` abre o caderno e cuida da navegação, `base.js` tem os textos e as peças comuns, e cada tela fica num arquivo (`hoje`, `registrar`, `semana`, `pontos`, `mais` e `inicio`). Só a tela de hoje é carregada na abertura. As telas não calculam regra: situação do ponto, fila, indicadores e prescrição vêm do núcleo.
+- `js/telas/`: as telas. `app.js` abre o caderno e cuida da navegação, `base.js` tem os textos e as peças comuns, e cada tela fica num arquivo (`hoje`, `registrar`, `semana`, `pontos`, `mais` e `inicio`), e o tour guiado fica em `tour.js`. Só a tela de hoje é carregada na abertura. As telas não calculam regra: situação do ponto, fila, indicadores e prescrição vêm do núcleo.
 - `js/nucleo/`: a lógica pura, sem dependência da página, do relógio ou do armazenamento. Recebe o diário e a data de hoje e devolve o resultado. Roda no Node.
 - `js/armazenamento/`: a parte que depende do navegador (IndexedDB, localStorage e pedido de proteção dos dados), reunida numa fachada que a página usa.
 - `editais/`: os editais modelo em JSON, com disciplinas, assuntos e número de questões.

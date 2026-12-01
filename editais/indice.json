@@ -3,9 +3,10 @@
   "editais": [
     {
       "id": "pmdf-cfp-2023",
-      "nome": "PMDF, Soldado (Curso de Formação de Praças), 2023",
+      "nome": "PMDF, Soldado (Curso de Formação de Praças), 2027",
       "banca": "Instituto AOCP",
-      "arquivo": "pmdf-cfp-2023.json"
+      "arquivo": "pmdf-cfp-2023.json",
+      "dataProva": "2027-06-30"
     }
   ]
 }

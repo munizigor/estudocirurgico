@@ -1,11 +1,11 @@
 {
   "formato": 1,
   "id": "pmdf-cfp-2023",
-  "nome": "PMDF, Soldado (Curso de Formação de Praças), 2023",
+  "nome": "PMDF, Soldado (Curso de Formação de Praças), 2027",
   "banca": "Instituto AOCP",
   "tipoQuestao": "multipla5",
   "erradaAnulaCerta": false,
-  "dataProva": null,
+  "dataProva": "2027-06-30",
   "fonte": {
     "edital": "Edital nº 04/2023-DGP/PMDF, de 23 de janeiro de 2023 (DODF nº 10-A, de 24/01/2023)",
     "retificacao": "Edital nº 08, de 10 de fevereiro de 2023 (DODF nº 31, de 13/02/2023)",

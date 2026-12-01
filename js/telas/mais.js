@@ -25,6 +25,7 @@ function telaMenu(raiz, rota, app) {
       <a href="#mais/edital"><b>Edital</b></a>
       ${aClassificar ? `<a href="#classificar"><b>Classificar pontos antigos (${aClassificar})</b></a>` : ""}
       <a href="#retafinal"><b>Revisão geral</b></a>
+      <a href="#hoje" id="ver-tour"><b>Ver o tour</b></a>
       <a href="#mais/ajuda"><b>Como usar</b></a>
     </nav>
     <section class="bloco"><h2>Armazenamento</h2>
@@ -32,6 +33,7 @@ function telaMenu(raiz, rota, app) {
       <p><a href="../">Página do curso</a></p>
     </section>`;
 
+  $("#ver-tour", raiz).addEventListener("click", () => app.salvarPref("tourVisto", false));
 }
 
 function telaConcurso(raiz, rota, app) {

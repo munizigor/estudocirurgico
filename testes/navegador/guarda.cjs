@@ -142,7 +142,7 @@ async function trazerCopia(p, texto, esperado) {
     const pa = await novaPagina(a, base);
     await comDiarioV1(pa);
     await escolherProva(pa);
-    await ir(pa, "#registrar");
+    await ir(pa, "#sessao");
     await pa.selectOption("#f-disc", { index: 1 });
     await pa.fill("#f-total", "10");
     await pa.fill("#f-ac", "10");
@@ -254,9 +254,7 @@ async function trazerCopia(p, texto, esperado) {
     const p = await novaPagina(ctx, base, { semIndexedDB: true, semLocalStorage: true });
     await escolherProva(p);
     assert.match(await p.innerText("#aviso-armazenamento"), /não deixou guardar o diário/);
-    await ir(p, "#questao");
-    await preencherQuestao(p, { ponto: "Só memória" });
-    await p.click("#salvar");
+    await registrarQuestao(p, { ponto: "Só memória" }, { esperar: false });
     await p.waitForFunction(() => /Vale só enquanto esta página estiver aberta/.test(document.querySelector("#vivo").textContent));
     await ctx.close();
   });
