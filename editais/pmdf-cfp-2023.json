@@ -1,0 +1,1166 @@
+{
+  "formato": 1,
+  "id": "pmdf-cfp-2023",
+  "nome": "PMDF, Soldado (Curso de Formação de Praças), 2023",
+  "banca": "Instituto AOCP",
+  "tipoQuestao": "multipla5",
+  "erradaAnulaCerta": false,
+  "dataProva": null,
+  "fonte": {
+    "edital": "Edital nº 04/2023-DGP/PMDF, de 23 de janeiro de 2023 (DODF nº 10-A, de 24/01/2023)",
+    "retificacao": "Edital nº 08, de 10 de fevereiro de 2023 (DODF nº 31, de 13/02/2023)",
+    "provaAplicadaEm": "2023-05-21",
+    "observacoes": [
+      "A retificação reescreveu Língua Portuguesa, Atualidades e Legislação aplicável à PMDF. As demais disciplinas seguem o edital de abertura.",
+      "O edital dá 40 questões para os Conhecimentos Específicos sem dividir entre as sete disciplinas. O número de cada uma é uma divisão em partes iguais, marcada como estimada."
+    ]
+  },
+  "disciplinas": [
+    {
+      "nome": "Língua Portuguesa",
+      "grupo": "Conhecimentos Gerais",
+      "questoesNaProva": 10,
+      "peso": 1,
+      "assuntos": [
+        {
+          "item": "1",
+          "nome": "Compreensão e intelecção de textos"
+        },
+        {
+          "item": "2",
+          "nome": "Tipologia textual"
+        },
+        {
+          "item": "3",
+          "nome": "Ortografia"
+        },
+        {
+          "item": "4",
+          "nome": "Acentuação gráfica"
+        },
+        {
+          "item": "5",
+          "nome": "Emprego do sinal indicativo de crase"
+        },
+        {
+          "item": "6",
+          "nome": "Formação, classe e emprego de palavras"
+        },
+        {
+          "item": "7",
+          "nome": "Sintaxe da oração e do período"
+        },
+        {
+          "item": "8",
+          "nome": "Pontuação"
+        },
+        {
+          "item": "9",
+          "nome": "Concordância nominal e verbal"
+        },
+        {
+          "item": "10",
+          "nome": "Colocação pronominal"
+        },
+        {
+          "item": "11",
+          "nome": "Regência nominal e verbal"
+        },
+        {
+          "item": "12",
+          "nome": "Equivalência e transformação de estruturas"
+        },
+        {
+          "item": "13",
+          "nome": "Paralelismo sintático"
+        },
+        {
+          "item": "14",
+          "nome": "Relações de sinonímia e antonímia"
+        },
+        {
+          "item": "15",
+          "nome": "As Comunicações Oficiais (conforme Manual da Presidência da República, 3. ed. 2018)"
+        }
+      ]
+    },
+    {
+      "nome": "Língua Inglesa",
+      "grupo": "Conhecimentos Gerais",
+      "questoesNaProva": 4,
+      "peso": 1,
+      "assuntos": [
+        {
+          "item": "1",
+          "nome": "Compreensão de textos escritos em língua inglesa"
+        },
+        {
+          "item": "2",
+          "nome": "Itens gramaticais relevantes para compreensão dos conteúdos semânticos"
+        },
+        {
+          "item": "3",
+          "nome": "Pronomes pessoais, oblíquos, demonstrativos, possessivos e reflexivos"
+        },
+        {
+          "item": "4",
+          "nome": "Artigos"
+        },
+        {
+          "item": "5",
+          "nome": "Substantivos"
+        },
+        {
+          "item": "6",
+          "nome": "Adjetivos"
+        },
+        {
+          "item": "7",
+          "nome": "Advérbios"
+        },
+        {
+          "item": "8",
+          "nome": "Verbos"
+        },
+        {
+          "item": "9",
+          "nome": "Tempos e aspectos verbais: Present, Past e Future (Simple, Continuous, Perfect Simple e Perfect Continuous), nas formas afirmativas, negativas e interrogativas"
+        },
+        {
+          "item": "10",
+          "nome": "Verbos modais: can, could, should, may, might, must, have to, would, need, had better, nas formas afirmativas, negativas e interrogativas"
+        },
+        {
+          "item": "11",
+          "nome": "Preposições"
+        },
+        {
+          "item": "12",
+          "nome": "Prefixos e sufixos"
+        },
+        {
+          "item": "13",
+          "nome": "Voz passiva"
+        },
+        {
+          "item": "14",
+          "nome": "Orações subordinadas e conjunções"
+        },
+        {
+          "item": "15",
+          "nome": "Orações subordinadas relativas (relative clauses)"
+        },
+        {
+          "item": "16",
+          "nome": "Discursos direto e indireto"
+        },
+        {
+          "item": "17",
+          "nome": "Verbos no modo condicional: zero, first, second e third conditional e mixed conditionals"
+        },
+        {
+          "item": "18",
+          "nome": "Phrasal verbs"
+        },
+        {
+          "item": "19",
+          "nome": "Verb patterns (verb + ing or infinitive)"
+        },
+        {
+          "item": "20",
+          "nome": "Question tags"
+        }
+      ]
+    },
+    {
+      "nome": "Matemática e Raciocínio Lógico",
+      "grupo": "Conhecimentos Gerais",
+      "questoesNaProva": 9,
+      "peso": 1,
+      "assuntos": [
+        {
+          "item": "1.1",
+          "nome": "Proposições simples e compostas",
+          "grupo": "Estruturas lógicas"
+        },
+        {
+          "item": "1.2",
+          "nome": "Conectivos",
+          "grupo": "Estruturas lógicas"
+        },
+        {
+          "item": "1.3",
+          "nome": "Equivalências lógicas",
+          "grupo": "Estruturas lógicas"
+        },
+        {
+          "item": "1.4",
+          "nome": "Implicações lógicas",
+          "grupo": "Estruturas lógicas"
+        },
+        {
+          "item": "1.5",
+          "nome": "Estrutura lógica de relações arbitrárias entre pessoas, lugares, objetos ou eventos fictícios",
+          "grupo": "Estruturas lógicas"
+        },
+        {
+          "item": "2.1",
+          "nome": "Analogias",
+          "grupo": "Lógica de argumentação"
+        },
+        {
+          "item": "2.2",
+          "nome": "Inferências",
+          "grupo": "Lógica de argumentação"
+        },
+        {
+          "item": "2.3",
+          "nome": "Deduções",
+          "grupo": "Lógica de argumentação"
+        },
+        {
+          "item": "2.4",
+          "nome": "Conclusões",
+          "grupo": "Lógica de argumentação"
+        },
+        {
+          "item": "2.5",
+          "nome": "Compreensão do processo lógico que, a partir de um conjunto de hipóteses, conduz, de forma válida, a conclusões determinadas",
+          "grupo": "Lógica de argumentação"
+        },
+        {
+          "item": "3",
+          "nome": "Diagramas lógicos"
+        },
+        {
+          "item": "4.1",
+          "nome": "Princípio Fundamental da Contagem",
+          "grupo": "Problemas de contagem"
+        },
+        {
+          "item": "4.2",
+          "nome": "Permutação simples",
+          "grupo": "Problemas de contagem"
+        },
+        {
+          "item": "4.3",
+          "nome": "Permutação com elementos repetidos",
+          "grupo": "Problemas de contagem"
+        },
+        {
+          "item": "4.4",
+          "nome": "Arranjo simples",
+          "grupo": "Problemas de contagem"
+        },
+        {
+          "item": "4.5",
+          "nome": "Combinação simples",
+          "grupo": "Problemas de contagem"
+        },
+        {
+          "item": "5.1",
+          "nome": "Probabilidade da ocorrência de um evento",
+          "grupo": "Probabilidades"
+        },
+        {
+          "item": "5.2",
+          "nome": "Problemas envolvendo probabilidades",
+          "grupo": "Probabilidades"
+        },
+        {
+          "item": "6.1",
+          "nome": "Grandezas diretamente proporcionais",
+          "grupo": "Razão e proporção e regra de três"
+        },
+        {
+          "item": "6.2",
+          "nome": "Grandezas inversamente proporcionais",
+          "grupo": "Razão e proporção e regra de três"
+        },
+        {
+          "item": "6.3",
+          "nome": "Regra de três simples",
+          "grupo": "Razão e proporção e regra de três"
+        },
+        {
+          "item": "6.4",
+          "nome": "Regra de três composta",
+          "grupo": "Razão e proporção e regra de três"
+        },
+        {
+          "item": "6.5",
+          "nome": "Porcentagem",
+          "grupo": "Razão e proporção e regra de três"
+        },
+        {
+          "item": "6.6",
+          "nome": "Resolução de problemas",
+          "grupo": "Razão e proporção e regra de três"
+        },
+        {
+          "item": "7.1",
+          "nome": "Medidas de comprimento",
+          "grupo": "Sistemas de medidas"
+        },
+        {
+          "item": "7.2",
+          "nome": "Medidas de área e superfície",
+          "grupo": "Sistemas de medidas"
+        },
+        {
+          "item": "7.3",
+          "nome": "Medidas de volume e capacidade",
+          "grupo": "Sistemas de medidas"
+        },
+        {
+          "item": "8",
+          "nome": "Áreas"
+        },
+        {
+          "item": "9",
+          "nome": "Volumes"
+        }
+      ]
+    },
+    {
+      "nome": "Atualidades",
+      "grupo": "Conhecimentos Gerais",
+      "questoesNaProva": 7,
+      "peso": 1,
+      "assuntos": [
+        {
+          "item": "1",
+          "nome": "Realidade étnica, social, histórica, geográfica, cultural, política e econômica do Distrito Federal e da Região Integrada de Desenvolvimento do Distrito Federal (RIDE)"
+        },
+        {
+          "item": "2",
+          "nome": "Conexão do Distrito Federal e da RIDE com o Brasil"
+        }
+      ]
+    },
+    {
+      "nome": "Legislação aplicável à PMDF",
+      "grupo": "Conhecimentos Gerais",
+      "questoesNaProva": 10,
+      "peso": 1,
+      "assuntos": [
+        {
+          "item": "1.1",
+          "nome": "Título I: Dos Fundamentos da Organização dos Poderes e do Distrito Federal",
+          "grupo": "Lei Orgânica do Distrito Federal"
+        },
+        {
+          "item": "1.2",
+          "nome": "Título II: Da Organização do Distrito Federal",
+          "grupo": "Lei Orgânica do Distrito Federal"
+        },
+        {
+          "item": "1.3",
+          "nome": "Título III: Da Organização dos Poderes",
+          "grupo": "Lei Orgânica do Distrito Federal"
+        },
+        {
+          "item": "2",
+          "nome": "Lei nº 6.450/1977 (organização básica da PMDF)"
+        },
+        {
+          "item": "3",
+          "nome": "Lei nº 7.289/1984 (Estatuto dos Policiais Militares da PMDF)"
+        },
+        {
+          "item": "4.1",
+          "nome": "Título I: Da Polícia Militar do Distrito Federal",
+          "grupo": "Lei nº 12.086/2009 (militares da PMDF)"
+        },
+        {
+          "item": "4.2",
+          "nome": "Anexo I: Distribuição do efetivo da PMDF e respectivo interstício para promoção",
+          "grupo": "Lei nº 12.086/2009 (militares da PMDF)"
+        },
+        {
+          "item": "5",
+          "nome": "Decreto nº 88.777/1983 (regulamento para as polícias militares e corpos de bombeiros militares)"
+        },
+        {
+          "item": "6",
+          "nome": "Decreto nº 10.443/2020 (organização básica da PMDF)"
+        },
+        {
+          "item": "7",
+          "nome": "Decreto nº 41.167/2020 (regulamenta o inciso II do art. 48 da Lei nº 6.450/1977)"
+        }
+      ]
+    },
+    {
+      "nome": "Noções de Direito Constitucional e de Direitos Humanos",
+      "grupo": "Conhecimentos Específicos",
+      "questoesNaProva": 5.714285714285714,
+      "peso": 1,
+      "questoesEstimadas": true,
+      "assuntos": [
+        {
+          "item": "1",
+          "nome": "Constituição (conceito, estrutura, elementos e classificação)"
+        },
+        {
+          "item": "2",
+          "nome": "Poder Constituinte"
+        },
+        {
+          "item": "3",
+          "nome": "Princípios fundamentais da República Federativa do Brasil"
+        },
+        {
+          "item": "4.1",
+          "nome": "Direitos e deveres individuais e coletivos",
+          "grupo": "Direitos e garantias fundamentais"
+        },
+        {
+          "item": "4.2",
+          "nome": "Direitos sociais",
+          "grupo": "Direitos e garantias fundamentais"
+        },
+        {
+          "item": "4.3",
+          "nome": "Nacionalidade",
+          "grupo": "Direitos e garantias fundamentais"
+        },
+        {
+          "item": "4.4",
+          "nome": "Direitos políticos e partidos políticos",
+          "grupo": "Direitos e garantias fundamentais"
+        },
+        {
+          "item": "4.5",
+          "nome": "Ações e remédios constitucionais: habeas corpus; mandado de segurança; mandado de injunção; habeas data; ação popular",
+          "grupo": "Direitos e garantias fundamentais"
+        },
+        {
+          "item": "5.1",
+          "nome": "Organização político-administrativa",
+          "grupo": "Organização do Estado"
+        },
+        {
+          "item": "5.2",
+          "nome": "União, Estados, Distrito Federal, Municípios e Territórios",
+          "grupo": "Organização do Estado"
+        },
+        {
+          "item": "5.3",
+          "nome": "Repartição de competências",
+          "grupo": "Organização do Estado"
+        },
+        {
+          "item": "5.4",
+          "nome": "Intervenção",
+          "grupo": "Organização do Estado"
+        },
+        {
+          "item": "5.5",
+          "nome": "Administração Pública: disposições gerais; servidores públicos e militares",
+          "grupo": "Organização do Estado"
+        },
+        {
+          "item": "6.1",
+          "nome": "Poder Legislativo",
+          "grupo": "Organização dos Poderes"
+        },
+        {
+          "item": "6.2",
+          "nome": "Poder Executivo",
+          "grupo": "Organização dos Poderes"
+        },
+        {
+          "item": "6.3",
+          "nome": "Poder Judiciário",
+          "grupo": "Organização dos Poderes"
+        },
+        {
+          "item": "6.4",
+          "nome": "Funções essenciais à Justiça",
+          "grupo": "Organização dos Poderes"
+        },
+        {
+          "item": "7",
+          "nome": "Defesa do Estado e das instituições democráticas"
+        },
+        {
+          "item": "8",
+          "nome": "Teoria geral dos Direitos Humanos: conceito; terminologia; estrutura normativa; fundamento; classificação; especificidades"
+        },
+        {
+          "item": "9",
+          "nome": "Evolução histórica e gerações de direitos humanos"
+        },
+        {
+          "item": "10",
+          "nome": "Direitos e garantias processuais dos Direitos Humanos, interpretação e aplicação dos Tratados Internacionais de Proteção aos Direitos Humanos"
+        },
+        {
+          "item": "11",
+          "nome": "A natureza jurídica da incorporação de normas internacionais sobre Direitos Humanos ao direito interno brasileiro"
+        },
+        {
+          "item": "12",
+          "nome": "Declaração Universal dos Direitos Humanos (ONU, 1948)"
+        },
+        {
+          "item": "13",
+          "nome": "Convenção contra a Tortura e outros Tratamentos ou Penas Cruéis, Desumanas ou Degradantes (1984)"
+        },
+        {
+          "item": "14",
+          "nome": "Convenção Americana sobre Direitos Humanos (Pacto de São José da Costa Rica e Decreto nº 678/1992)"
+        },
+        {
+          "item": "15",
+          "nome": "Bloco de constitucionalidade e controle de convencionalidade"
+        },
+        {
+          "item": "16",
+          "nome": "Conselho Nacional dos Direitos Humanos, CNDH (Lei nº 12.986/2014)"
+        },
+        {
+          "item": "17",
+          "nome": "Lei nº 13.060/2014"
+        },
+        {
+          "item": "18",
+          "nome": "Código de Conduta para os Funcionários Responsáveis pela Aplicação da Lei (Resolução da ONU nº 34/169, de 1979)"
+        },
+        {
+          "item": "19",
+          "nome": "Sistema Interamericano de Direitos Humanos"
+        }
+      ]
+    },
+    {
+      "nome": "Noções de Direito Administrativo",
+      "grupo": "Conhecimentos Específicos",
+      "questoesNaProva": 5.714285714285714,
+      "peso": 1,
+      "questoesEstimadas": true,
+      "assuntos": [
+        {
+          "item": "1",
+          "nome": "Regime jurídico-administrativo e princípios de direito administrativo"
+        },
+        {
+          "item": "2",
+          "nome": "Poderes e deveres da Administração pública: poder regulamentar (normativo); poder hierárquico; poder disciplinar; poder de polícia; uso e abuso de poder; discricionariedade e vinculação"
+        },
+        {
+          "item": "3",
+          "nome": "Organização administrativa: princípios; centralização e descentralização; concentração e desconcentração; Administração direta e indireta"
+        },
+        {
+          "item": "4",
+          "nome": "Atos administrativos: conceito; requisitos; atributos; classificações; espécies; extinção e convalidação"
+        },
+        {
+          "item": "5",
+          "nome": "Responsabilidade civil do Estado"
+        },
+        {
+          "item": "6",
+          "nome": "Improbidade administrativa (Lei nº 8.429/1992)"
+        },
+        {
+          "item": "7",
+          "nome": "Processo administrativo (Lei nº 9.784/1999)"
+        },
+        {
+          "item": "8",
+          "nome": "Licitações e contratos administrativos (Lei nº 14.133/2021)"
+        },
+        {
+          "item": "9",
+          "nome": "Serviços públicos: conceito; princípios; classificação; formas de prestação do serviço público; delegação contratual de serviços; concessão, permissão e autorização; parceria público-privada"
+        },
+        {
+          "item": "10",
+          "nome": "Agentes públicos: espécies e classificação; disposições constitucionais aplicáveis aos agentes públicos; cargo, emprego e função; concurso público; sistema remuneratório; direito de greve e de livre associação sindical; acumulação de cargos públicos"
+        },
+        {
+          "item": "11",
+          "nome": "Controle da Administração Pública: controle administrativo; controle judicial; controle legislativo"
+        },
+        {
+          "item": "12",
+          "nome": "Bens públicos"
+        },
+        {
+          "item": "13",
+          "nome": "Lei de Acesso à Informação (Lei nº 12.527/2011)"
+        }
+      ]
+    },
+    {
+      "nome": "Noções de Direito Penal",
+      "grupo": "Conhecimentos Específicos",
+      "questoesNaProva": 5.714285714285714,
+      "peso": 1,
+      "questoesEstimadas": true,
+      "assuntos": [
+        {
+          "item": "1",
+          "nome": "Princípios aplicáveis ao Direito Penal"
+        },
+        {
+          "item": "2",
+          "nome": "Lei penal: classificação; características; interpretação; analogia; vigência e aplicação"
+        },
+        {
+          "item": "2.1",
+          "nome": "Lei penal em branco",
+          "grupo": "Lei penal"
+        },
+        {
+          "item": "2.2",
+          "nome": "Lei penal no tempo e no espaço",
+          "grupo": "Lei penal"
+        },
+        {
+          "item": "2.3",
+          "nome": "Conflito aparente de leis penais",
+          "grupo": "Lei penal"
+        },
+        {
+          "item": "2.4",
+          "nome": "Tempo e lugar do crime",
+          "grupo": "Lei penal"
+        },
+        {
+          "item": "2.5",
+          "nome": "Territorialidade e extraterritorialidade",
+          "grupo": "Lei penal"
+        },
+        {
+          "item": "2.6",
+          "nome": "Lei penal excepcional e temporária",
+          "grupo": "Lei penal"
+        },
+        {
+          "item": "3",
+          "nome": "Teoria geral do crime: conceito; objeto e sujeitos do crime"
+        },
+        {
+          "item": "3.1",
+          "nome": "Classificação dos crimes",
+          "grupo": "Teoria geral do crime"
+        },
+        {
+          "item": "3.2",
+          "nome": "Fato típico: conduta; resultado; relação de causalidade e tipicidade",
+          "grupo": "Teoria geral do crime"
+        },
+        {
+          "item": "3.3",
+          "nome": "Teoria do tipo",
+          "grupo": "Teoria geral do crime"
+        },
+        {
+          "item": "3.4",
+          "nome": "Crime doloso, culposo e preterdoloso",
+          "grupo": "Teoria geral do crime"
+        },
+        {
+          "item": "3.5",
+          "nome": "Erro de tipo, erro de proibição, erro determinado por terceiro, descriminantes putativas, crime putativo e crimes aberrantes",
+          "grupo": "Teoria geral do crime"
+        },
+        {
+          "item": "3.6",
+          "nome": "Iter criminis",
+          "grupo": "Teoria geral do crime"
+        },
+        {
+          "item": "3.7",
+          "nome": "Consumação e tentativa",
+          "grupo": "Teoria geral do crime"
+        },
+        {
+          "item": "3.8",
+          "nome": "Desistência voluntária, arrependimento eficaz, arrependimento posterior e crime impossível",
+          "grupo": "Teoria geral do crime"
+        },
+        {
+          "item": "3.9",
+          "nome": "Ilicitude",
+          "grupo": "Teoria geral do crime"
+        },
+        {
+          "item": "3.10",
+          "nome": "Causas legais e supralegais de exclusão da ilicitude",
+          "grupo": "Teoria geral do crime"
+        },
+        {
+          "item": "3.11",
+          "nome": "Excesso",
+          "grupo": "Teoria geral do crime"
+        },
+        {
+          "item": "3.12",
+          "nome": "Culpabilidade",
+          "grupo": "Teoria geral do crime"
+        },
+        {
+          "item": "3.13",
+          "nome": "Imputabilidade, potencial consciência da ilicitude e exigibilidade de conduta diversa",
+          "grupo": "Teoria geral do crime"
+        },
+        {
+          "item": "3.14",
+          "nome": "Concurso de pessoas",
+          "grupo": "Teoria geral do crime"
+        },
+        {
+          "item": "3.15",
+          "nome": "Crime e contravenção penal",
+          "grupo": "Teoria geral do crime"
+        },
+        {
+          "item": "4.1",
+          "nome": "Pena privativa de liberdade",
+          "grupo": "Das penas"
+        },
+        {
+          "item": "4.2",
+          "nome": "Penas restritivas de direitos",
+          "grupo": "Das penas"
+        },
+        {
+          "item": "4.3",
+          "nome": "Pena de multa",
+          "grupo": "Das penas"
+        },
+        {
+          "item": "4.4",
+          "nome": "Aplicação e limite das penas",
+          "grupo": "Das penas"
+        },
+        {
+          "item": "4.5",
+          "nome": "Concurso de crimes",
+          "grupo": "Das penas"
+        },
+        {
+          "item": "4.6",
+          "nome": "Suspensão condicional da pena",
+          "grupo": "Das penas"
+        },
+        {
+          "item": "4.7",
+          "nome": "Livramento condicional",
+          "grupo": "Das penas"
+        },
+        {
+          "item": "4.8",
+          "nome": "Efeitos da condenação",
+          "grupo": "Das penas"
+        },
+        {
+          "item": "4.9",
+          "nome": "Reabilitação e medidas de segurança",
+          "grupo": "Das penas"
+        },
+        {
+          "item": "5",
+          "nome": "Extinção da punibilidade"
+        },
+        {
+          "item": "6.1",
+          "nome": "Crimes contra a pessoa",
+          "grupo": "Crimes previstos na parte especial do Código Penal"
+        },
+        {
+          "item": "6.2",
+          "nome": "Crimes contra o patrimônio",
+          "grupo": "Crimes previstos na parte especial do Código Penal"
+        },
+        {
+          "item": "6.3",
+          "nome": "Crimes contra a dignidade sexual",
+          "grupo": "Crimes previstos na parte especial do Código Penal"
+        },
+        {
+          "item": "6.4",
+          "nome": "Crimes contra a incolumidade pública",
+          "grupo": "Crimes previstos na parte especial do Código Penal"
+        },
+        {
+          "item": "6.5",
+          "nome": "Crimes contra a paz pública",
+          "grupo": "Crimes previstos na parte especial do Código Penal"
+        },
+        {
+          "item": "6.6",
+          "nome": "Crimes contra a fé pública",
+          "grupo": "Crimes previstos na parte especial do Código Penal"
+        },
+        {
+          "item": "6.7",
+          "nome": "Crimes contra a administração pública",
+          "grupo": "Crimes previstos na parte especial do Código Penal"
+        },
+        {
+          "item": "6.8",
+          "nome": "Crimes contra o Estado Democrático de Direito",
+          "grupo": "Crimes previstos na parte especial do Código Penal"
+        },
+        {
+          "item": "7",
+          "nome": "Lei nº 13.869/2019 (Lei do Abuso de Autoridade)"
+        },
+        {
+          "item": "8",
+          "nome": "Lei nº 7.716/1989 (Lei dos Crimes resultantes de Preconceito de Raça ou de Cor)"
+        },
+        {
+          "item": "9",
+          "nome": "Lei nº 8.069/1990 (Estatuto da Criança e do Adolescente: da prática de ato infracional; da apuração de ato infracional atribuído a adolescente; da infiltração de agentes de polícia para a investigação de crimes contra a dignidade sexual de criança e de adolescente; dos crimes em espécie)"
+        },
+        {
+          "item": "10",
+          "nome": "Lei nº 8.072/1990 (Lei dos Crimes Hediondos)"
+        },
+        {
+          "item": "11",
+          "nome": "Lei nº 9.503/1997 (Crimes de Trânsito)"
+        },
+        {
+          "item": "12",
+          "nome": "Lei nº 9.455/1997 (Lei de Tortura)"
+        },
+        {
+          "item": "13",
+          "nome": "Lei nº 9.605/1998 (Lei dos Crimes Ambientais)"
+        },
+        {
+          "item": "14",
+          "nome": "Lei nº 10.826/2003 (Estatuto do Desarmamento)"
+        },
+        {
+          "item": "15",
+          "nome": "Lei nº 11.343/2006 (Lei de Drogas)"
+        }
+      ]
+    },
+    {
+      "nome": "Noções de Direito Processual Penal",
+      "grupo": "Conhecimentos Específicos",
+      "questoesNaProva": 5.714285714285714,
+      "peso": 1,
+      "questoesEstimadas": true,
+      "assuntos": [
+        {
+          "item": "1",
+          "nome": "Noções introdutórias: princípios; sistemas processuais; lei processual penal no tempo, no espaço e em relação às pessoas; fontes; interpretação e integração da lei processual"
+        },
+        {
+          "item": "2.1",
+          "nome": "Inquérito policial",
+          "grupo": "Investigação preliminar"
+        },
+        {
+          "item": "2.2",
+          "nome": "Termo circunstanciado de ocorrência",
+          "grupo": "Investigação preliminar"
+        },
+        {
+          "item": "2.3",
+          "nome": "Demais investigações preliminares",
+          "grupo": "Investigação preliminar"
+        },
+        {
+          "item": "2.4",
+          "nome": "Acordo de não persecução penal",
+          "grupo": "Investigação preliminar"
+        },
+        {
+          "item": "2.5",
+          "nome": "Controle externo da atividade policial",
+          "grupo": "Investigação preliminar"
+        },
+        {
+          "item": "3",
+          "nome": "Ação penal e ação civil ex delicto"
+        },
+        {
+          "item": "4",
+          "nome": "Jurisdição e competência criminal"
+        },
+        {
+          "item": "5.1",
+          "nome": "Teoria geral das provas",
+          "grupo": "Provas"
+        },
+        {
+          "item": "5.2",
+          "nome": "Meios de prova e meios de obtenção de prova em espécie",
+          "grupo": "Provas"
+        },
+        {
+          "item": "6",
+          "nome": "Medidas cautelares de natureza pessoal: aspectos gerais; prisões e medidas cautelares diversas da prisão"
+        },
+        {
+          "item": "7",
+          "nome": "Liberdade provisória"
+        },
+        {
+          "item": "8",
+          "nome": "Medidas cautelares de natureza real (medidas assecuratórias)"
+        },
+        {
+          "item": "9",
+          "nome": "Procedimento comum: ordinário, sumário e sumaríssimo"
+        },
+        {
+          "item": "10",
+          "nome": "Nulidades"
+        },
+        {
+          "item": "11",
+          "nome": "Lei nº 7.960/1989 (Lei de Prisão Temporária)"
+        },
+        {
+          "item": "12",
+          "nome": "Lei nº 9.099/1995 (Lei dos Juizados Especiais Criminais)"
+        },
+        {
+          "item": "13",
+          "nome": "Lei nº 9.296/1996 (Lei da Interceptação de Comunicações Telefônicas)"
+        },
+        {
+          "item": "14",
+          "nome": "Lei nº 11.340/2006 (Lei Maria da Penha)"
+        },
+        {
+          "item": "15",
+          "nome": "Lei nº 12.850/2013 (Lei das Organizações Criminosas)"
+        },
+        {
+          "item": "16",
+          "nome": "Lei nº 12.037/2009 (Identificação Criminal do civilmente identificado)"
+        }
+      ]
+    },
+    {
+      "nome": "Noções de Direito Penal Militar",
+      "grupo": "Conhecimentos Específicos",
+      "questoesNaProva": 5.714285714285714,
+      "peso": 1,
+      "questoesEstimadas": true,
+      "assuntos": [
+        {
+          "item": "1",
+          "nome": "Aplicação da lei penal militar"
+        },
+        {
+          "item": "2",
+          "nome": "Crime"
+        },
+        {
+          "item": "3",
+          "nome": "Imputabilidade penal"
+        },
+        {
+          "item": "4",
+          "nome": "Concurso de agentes"
+        },
+        {
+          "item": "5",
+          "nome": "Penas principais"
+        },
+        {
+          "item": "6",
+          "nome": "Aplicação da pena"
+        },
+        {
+          "item": "7",
+          "nome": "Suspensão condicional da pena"
+        },
+        {
+          "item": "8",
+          "nome": "Livramento condicional"
+        },
+        {
+          "item": "9",
+          "nome": "Penas acessórias"
+        },
+        {
+          "item": "10",
+          "nome": "Efeitos da condenação"
+        },
+        {
+          "item": "11",
+          "nome": "Medidas de segurança"
+        },
+        {
+          "item": "12",
+          "nome": "Ação penal"
+        },
+        {
+          "item": "13",
+          "nome": "Extinção da punibilidade"
+        },
+        {
+          "item": "14",
+          "nome": "Crimes militares em tempo de paz"
+        },
+        {
+          "item": "15",
+          "nome": "Crimes propriamente militares"
+        },
+        {
+          "item": "16",
+          "nome": "Crimes impropriamente militares"
+        }
+      ]
+    },
+    {
+      "nome": "Noções de Direito Processual Penal Militar",
+      "grupo": "Conhecimentos Específicos",
+      "questoesNaProva": 5.714285714285714,
+      "peso": 1,
+      "questoesEstimadas": true,
+      "assuntos": [
+        {
+          "item": "1",
+          "nome": "Lei de Processo Penal Militar e sua aplicação"
+        },
+        {
+          "item": "2",
+          "nome": "Polícia judiciária militar"
+        },
+        {
+          "item": "3",
+          "nome": "Inquérito policial militar"
+        },
+        {
+          "item": "4",
+          "nome": "Ação penal militar e seu exercício"
+        },
+        {
+          "item": "5",
+          "nome": "Processo"
+        },
+        {
+          "item": "6",
+          "nome": "Denúncia"
+        },
+        {
+          "item": "7",
+          "nome": "Jurisdição e competência"
+        },
+        {
+          "item": "8",
+          "nome": "Questões prejudiciais e incidentes"
+        },
+        {
+          "item": "9",
+          "nome": "Medidas preventivas e assecuratórias"
+        },
+        {
+          "item": "10",
+          "nome": "Atos probatórios"
+        },
+        {
+          "item": "11",
+          "nome": "Processo ordinário"
+        },
+        {
+          "item": "12",
+          "nome": "Processos especiais"
+        },
+        {
+          "item": "13",
+          "nome": "Nulidades e recursos"
+        }
+      ]
+    },
+    {
+      "nome": "Criminologia",
+      "grupo": "Conhecimentos Específicos",
+      "questoesNaProva": 5.714285714285714,
+      "peso": 1,
+      "questoesEstimadas": true,
+      "assuntos": [
+        {
+          "item": "1.1",
+          "nome": "Conceito e características",
+          "grupo": "Criminologia"
+        },
+        {
+          "item": "1.2",
+          "nome": "Objeto",
+          "grupo": "Criminologia"
+        },
+        {
+          "item": "1.3",
+          "nome": "Método e finalidade",
+          "grupo": "Criminologia"
+        },
+        {
+          "item": "1.4",
+          "nome": "Funções",
+          "grupo": "Criminologia"
+        },
+        {
+          "item": "1.5",
+          "nome": "Classificação",
+          "grupo": "Criminologia"
+        },
+        {
+          "item": "2.1",
+          "nome": "Escola Clássica",
+          "grupo": "História da criminologia"
+        },
+        {
+          "item": "2.2",
+          "nome": "Escola Positiva",
+          "grupo": "História da criminologia"
+        },
+        {
+          "item": "2.3",
+          "nome": "Escola de Política Criminal",
+          "grupo": "História da criminologia"
+        },
+        {
+          "item": "2.4",
+          "nome": "Terza Scuola",
+          "grupo": "História da criminologia"
+        },
+        {
+          "item": "3",
+          "nome": "Estatística criminal, cifra negra, cifra dourada e prognóstico criminal"
+        },
+        {
+          "item": "4",
+          "nome": "Sociologia criminal"
+        },
+        {
+          "item": "5",
+          "nome": "Vitimologia"
+        },
+        {
+          "item": "6",
+          "nome": "Prevenção criminal"
+        },
+        {
+          "item": "7",
+          "nome": "Fatores sociais de criminalidade"
+        },
+        {
+          "item": "8",
+          "nome": "Instâncias de controle"
+        },
+        {
+          "item": "9",
+          "nome": "Crimes do colarinho branco"
+        }
+      ]
+    }
+  ]
+}
