@@ -392,7 +392,7 @@ async function registrarSessao(p, { total, acertos, data, disciplina = 1 }) {
     await ctx.close();
   });
 
-  await caso("o número no ícone acompanha a lista de hoje, e a previsão fica no banco para o service worker ler com o caderno fechado", async () => {
+  await caso("o número no ícone acompanha a lista de hoje, a previsão fica no banco para o service worker, e o lembrete sai uma vez no dia", async () => {
     const ctx = await navegador.newContext({ ...CELULAR });
     // O número no ícone é anotado aqui, em vez de ir para o sistema.
     await ctx.addInitScript(() => {
@@ -432,6 +432,25 @@ async function registrarSessao(p, { total, acertos, data, disciplina = 1 }) {
     await p.evaluate(() => window.cadernoApp.caderno.guardarMeta("instalado", true));
     const doServiceWorker = await seloDoServiceWorker();
     assert.deepEqual(doServiceWorker, [naTela]);
+    // Quando o Chrome acorda o caderno, o lembrete sai uma vez no dia, e só se o aluno ainda não abriu o caderno naquele dia.
+    const despertar = (horas) => sw.evaluate(async (h) => {
+      const mostrados = [];
+      Object.defineProperty(self.navigator, "setAppBadge", { value: () => Promise.resolve(), configurable: true });
+      Object.defineProperty(self.navigator, "clearAppBadge", { value: () => Promise.resolve(), configurable: true });
+      Object.defineProperty(self, "Notification", { value: { permission: "granted" }, configurable: true });
+      self.registration.showNotification = (titulo, opcoes) => { mostrados.push(opcoes.body); return Promise.resolve(); };
+      const agora = new Date();
+      agora.setHours(h, 0, 0, 0);
+      await aoDespertar(agora);
+      return mostrados;
+    }, horas);
+    assert.deepEqual(await despertar(10), [], "o caderno foi aberto hoje, então não há lembrete");
+    await p.evaluate(() => window.cadernoApp.caderno.guardarMeta("aberturaEm", "2000-01-01"));
+    assert.deepEqual(await despertar(6), [], "de madrugada não há lembrete");
+    assert.deepEqual(await despertar(10), [`Você tem ${naTela} itens no caderno hoje.`]);
+    assert.deepEqual(await despertar(15), [], "o lembrete sai uma vez só no dia");
+    const ultimo = await p.evaluate(() => window.cadernoApp.caderno.lerMeta("ultimoLembrete"));
+    assert.equal(ultimo, await p.evaluate(() => window.cadernoApp.hoje));
     // Sem pendências, o número some.
     await p.evaluate(async () => {
       const c = window.cadernoApp.caderno;

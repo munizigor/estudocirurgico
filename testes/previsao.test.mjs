@@ -77,7 +77,7 @@ describe("Previsão das pendências", () => {
 function funcoesDoServiceWorker() {
   const texto = readFileSync(new URL("../caderno/sw.js", import.meta.url), "utf8");
   const self = { addEventListener() {}, navigator: {} };
-  return new Function("self", "caches", "indexedDB", "fetch", texto + "\nreturn { pendentesDoDia, hojeLocal, diasEntre };")(self, {}, {}, () => {});
+  return new Function("self", "caches", "indexedDB", "fetch", texto + "\nreturn { pendentesDoDia, hojeLocal, diasEntre, decidirLembrete };")(self, {}, {}, () => {});
 }
 
 describe("Número no ícone, lido pelo service worker", () => {
@@ -104,5 +104,35 @@ describe("Número no ícone, lido pelo service worker", () => {
   it("conta a data local do mesmo jeito que a página", () => {
     assert.equal(sw.hojeLocal(new Date(2027, 0, 9, 23, 59)), "2027-01-09");
     assert.equal(sw.diasEntre("2027-03-27", "2027-03-29"), 2);
+  });
+});
+
+describe("Lembrete do dia, decidido pelo service worker", () => {
+  const sw = funcoesDoServiceWorker();
+  const base = { pendentes: 6, hoje: "2026-12-02", hora: 10, aberturaEm: "2026-12-01", ultimoLembrete: "2026-12-01", ligado: null, permitido: true };
+
+  it("sai quando há pendências e o aluno ainda não abriu o caderno no dia", () => {
+    assert.equal(sw.decidirLembrete(base), "Você tem 6 itens no caderno hoje.");
+    assert.equal(sw.decidirLembrete({ ...base, pendentes: 1 }), "Você tem 1 item no caderno hoje.");
+    assert.equal(sw.decidirLembrete({ ...base, aberturaEm: null, ultimoLembrete: null }), "Você tem 6 itens no caderno hoje.");
+  });
+
+  it("não sai sem pendências, com o caderno já aberto no dia ou com um lembrete já mostrado no dia", () => {
+    assert.equal(sw.decidirLembrete({ ...base, pendentes: 0 }), null);
+    assert.equal(sw.decidirLembrete({ ...base, aberturaEm: "2026-12-02" }), null);
+    assert.equal(sw.decidirLembrete({ ...base, ultimoLembrete: "2026-12-02" }), null);
+  });
+
+  it("não sai sem permissão nem com o lembrete desligado", () => {
+    assert.equal(sw.decidirLembrete({ ...base, permitido: false }), null);
+    assert.equal(sw.decidirLembrete({ ...base, ligado: false }), null);
+    assert.ok(sw.decidirLembrete({ ...base, ligado: true }));
+  });
+
+  it("só sai entre 8h e 21h59", () => {
+    assert.equal(sw.decidirLembrete({ ...base, hora: 7 }), null);
+    assert.ok(sw.decidirLembrete({ ...base, hora: 8 }));
+    assert.ok(sw.decidirLembrete({ ...base, hora: 21 }));
+    assert.equal(sw.decidirLembrete({ ...base, hora: 22 }), null);
   });
 });

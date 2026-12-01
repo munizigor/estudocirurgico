@@ -154,6 +154,38 @@ function abertoInstalado() {
   }
 }
 
+// O dia em que o aluno abriu o caderno pela última vez. Com o caderno aberto no dia, o lembrete não sai.
+// Abrir o caderno também fecha o lembrete que ainda estiver na tela.
+let aberturaAnotada = "";
+function anotarAbertura() {
+  const dia = hojeISO();
+  if (dia !== aberturaAnotada) {
+    aberturaAnotada = dia;
+    app.caderno.guardarMeta("aberturaEm", dia).catch(() => {});
+  }
+  if (!("serviceWorker" in navigator)) return;
+  navigator.serviceWorker.getRegistration()
+    .then((r) => (r && r.getNotifications ? r.getNotifications({ tag: "lembrete-do-dia" }) : []))
+    .then((lista) => { for (const n of lista) n.close(); })
+    .catch(() => {});
+}
+
+// Pede ao navegador que acorde o caderno instalado uma vez por dia (só o Chrome e o Edge oferecem isso).
+// O navegador decide o horário e pode acordar menos vezes, conforme o uso do app.
+const DOZE_HORAS = 12 * 60 * 60 * 1000;
+async function pedirDespertar() {
+  try {
+    if (!("serviceWorker" in navigator)) return;
+    const r = await navigator.serviceWorker.ready;
+    if (!r.periodicSync) return;
+    if (navigator.permissions) {
+      const estado = await navigator.permissions.query({ name: "periodic-background-sync" });
+      if (estado.state !== "granted") return;
+    }
+    await r.periodicSync.register("lembrete-do-dia", { minInterval: DOZE_HORAS });
+  } catch (e) { /* sem despertar: o número do ícone só muda quando o caderno é aberto */ }
+}
+
 // O número no ícone do app instalado. Com o caderno aberto, ele acompanha a lista de hoje.
 // A previsão dos próximos dias fica guardada no banco, para o service worker acertar o número com o caderno fechado.
 let ultimaPrevisao = "";
@@ -246,6 +278,7 @@ async function abrir() {
   app.caderno.protecao.then(() => { if (telaAtual === "hoje") desenhar({ foco: false }); });
   // Quem deixa o caderno aberto de um dia para o outro vê a lista do dia novo ao voltar.
   document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") anotarAbertura();
     if (document.visibilityState !== "visible" || hojeISO() === app.hoje) return;
     app.hoje = hojeISO();
     if (REDESENHAVEIS.has(telaAtual)) desenhar({ foco: false });
@@ -259,8 +292,9 @@ async function abrir() {
   $("#vivo").addEventListener("click", () => { $("#vivo").textContent = ""; });
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
   // Aberto como app instalado, o caderno anota isso no banco. É o sinal para o service worker cuidar do número no ícone.
-  if (abertoInstalado()) app.caderno.guardarMeta("instalado", true).catch(() => {});
-  window.addEventListener("appinstalled", () => { app.caderno.guardarMeta("instalado", true).catch(() => {}); });
+  if (abertoInstalado()) app.caderno.guardarMeta("instalado", true).then(pedirDespertar).catch(() => {});
+  window.addEventListener("appinstalled", () => { app.caderno.guardarMeta("instalado", true).then(pedirDespertar).catch(() => {}); });
+  anotarAbertura();
 }
 
 globalThis.cadernoApp = app; // para os testes de navegador e para depuração

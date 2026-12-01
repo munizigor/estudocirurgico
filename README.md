@@ -37,6 +37,8 @@ Depois da primeira visita, o service worker (`caderno/sw.js`) permite abrir e us
 
 Quando o caderno está instalado como app, o ícone mostra quantos itens há na tela de hoje. Com o caderno aberto, o número acompanha cada registro. Para ele continuar certo com o caderno fechado, a página guarda no banco a previsão dos próximos 14 dias (`calcularPrevisao`, em `js/nucleo/fila.js`), e o service worker só lê a linha do dia, sem repetir a lógica do método. O service worker só mexe no ícone depois que a página anotou no banco que o caderno já abriu instalado.
 
+No Chrome e no Edge, o caderno instalado pede ao navegador que o acorde mais ou menos uma vez por dia. Nesse momento, o service worker refaz o número do ícone e mostra o lembrete do dia ("Você tem 6 itens no caderno hoje") quando o aluno autorizou as notificações, há pendências, ele ainda não abriu o caderno naquele dia, ainda não houve lembrete no dia e a hora está entre 8h e 21h59. Tocar no lembrete abre a tela de hoje, e abrir o caderno fecha o lembrete que estiver na tela. O horário é escolhido pelo navegador. No iPhone e nos navegadores sem esse recurso, o número só muda quando o caderno é aberto, e não há lembrete.
+
 Se o caderno estiver aberto em duas abas, cada gravação avisa a outra, que se atualiza sozinha. O cálculo pesado pode rodar num Web Worker (`js/armazenamento/calculo.worker.js`), que lê o banco por conta própria.
 
 ## Como o projeto está organizado

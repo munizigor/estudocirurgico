@@ -107,14 +107,22 @@ self.addEventListener("fetch", (evento) => {
   else if (FONTES.includes(url.hostname)) evento.respondWith(reservaPrimeiro(requisicao));
 });
 
-// Número no ícone do app instalado, com o caderno fechado.
+// Número no ícone e lembrete do dia, com o caderno fechado.
 // A página guarda no banco a previsão dos próximos dias (quantos itens a tela de hoje terá em cada um), e aqui só se lê a linha do dia.
 // O service worker nunca cria o banco: se ele ainda não existe, a abertura é cancelada e nada muda.
 // Ele só mexe no ícone depois que a página anotou no banco que o caderno já abriu instalado. Assim não há chamada à toa
 // para quem usa o caderno só no navegador (e o Chromium sem tela dos testes, que cai com essa chamada, fica de fora).
+//
+// O Chrome acorda o app instalado mais ou menos uma vez por dia (evento periodicsync), no horário que ele escolher.
+// Nesse momento o número do ícone é refeito e, se for o caso, sai o lembrete. As regras do lembrete estão em decidirLembrete.
 const NOME_DO_BANCO = "qr-caderno";
+const ETIQUETA_DO_DESPERTAR = "lembrete-do-dia";
+const ETIQUETA_DO_LEMBRETE = "lembrete-do-dia";
+// O lembrete só sai entre 8h e 21h59. Fora disso, o despertar só acerta o número do ícone.
+const PRIMEIRA_HORA = 8;
+const ULTIMA_HORA = 21;
 
-function lerDoBanco() {
+function abrirSemCriar() {
   return new Promise((resolve) => {
     let pedido;
     try {
@@ -129,21 +137,51 @@ function lerDoBanco() {
     pedido.onsuccess = () => {
       const db = pedido.result;
       db.onversionchange = () => db.close();
-      try {
-        const meta = db.transaction("meta", "readonly").objectStore("meta");
-        const previsao = meta.get("previsao");
-        const instalado = meta.get("instalado");
-        previsao.transaction.oncomplete = () => {
-          db.close();
-          resolve({ previsao: previsao.result ? previsao.result.valor : null, instalado: Boolean(instalado.result && instalado.result.valor) });
-        };
-        previsao.transaction.onerror = () => { db.close(); resolve(null); };
-      } catch (e) {
+      if (!db.objectStoreNames.contains("meta")) {
         db.close();
         resolve(null);
+        return;
       }
+      resolve(db);
     };
   });
+}
+
+// Lê várias chaves do armazém meta. Devolve { chave: valor }, ou null quando o banco não existe.
+async function lerMetas(chaves) {
+  const db = await abrirSemCriar();
+  if (!db) return null;
+  return new Promise((resolve) => {
+    try {
+      const tx = db.transaction("meta", "readonly");
+      const pedidos = chaves.map((c) => [c, tx.objectStore("meta").get(c)]);
+      tx.oncomplete = () => {
+        db.close();
+        const saida = {};
+        for (const [c, q] of pedidos) saida[c] = q.result ? q.result.valor : null;
+        resolve(saida);
+      };
+      tx.onerror = tx.onabort = () => { db.close(); resolve(null); };
+    } catch (e) {
+      db.close();
+      resolve(null);
+    }
+  });
+}
+
+async function guardarMetaAqui(chave, valor) {
+  const db = await abrirSemCriar();
+  if (!db) return;
+  await new Promise((resolve) => {
+    try {
+      const tx = db.transaction("meta", "readwrite");
+      tx.objectStore("meta").put({ chave, valor });
+      tx.oncomplete = tx.onerror = tx.onabort = () => resolve();
+    } catch (e) {
+      resolve();
+    }
+  });
+  db.close();
 }
 
 // A data local do aparelho, no mesmo formato da página (hojeISO, em js/telas/base.js).
@@ -166,16 +204,82 @@ function pendentesDoDia(previsao, hoje) {
   return Number.isInteger(conta) && conta > 0 ? conta : 0;
 }
 
-async function atualizarSelo() {
+// Decide se o lembrete sai agora. Devolve o texto do lembrete, ou null.
+// Ele sai quando o aluno autorizou as notificações e não desligou o lembrete, há pendências, ele ainda não abriu o caderno hoje,
+// ainda não houve lembrete hoje e a hora está entre PRIMEIRA_HORA e ULTIMA_HORA.
+function decidirLembrete({ pendentes, hoje, hora, aberturaEm, ultimoLembrete, ligado, permitido }) {
+  if (!permitido || ligado === false) return null;
+  if (!pendentes) return null;
+  if (aberturaEm === hoje || ultimoLembrete === hoje) return null;
+  if (hora < PRIMEIRA_HORA || hora > ULTIMA_HORA) return null;
+  return pendentes === 1 ? "Você tem 1 item no caderno hoje." : `Você tem ${pendentes} itens no caderno hoje.`;
+}
+
+function permissaoDeNotificar() {
+  try {
+    return self.Notification && self.Notification.permission === "granted";
+  } catch (e) {
+    return false;
+  }
+}
+
+async function porNoIcone(n) {
   const nav = self.navigator;
   if (!nav || !nav.setAppBadge) return;
   try {
-    const lido = await lerDoBanco();
-    if (!lido || !lido.instalado) return;
-    const n = pendentesDoDia(lido.previsao, hojeLocal());
     await (n ? nav.setAppBadge(n) : nav.clearAppBadge());
   } catch (e) { /* o navegador não mostrou o número */ }
 }
+
+async function atualizarSelo() {
+  const lido = await lerMetas(["previsao", "instalado"]);
+  if (!lido || !lido.instalado) return;
+  await porNoIcone(pendentesDoDia(lido.previsao, hojeLocal()));
+}
+
+// O que o service worker faz quando o Chrome o acorda. Devolve o texto do lembrete mostrado, ou null.
+async function aoDespertar(agora = new Date()) {
+  const lido = await lerMetas(["previsao", "instalado", "aberturaEm", "ultimoLembrete", "lembrete"]);
+  if (!lido || !lido.instalado) return null;
+  const hoje = hojeLocal(agora);
+  const pendentes = pendentesDoDia(lido.previsao, hoje);
+  await porNoIcone(pendentes);
+  const texto = decidirLembrete({
+    pendentes, hoje, hora: agora.getHours(), aberturaEm: lido.aberturaEm, ultimoLembrete: lido.ultimoLembrete,
+    ligado: lido.lembrete, permitido: permissaoDeNotificar(),
+  });
+  if (!texto) return null;
+  try {
+    await self.registration.showNotification("Caderno do Estudo Cirúrgico", {
+      body: texto, tag: ETIQUETA_DO_LEMBRETE, icon: "../assets/marca/icone.png", badge: "../assets/marca/icone.png", lang: "pt-BR",
+      data: { destino: "./#hoje" },
+    });
+  } catch (e) {
+    return null;
+  }
+  await guardarMetaAqui("ultimoLembrete", hoje);
+  return texto;
+}
+
+self.addEventListener("periodicsync", (evento) => {
+  if (evento.tag === ETIQUETA_DO_DESPERTAR) evento.waitUntil(aoDespertar());
+});
+
+// O toque no lembrete abre a tela de hoje, numa janela do caderno que já esteja aberta ou numa nova.
+self.addEventListener("notificationclick", (evento) => {
+  evento.notification.close();
+  const destino = new URL((evento.notification.data && evento.notification.data.destino) || "./#hoje", self.registration.scope).href;
+  evento.waitUntil((async () => {
+    const janelas = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+    const aberta = janelas.find((j) => j.url.startsWith(self.registration.scope));
+    if (aberta) {
+      await aberta.focus();
+      if ("navigate" in aberta) await aberta.navigate(destino).catch(() => {});
+      return;
+    }
+    await self.clients.openWindow(destino);
+  })());
+});
 
 self.addEventListener("message", (evento) => {
   if (evento.data && evento.data.tipo === "atualizarSelo") evento.waitUntil(atualizarSelo());
