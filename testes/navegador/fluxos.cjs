@@ -49,7 +49,7 @@ async function registrarSessao(p, { total, acertos, data, disciplina = 1 }) {
   await p.fill("#f-ac", String(acertos));
   if (data) await p.evaluate((d) => { document.querySelector("#f-data").value = d; }, data);
   await p.click("#salvar");
-  await p.waitForFunction(() => /foi registrada/.test(document.querySelector("#vivo").textContent));
+  await p.waitForFunction(() => /registrada/.test(document.querySelector("#vivo").textContent));
   await p.evaluate(() => { document.querySelector("#vivo").textContent = ""; });
 }
 
@@ -86,7 +86,7 @@ async function registrarSessao(p, { total, acertos, data, disciplina = 1 }) {
     // O acerto com certeza já está contado na sessão, então não entra no detalhe.
     await preencherQuestao(p, { ponto: "Outro ponto", marquei: "A", gabarito: "A" });
     await p.click("#salvar");
-    assert.match(await p.innerText("#erros"), /já está contada nos acertos da sessão/);
+    assert.match(await p.innerText("#erros"), /já está contado na sessão/);
     await preencherQuestao(p, { ponto: "Regência verbal", marquei: "A", gabarito: "A", certeza: "Dúvida", causa: "Pegadinha" });
     await p.click("#salvar");
     await p.waitForFunction(() => /Falta 1 questão de 3/.test((document.querySelector("#faltam") || {}).textContent || ""));
@@ -97,7 +97,7 @@ async function registrarSessao(p, { total, acertos, data, disciplina = 1 }) {
     await p.click("#s-tratar [data-sessao] a.botao");
     await p.waitForSelector("#f-ponto");
     await preencherQuestao(p, { ponto: "Crase antes de pronome", certeza: "Dúvida", causa: "Desatenção" });
-    assert.match(await p.innerText("#ponto-existe"), /Este ponto já existe/);
+    assert.match(await p.innerText("#ponto-existe"), /Ponto já existe/);
     await p.click("#salvar");
     await p.waitForFunction(() => location.hash === "#hoje");
     const r = await p.evaluate(() => {
@@ -114,11 +114,11 @@ async function registrarSessao(p, { total, acertos, data, disciplina = 1 }) {
     // 22 pontos vencidos: 2 com erro com certeza na última tentativa e 20 com acerto na dúvida.
     await semear(p, Array.from({ length: 22 }, (_, i) => ({ nome: "Ponto " + String(i + 1).padStart(2, "0"), tentativas: [{ dias: -3 - (i % 4), l: i < 2 ? "ec" : "ad" }] })));
     assert.equal(await p.locator("#s-revisar .cartao").count(), 5);
-    assert.match(await p.innerText("#fora-do-teto"), /Outros 17 pontos vencidos ficaram/);
-    assert.match(await p.innerText("#resumo-teto"), /teto é de 5 revisões por dia/);
+    assert.match(await p.innerText("#fora-do-teto"), /Mais 17 pontos vencidos ficam/);
+    assert.match(await p.innerText("#resumo-teto"), /0 de 5 feitas hoje/);
     // Os de erro com certeza vêm na frente, com o motivo escrito.
     const primeiros = await p.locator("#s-revisar .cartao").evaluateAll((l) => l.slice(0, 2).map((x) => x.innerText));
-    for (const texto of primeiros) assert.match(texto, /errou tendo certeza na última tentativa/);
+    for (const texto of primeiros) assert.match(texto, /Erro com certeza na última tentativa/);
     // A revisão sai da lista com o ponto já definido: o aluno informa só a resposta, a certeza e o gabarito.
     await p.locator("#s-revisar .cartao a.botao").first().click();
     await p.waitForSelector("#g-marquei");
@@ -126,9 +126,9 @@ async function registrarSessao(p, { total, acertos, data, disciplina = 1 }) {
     await preencherQuestao(p, { marquei: "B", gabarito: "B" });
     await p.click("#salvar");
     await p.waitForFunction(() => location.hash === "#hoje");
-    assert.match(await p.innerText("#vivo"), /A próxima revisão deste ponto é em/);
+    assert.match(await p.innerText("#vivo"), /Próxima revisão em/);
     assert.equal(await p.locator("#s-revisar .cartao").count(), 4);
-    assert.match(await p.innerText("#resumo-teto"), /você já fez 1 hoje/);
+    assert.match(await p.innerText("#resumo-teto"), /1 de 5 feitas hoje/);
     const banco = await lerBanco(p);
     assert.equal(banco.tentativas.filter((t) => t.origem === "revisao").length, 1);
     // Mudar o teto muda a lista na hora.
@@ -156,7 +156,7 @@ async function registrarSessao(p, { total, acertos, data, disciplina = 1 }) {
     await preencherQuestao(p, { marquei: "C", gabarito: "C" });
     await p.click("#salvar");
     await p.waitForFunction(() => location.hash === "#hoje");
-    assert.match(await p.innerText("#vivo"), /O ponto recebeu alta\. Ele volta numa revisão em/);
+    assert.match(await p.innerText("#vivo"), /O ponto recebeu alta\. Volta em/);
 
     // Tentativa de memória, para quando não existe outra questão do ponto.
     await p.locator('#s-revisar [data-ponto="p-Sem outra questão"] a.botao').click();
@@ -230,18 +230,18 @@ async function registrarSessao(p, { total, acertos, data, disciplina = 1 }) {
     await p.waitForSelector("#tres-numeros");
     const cartoes = await p.locator("#tres-numeros .num").evaluateAll((l) => l.map((x) => x.innerText.replace(/\s+/g, " ")));
     assert.equal(cartoes.length, 3);
-    for (const c of cartoes) assert.match(c, /nesta semana.*na semana anterior/);
+    for (const c of cartoes) assert.match(c, /semana anterior/);
     // 20 da sessão mais 2 tentativas avulsas, com 21 acertos com certeza. Na anterior, 10 mais 2, com 11.
-    assert.match(cartoes[0], /Acerto tendo certeza 95% 21 de 22 questões nesta semana 92% na semana anterior/);
-    assert.match(cartoes[1], /Erros que voltam 1 nesta semana 0 na semana anterior/);
-    assert.match(cartoes[2], /Pontos resolvidos na semana 1 nesta semana 0 na semana anterior/);
+    assert.match(cartoes[0], /Acerto tendo certeza 95% 21 de 22 questões 92% semana anterior/);
+    assert.match(cartoes[1], /Erros que voltam 1 em pontos já errados antes 0 semana anterior/);
+    assert.match(cartoes[2], /Pontos resolvidos 1 receberam alta 0 semana anterior/);
     assert.match(await p.innerText("#recomendacoes"), /é o assunto com mais pendências/);
     // O caderno não usa meta de acerto, não projeta nota e não compara alunos.
     assert.doesNotMatch(await p.innerText("#tela"), /nota projetada|ranking|outros candidatos|meta de acerto de/i);
     await p.click("#salvar-decisao");
-    await p.waitForFunction(() => /Decisão guardada/.test(document.querySelector("#msg-decisao").textContent));
+    await p.waitForFunction(() => /Guardado/.test(document.querySelector("#msg-decisao").textContent));
     await ir(p, "#hoje");
-    assert.match(await p.innerText("#decisao"), /você decidiu colocar mais tempo em/);
+    assert.match(await p.innerText("#decisao"), /Foco da semana/);
     assert.deepEqual(p.erros, []);
     await ctx.close();
   });
@@ -263,7 +263,7 @@ async function registrarSessao(p, { total, acertos, data, disciplina = 1 }) {
     const lado = await p.locator("#medicoes .num").evaluateAll((l) => l.map((x) => x.innerText.replace(/\s+/g, " ")));
     assert.equal(lado.length, 2);
     assert.match(lado[0], /Ponto de partida.*40%.*12 de 30 questões/);
-    assert.match(lado[1], /Medição mais recente.*70%.*21 de 30 questões/);
+    assert.match(lado[1], /Mais recente.*70%.*21 de 30 questões/);
     const caixas = await p.locator("#medicoes .num").evaluateAll((l) => l.map((x) => x.getBoundingClientRect().top));
     assert.equal(caixas[0], caixas[1], "os dois resultados deveriam ficar na mesma linha");
     assert.deepEqual(p.erros, []);
@@ -281,7 +281,7 @@ async function registrarSessao(p, { total, acertos, data, disciplina = 1 }) {
     await p.fill("#s-acertos-1", "9");
     await p.fill("#s-erros-1", "9");
     await p.click("#salvar");
-    assert.match(await p.innerText("#erros"), /os acertos e os erros passam do total/);
+    assert.match(await p.innerText("#erros"), /acertos e erros passam do total/);
     await p.fill("#s-erros-1", "0");
     await p.click("#salvar");
     await p.waitForFunction(() => location.hash.startsWith("#questao?simulado="));
@@ -295,7 +295,7 @@ async function registrarSessao(p, { total, acertos, data, disciplina = 1 }) {
     assert.equal(banco.tentativas.find((t) => t.origem === "simulado").simuladoId, sim.id);
     await ir(p, "#semana");
     await p.waitForSelector("#simulados");
-    assert.match(await p.innerText("#simulados"), /Você acertou 15 e errou 3 de 20 questões, com 2 em branco/);
+    assert.match(await p.innerText("#simulados"), /15 acertos, 3 erros e 2 em branco, de 20/);
     assert.deepEqual(p.erros, []);
     await ctx.close();
   });

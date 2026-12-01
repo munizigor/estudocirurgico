@@ -32,7 +32,7 @@ async function trazerCopia(p, texto, esperado) {
   await caso("primeira visita: pede a escolha da prova e não grava nada no banco", async () => {
     const ctx = await navegador.newContext();
     const p = await novaPagina(ctx, base);
-    assert.match(await p.innerText("#tela h1"), /Comece escolhendo a sua prova/);
+    assert.match(await p.innerText("#tela h1"), /Escolha a sua prova/);
     const banco = await lerBanco(p);
     assert.equal(banco.tentativas.length, 0);
     assert.equal(banco.concursos.length, 0);
@@ -89,7 +89,7 @@ async function trazerCopia(p, texto, esperado) {
     // A lista de hoje continua com as pendências da versão 1: um ponto a tratar e um em acompanhamento.
     await ir(p, "#hoje");
     assert.equal(await p.locator("#s-tratar .cartao").count(), 1);
-    assert.match(await p.innerText("#aviso-classificar"), /Um ponto do seu diário antigo/);
+    assert.match(await p.innerText("#aviso-classificar"), /1 ponto antigo/);
     await p.reload();
     await pronto(p);
     banco = await lerBanco(p);
@@ -147,7 +147,7 @@ async function trazerCopia(p, texto, esperado) {
     await pa.fill("#f-total", "10");
     await pa.fill("#f-ac", "10");
     await pa.click("#salvar");
-    await pa.waitForFunction(() => /foi registrada/.test(document.querySelector("#vivo").textContent));
+    await pa.waitForFunction(() => /registrada/.test(document.querySelector("#vivo").textContent));
     assert.equal(await pa.evaluate(() => window.cadernoApp.caderno.lembreteDeCopia().motivo), "nunca");
     const copia = await textoDaCopia(pa);
     const o = JSON.parse(copia);
@@ -164,10 +164,10 @@ async function trazerCopia(p, texto, esperado) {
     // No outro aparelho, que acabou de abrir o caderno, basta trazer a cópia: a prova vem junto.
     const b = await navegador.newContext();
     const pb = await novaPagina(b, base);
-    assert.match(await trazerCopia(pb, copia, /A cópia entrou/), /itens novos/);
+    assert.match(await trazerCopia(pb, copia, /Cópia trazida/), /itens novos/);
     assert.equal(await vivas(pb), 3);
     await ir(pb, "#hoje");
-    assert.match(await pb.innerText("#tela h1"), /Veja o que fazer hoje/);
+    assert.match(await pb.innerText("#tela h1"), /^Hoje$/);
     assert.equal(await pb.evaluate(() => window.cadernoApp.caderno.diario.sessoes.length), 1);
     await trazerCopia(pb, copia, /já tinha tudo/);
     assert.equal(await vivas(pb), 3);
@@ -178,7 +178,7 @@ async function trazerCopia(p, texto, esperado) {
     await pa.click("#salvar");
     await pa.waitForFunction(() => location.hash.startsWith("#ponto/"));
     const copia2 = await textoDaCopia(pa);
-    await trazerCopia(pb, copia2, /A cópia entrou/);
+    await trazerCopia(pb, copia2, /Cópia trazida/);
     assert.equal(await pb.evaluate(() => window.cadernoApp.caderno.diario.tentativas.find((t) => t.id === "r3").mudanca), "Editado no A");
     // A última importação pode ser desfeita.
     await pb.click("#desfazer");
@@ -195,7 +195,7 @@ async function trazerCopia(p, texto, esperado) {
     await comDiarioV1(p);
     const copia = await textoDaCopia(p);
     await trazerCopia(p, copia.slice(0, copia.length / 2), /não é uma cópia do diário/);
-    await trazerCopia(p, "{}", /Não encontrei nenhum registro/);
+    await trazerCopia(p, "{}", /Nenhum registro nessa cópia/);
     assert.equal(await vivas(p), 3);
     await ctx.close();
   });
@@ -203,7 +203,7 @@ async function trazerCopia(p, texto, esperado) {
   await caso("a cópia da versão 1 continua entrando pelo mesmo caminho", async () => {
     const ctx = await navegador.newContext();
     const p = await novaPagina(ctx, base);
-    await trazerCopia(p, JSON.stringify({ v: 1, exportadoEm: iso(hoje), registros: REGISTROS_V1 }), /A cópia entrou/);
+    await trazerCopia(p, JSON.stringify({ v: 1, exportadoEm: iso(hoje), registros: REGISTROS_V1 }), /Cópia trazida/);
     assert.equal(await vivas(p), 3);
     assert.deepEqual(p.erros, []);
     await ctx.close();
@@ -257,7 +257,7 @@ async function trazerCopia(p, texto, esperado) {
     await ir(p, "#questao");
     await preencherQuestao(p, { ponto: "Só memória" });
     await p.click("#salvar");
-    await p.waitForFunction(() => /vale só enquanto esta página estiver aberta/.test(document.querySelector("#vivo").textContent));
+    await p.waitForFunction(() => /Vale só enquanto esta página estiver aberta/.test(document.querySelector("#vivo").textContent));
     await ctx.close();
   });
 

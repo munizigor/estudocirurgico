@@ -45,7 +45,6 @@ export function link(nome, ...partes) {
 }
 
 export const LEITURAS = { ac: "Acertei tendo certeza", ad: "Acertei na dúvida", ed: "Errei na dúvida", ec: "Errei tendo certeza" };
-export const FRASES = { ac: "você acertou tendo certeza", ad: "você acertou na dúvida", ed: "você errou na dúvida", ec: "você errou tendo certeza" };
 export const SITUACOES = { sem: "Sem pendência", tratar: "Falta tratar", acomp: "Em acompanhamento", resolvido: "Resolvido" };
 export const NOMES_DAS_CAUSAS = Object.keys(CAUSAS);
 export const NOMES_DAS_FAMILIAS = FAMILIAS;
@@ -82,8 +81,8 @@ export function porcento(p) {
 export function ressalvas(p) {
   const r = [];
   if (!p || p.valor === null) return r;
-  if (p.amostraPequena) r.push("São menos de 10 questões, e isso é pouco para tirar conclusão.");
-  if (p.incompleto) r.push("Há sessão com questões a detalhar, e elas contam como não acertadas.");
+  if (p.amostraPequena) r.push("Menos de 10 questões: sem conclusão.");
+  if (p.incompleto) r.push("Há sessão a detalhar, e ela conta como erro.");
   return r;
 }
 
@@ -166,19 +165,19 @@ export function opcoesDeDisciplina(cat, selecionada) {
   return `<option value="">Escolha a disciplina</option>` + cat.disciplinas.map((x) => `<option value="${esc(x.id)}"${x.id === selecionada ? " selected" : ""}>${esc(x.nome)}</option>`).join("");
 }
 export function opcoesDeAssunto(cat, disciplinaId, selecionado, { opcional = true } = {}) {
-  const vazio = opcional ? "Não informar o assunto" : "Escolha o assunto";
+  const vazio = opcional ? "Sem assunto" : "Escolha o assunto";
   return `<option value="">${vazio}</option>`
     + cat.assuntosDe(disciplinaId).map((a) => `<option value="${esc(a.id)}"${a.id === selecionado ? " selected" : ""}>${esc(cat.nomeDoAssunto(a.id))}</option>`).join("")
-    + (disciplinaId ? `<option value="__novo">Criar um assunto novo</option>` : "");
+    + (disciplinaId ? `<option value="__novo">Criar assunto novo</option>` : "");
 }
 // Os dois campos juntos. A tela chama ligarAssunto depois de desenhar, para o assunto acompanhar a disciplina.
-export function camposDeAssunto(cat, { disciplinaId = "", assuntoId = "", opcional = true, fixaDisciplina = false, rotuloAssunto = "Qual foi o assunto?", entre = "" } = {}) {
+export function camposDeAssunto(cat, { disciplinaId = "", assuntoId = "", opcional = true, fixaDisciplina = false, rotuloAssunto = "Assunto", entre = "" } = {}) {
   const disc = fixaDisciplina
     ? `<input type="hidden" id="f-disc" value="${esc(disciplinaId)}">`
-    : `<div class="campo"><label for="f-disc">Qual foi a disciplina?</label><select id="f-disc">${opcoesDeDisciplina(cat, disciplinaId)}</select></div>`;
+    : `<div class="campo"><label for="f-disc">Disciplina</label><select id="f-disc">${opcoesDeDisciplina(cat, disciplinaId)}</select></div>`;
   return `${disc}${entre}
     <div class="campo" id="c-assunto"><label for="f-assunto">${rotuloAssunto}${opcional ? " (opcional)" : ""}</label><select id="f-assunto" data-opcional="${opcional ? 1 : 0}">${opcoesDeAssunto(cat, disciplinaId, assuntoId, { opcional })}</select></div>
-    <div class="campo oculto" id="c-assunto-novo"><label for="f-assunto-novo">Qual é o nome do assunto novo?</label><input type="text" id="f-assunto-novo" autocomplete="off"></div>`;
+    <div class="campo oculto" id="c-assunto-novo"><label for="f-assunto-novo">Nome do assunto novo</label><input type="text" id="f-assunto-novo" autocomplete="off"></div>`;
 }
 export function ligarAssunto(raiz, app, aoMudar = () => {}) {
   const disc = $("#f-disc", raiz);

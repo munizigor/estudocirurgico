@@ -73,7 +73,7 @@ export const app = {
   dizer(texto) {
     const caixa = $("#vivo");
     // Sem lugar para guardar, toda confirmação lembra que o registro vale só com a página aberta.
-    caixa.textContent = app.caderno && app.caderno.armazenamento === "indisponivel" ? texto + " Este navegador não deixou guardar, então isso vale só enquanto esta página estiver aberta." : texto;
+    caixa.textContent = app.caderno && app.caderno.armazenamento === "indisponivel" ? texto + " Vale só enquanto esta página estiver aberta." : texto;
     clearTimeout(relogioDoAviso);
     relogioDoAviso = setTimeout(() => { caixa.textContent = ""; }, 8000);
   },
@@ -160,7 +160,7 @@ async function desenhar({ foco = true } = {}) {
   try {
     modulo = await MODULOS[rota.nome]();
   } catch (e) {
-    if (passo === serie) $("#tela").innerHTML = `<h1 tabindex="-1">Esta tela não abriu</h1><p>Confira a internet e toque de novo. Depois da primeira visita completa, o caderno abre sem rede.</p><p><a href="#hoje">Voltar para a tela de hoje</a></p>`;
+    if (passo === serie) $("#tela").innerHTML = `<h1 tabindex="-1">A tela não abriu</h1><p>Confira a internet e tente de novo.</p><p><a href="#hoje">Voltar</a></p>`;
     return;
   }
   if (passo !== serie) return;
@@ -173,7 +173,7 @@ async function desenhar({ foco = true } = {}) {
     modulo.desenhar(tela, rota, app);
   } catch (e) {
     console.error(e);
-    tela.innerHTML = `<h1 tabindex="-1">Esta tela teve um problema</h1><p>O seu diário continua guardado. Recarregue a página e tente de novo.</p><p class="apoio">${esc(e && e.message)}</p>`;
+    tela.innerHTML = `<h1 tabindex="-1">A tela teve um problema</h1><p>O diário continua guardado. Recarregue a página.</p><p class="apoio">${esc(e && e.message)}</p>`;
   }
   atualizarMoldura();
   const titulo = $("h1", tela);
@@ -189,7 +189,7 @@ async function abrir() {
   try {
     app.caderno = await abrirCaderno();
   } catch (e) {
-    $("#tela").innerHTML = `<h1>O caderno não abriu</h1><p>Recarregue a página. Se o problema continuar, abra o caderno em outro navegador e traga a sua cópia.</p>`;
+    $("#tela").innerHTML = `<h1>O caderno não abriu</h1><p>Recarregue a página.</p>`;
     return;
   }
   performance.mark("caderno-aberto");
