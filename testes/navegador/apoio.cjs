@@ -115,8 +115,9 @@ async function preencherQuestao(p, { ponto, assunto = 1, marquei = "A", gabarito
 }
 
 // Preenche o bloco i da tela de registrar questões.
-async function preencherBloco(p, i, { ponto, assunto = 1, marquei = "A", gabarito = "B", certeza = "Certeza", causa = "Esqueci", mudanca = "Anotação do teste" } = {}) {
+async function preencherBloco(p, i, { questao, ponto, assunto = 1, marquei = "A", gabarito = "B", certeza = "Certeza", causa = "Esqueci", mudanca = "Anotação do teste" } = {}) {
   if (!(await p.inputValue(`#q-disc-${i}`))) await p.selectOption(`#q-disc-${i}`, { index: 1 });
+  if (questao) await p.fill(`#q-texto-${i}`, questao);
   await p.fill(`#q-ponto-${i}`, ponto);
   if (await p.locator(`#q-ass-${i}`).isVisible()) await p.selectOption(`#q-ass-${i}`, { index: assunto });
   const op = (grupo, valor) => p.locator(`#q-${grupo}-${i} label.op`, { hasText: new RegExp("^" + valor + "$") }).click();

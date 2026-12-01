@@ -341,7 +341,7 @@ async function registrarSessao(p, { total, acertos, data, disciplina = 1 }) {
     // A questão nova já vem com a disciplina e o assunto da anterior.
     assert.equal(await p.inputValue("#q-disc-2"), await p.inputValue("#q-disc-1"));
     assert.equal(await p.inputValue("#q-ass-2"), await p.inputValue("#q-ass-1"));
-    await preencherBloco(p, 2, { ponto: "Regência do verbo assistir", causa: "Confundi" });
+    await preencherBloco(p, 2, { ponto: "Regência do verbo assistir", causa: "Confundi", questao: "AOCP 2023, Q12: O verbo assistir, no sentido de ver, é transitivo direto." });
     await p.click("#mais-questao");
     assert.equal(await p.innerText("#salvar"), "Salvar 3 questões");
     await p.click('.questao[data-i="3"] [data-remover]');
@@ -358,6 +358,10 @@ async function registrarSessao(p, { total, acertos, data, disciplina = 1 }) {
     assert.match(await p.innerText("#vivo"), /2 questões registradas/);
     const r = await p.evaluate(() => window.cadernoApp.calc.pontos.map((x) => [x.nome, x.situacao]).sort());
     assert.deepEqual(r, [["Crase antes de pronome", "sem"], ["Regência do verbo assistir", "acomp"]]);
+    // O texto da questão fica guardado e aparece no histórico do ponto.
+    const idRegencia = await p.evaluate(() => window.cadernoApp.caderno.diario.pontos.find((x) => x.nome === "Regência do verbo assistir").id);
+    await ir(p, "#ponto/" + encodeURIComponent(idRegencia));
+    assert.match(await p.innerText("#historico"), /AOCP 2023, Q12: O verbo assistir/);
     assert.deepEqual(p.erros, []);
     await ctx.close();
   });

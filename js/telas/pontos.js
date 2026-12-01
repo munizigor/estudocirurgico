@@ -115,6 +115,7 @@ function telaPonto(raiz, rota, app) {
       ${tentativas.length ? tentativas.map((t) => {
         const cod = app.nucleo.leitura(t);
         return `<article class="cartao" data-tentativa="${esc(t.id)}"><div class="topo"><span class="data">${br(t.data)}${ORIGENS[t.origem] ? " · " + ORIGENS[t.origem] : t.sessaoId ? " · Sessão" : ""}</span>${pill(cod, LEITURAS[cod])}</div>
+          ${t.referencia ? `<p class="enunciado-texto">${esc(t.referencia)}</p>` : ""}
           ${cod !== "ac" ? `<p>${t.causa ? `<b>${esc(t.causa)}</b>` : pill("tratar", "Sem causa")}</p>` : ""}
           ${t.mudanca ? `<p>${esc(t.mudanca)}</p>` : ""}
           <div class="linha"><a class="botao" href="${link("editar", t.id)}">Corrigir</a><button type="button" class="perigo" data-apagar="${esc(t.id)}">Apagar</button></div></article>`;

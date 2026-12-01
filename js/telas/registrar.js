@@ -329,6 +329,8 @@ function blocoDeQuestao(i, app, { disciplinaId = "", assuntoId = "" } = {}) {
     <div class="topo"><h2 id="q-titulo-${i}">Questão</h2>
       <button type="button" class="menos" data-remover="${i}" aria-label="Tirar esta questão">−</button></div>
     <div class="campo"><label for="q-disc-${i}">Disciplina</label><select id="q-disc-${i}" data-c="disc">${opcoesDeDisciplina(cat, disciplinaId)}</select></div>
+    <div class="campo"><label for="q-texto-${i}">Texto da questão</label>
+      <textarea id="q-texto-${i}" data-c="texto" class="enunciado" placeholder="Cole o enunciado, ou escreva banca, ano e número"></textarea></div>
     <div class="campo"><label for="q-ponto-${i}">Ponto do conteúdo</label>
       <input type="text" id="q-ponto-${i}" data-c="ponto" list="q-lista-${i}" placeholder="Ex.: penas vedadas na Constituição" autocomplete="off"><datalist id="q-lista-${i}"></datalist></div>
     <div class="campo" data-c="caixa-assunto"><label for="q-ass-${i}">Assunto do ponto</label><select id="q-ass-${i}" data-c="ass">${opcoesDeAssunto(cat, disciplinaId, assuntoId, { opcional: false })}</select></div>
@@ -454,6 +456,7 @@ function telaQuestoes(raiz, rota, app) {
         data, pontoId: achado ? achado.id : nome ? "ponto-novo" : "",
         marquei: marcado(bloco, "marquei"), gabarito: marcado(bloco, "gabarito"), certeza: marcado(bloco, "certeza") || undefined,
         causa: cod && cod !== "ac" ? marcado(bloco, "causa") : "", mudanca: cod && cod !== "ac" ? noBloco(bloco, "mudanca").value.trim() : "",
+        referencia: noBloco(bloco, "texto").value.trim(),
         origem: "estudo",
       };
       for (const p of app.nucleo.validarNovaTentativa(app.nucleo.novaTentativa(dados, { id: "x", agora: 0 }))) msgs.push(ERROS_DA_QUESTAO[p.campo] || "Confira os campos.");
