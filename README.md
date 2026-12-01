@@ -23,3 +23,7 @@ Todo o caderno está no arquivo `index.html`: a estrutura da página, o estilo e
 ## Como testar a lógica de revisão
 
 A lógica que agrupa as tentativas por ponto e calcula a situação e a próxima revisão fica entre os marcadores `LOGICA-INICIO` e `LOGICA-FIM` do `index.html`. Ela não depende da página e pode ser executada à parte no Node.
+
+## Licença
+
+O código do caderno é aberto, sob a licença MIT. Você pode usar, mudar e distribuir o caderno, desde que mantenha o aviso de licença que está no arquivo `LICENSE`.
