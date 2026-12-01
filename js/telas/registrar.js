@@ -331,10 +331,10 @@ function blocoDeQuestao(i, app, { disciplinaId = "", assuntoId = "" } = {}) {
     <div class="campo"><label for="q-disc-${i}">Disciplina</label><select id="q-disc-${i}" data-c="disc">${opcoesDeDisciplina(cat, disciplinaId)}</select></div>
     <div class="campo"><label for="q-texto-${i}">Texto da questão</label>
       <textarea id="q-texto-${i}" data-c="texto" class="enunciado" placeholder="Cole o enunciado, ou escreva banca, ano e número"></textarea></div>
-    <div class="campo"><label for="q-ponto-${i}">Ponto do conteúdo</label>
-      <input type="text" id="q-ponto-${i}" data-c="ponto" list="q-lista-${i}" placeholder="Ex.: penas vedadas na Constituição" autocomplete="off"><datalist id="q-lista-${i}"></datalist></div>
-    <div class="campo" data-c="caixa-assunto"><label for="q-ass-${i}">Assunto do ponto${RECURSOS.assuntoObrigatorio ? "" : " (opcional)"}</label><select id="q-ass-${i}" data-c="ass">${opcoesDeAssunto(cat, disciplinaId, assuntoId, { opcional: !RECURSOS.assuntoObrigatorio })}</select></div>
-    <div class="campo oculto" data-c="caixa-novo"><label for="q-novo-${i}">Nome do assunto novo</label><input type="text" id="q-novo-${i}" data-c="novo" autocomplete="off"></div>
+    <div class="campo"><label for="q-ponto-${i}">${RECURSOS.assuntoObrigatorio ? "Ponto do conteúdo" : "Assunto"}</label>
+      <input type="text" id="q-ponto-${i}" data-c="ponto" list="q-lista-${i}" placeholder="${RECURSOS.assuntoObrigatorio ? "Ex.: penas vedadas na Constituição" : "Escolha um do edital ou escreva o seu"}" autocomplete="off"><datalist id="q-lista-${i}"></datalist></div>
+    ${!RECURSOS.assuntoObrigatorio ? "" : `<div class="campo" data-c="caixa-assunto"><label for="q-ass-${i}">Assunto do ponto${RECURSOS.assuntoObrigatorio ? "" : " (opcional)"}</label><select id="q-ass-${i}" data-c="ass">${opcoesDeAssunto(cat, disciplinaId, assuntoId, { opcional: !RECURSOS.assuntoObrigatorio })}</select></div>
+    <div class="campo oculto" data-c="caixa-novo"><label for="q-novo-${i}">Nome do assunto novo</label><input type="text" id="q-novo-${i}" data-c="novo" autocomplete="off"></div>`}
     <fieldset><legend>Marquei</legend><div class="ops" id="q-marquei-${i}">${grupoOps("marquei-" + i, alts)}</div></fieldset>
     <fieldset><legend>Certeza ou dúvida?</legend><div class="ops" id="q-certeza-${i}">${grupoOps("certeza-" + i, [["certeza", "Certeza"], ["duvida", "Dúvida"]])}</div></fieldset>
     <fieldset><legend>Gabarito</legend><div class="ops" id="q-gabarito-${i}">${grupoOps("gabarito-" + i, alts)}</div></fieldset>
@@ -363,8 +363,10 @@ function atualizarBloco(app, bloco) {
   const cat = app.cat;
   const ponto = app.nucleo.acharPontoPorNome(app.caderno.diario, noBloco(bloco, "ponto").value);
   const ass = noBloco(bloco, "ass");
-  noBloco(bloco, "caixa-assunto").classList.toggle("oculto", !!ponto);
-  noBloco(bloco, "caixa-novo").classList.toggle("oculto", !!ponto || ass.value !== "__novo");
+  if (ass) {
+    noBloco(bloco, "caixa-assunto").classList.toggle("oculto", !!ponto);
+    noBloco(bloco, "caixa-novo").classList.toggle("oculto", !!ponto || ass.value !== "__novo");
+  }
   const cod = leituraDoBloco(app, bloco);
   noBloco(bloco, "leitura").innerHTML = cod ? pill(cod, LEITURAS[cod]) : "";
   noBloco(bloco, "erro").classList.toggle("oculto", !cod || cod === "ac");
@@ -376,8 +378,21 @@ function atualizarBloco(app, bloco) {
   const disc = noBloco(bloco, "disc").value;
   if (lista.dataset.disc !== disc) {
     lista.dataset.disc = disc;
-    lista.innerHTML = cat.pontosDe(disc).slice(0, 400).map((p) => `<option value="${esc(p.nome)}">`).join("");
+    // Os nomes já usados vêm primeiro, depois os assuntos do edital que ainda não viraram ponto.
+    const nomes = cat.pontosDe(disc).map((p) => p.nome);
+    if (!RECURSOS.assuntoObrigatorio) nomes.push(...cat.assuntosDe(disc).filter((a) => a.nome !== "Geral").map((a) => a.nome));
+    const vistos = new Set();
+    lista.innerHTML = nomes.filter((n) => { const k = n.trim().toLowerCase(); if (vistos.has(k)) return false; vistos.add(k); return true; })
+      .slice(0, 500).map((n) => `<option value="${esc(n)}">`).join("");
   }
+}
+
+// Com um campo só, o que o aluno escreve vira o ponto. Se for o nome de um assunto do edital, o ponto fica nesse assunto.
+// Se não for, fica no assunto "Geral" da disciplina. Assim as revisões continuam por ponto, como o núcleo calcula.
+async function assuntoDoPonto(app, disciplinaId, nome) {
+  const alvo = app.nucleo.normalizarNome(nome);
+  const doEdital = app.cat.assuntosDe(disciplinaId).find((a) => app.nucleo.normalizarNome(a.nome) === alvo);
+  return doEdital ? doEdital.id : assuntoGeral(app, disciplinaId);
 }
 
 // O ponto sem assunto escolhido fica no assunto "Geral" da disciplina, criado na primeira vez que é preciso.
@@ -427,7 +442,7 @@ function telaQuestoes(raiz, rota, app) {
 
   $("#mais-questao", raiz).addEventListener("click", () => {
     const ultimo = blocos.lastElementChild;
-    const ass = ultimo ? noBloco(ultimo, "ass").value : "";
+    const ass = ultimo && noBloco(ultimo, "ass") ? noBloco(ultimo, "ass").value : "";
     const bloco = acrescentar({ disciplinaId: ultimo ? noBloco(ultimo, "disc").value : "", assuntoId: ass === "__novo" ? "" : ass });
     noBloco(bloco, noBloco(bloco, "disc").value ? "ponto" : "disc").focus();
   });
@@ -443,7 +458,7 @@ function telaQuestoes(raiz, rota, app) {
   blocos.addEventListener("change", (ev) => {
     const bloco = ev.target.closest(".questao");
     if (!bloco) return;
-    if (ev.target.dataset.c === "disc") noBloco(bloco, "ass").innerHTML = opcoesDeAssunto(cat, ev.target.value, "", { opcional: !RECURSOS.assuntoObrigatorio });
+    if (ev.target.dataset.c === "disc" && noBloco(bloco, "ass")) noBloco(bloco, "ass").innerHTML = opcoesDeAssunto(cat, ev.target.value, "", { opcional: !RECURSOS.assuntoObrigatorio });
     atualizarBloco(app, bloco);
     if (ev.target.dataset.c === "ass" && ev.target.value === "__novo") noBloco(bloco, "novo").focus();
   });
@@ -471,7 +486,7 @@ function telaQuestoes(raiz, rota, app) {
       };
       for (const p of app.nucleo.validarNovaTentativa(app.nucleo.novaTentativa(dados, { id: "x", agora: 0 }))) msgs.push(ERROS_DA_QUESTAO[p.campo] || "Confira os campos.");
       if (nome && !achado) {
-        const ass = noBloco(bloco, "ass").value;
+        const ass = noBloco(bloco, "ass") ? noBloco(bloco, "ass").value : "";
         if (!noBloco(bloco, "disc").value) msgs.push("Escolha a disciplina.");
         else if ((RECURSOS.assuntoObrigatorio && !ass) || (ass === "__novo" && !noBloco(bloco, "novo").value.trim())) msgs.push("Escolha o assunto do ponto.");
       }
@@ -492,7 +507,7 @@ function telaQuestoes(raiz, rota, app) {
         let ponto = app.nucleo.acharPontoPorNome(app.caderno.diario, nome);
         if (!ponto) {
           const disciplinaId = noBloco(bloco, "disc").value;
-          let assuntoId = noBloco(bloco, "ass").value || (await assuntoGeral(app, disciplinaId));
+          let assuntoId = noBloco(bloco, "ass") ? noBloco(bloco, "ass").value || (await assuntoGeral(app, disciplinaId)) : await assuntoDoPonto(app, disciplinaId, nome);
           if (assuntoId === "__novo") {
             const nomeAss = noBloco(bloco, "novo").value.trim();
             const existentes = app.cat.assuntosDe(disciplinaId);

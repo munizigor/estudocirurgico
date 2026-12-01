@@ -14,7 +14,7 @@ export const RECURSOS = Object.freeze({
   formularioDeFoco: false, // escolha do foco da semana por lista (o cartão de ação continua)
   sessoesESimulados: false, // aba de sessões e simulados em Pontos
   edital: false, // edição de disciplinas e assuntos em Mais
-  assuntoObrigatorio: false, // sem assunto, o ponto novo vai para o assunto "Geral" da disciplina
+  assuntoObrigatorio: false, // desligado: o registro pede um campo só (o assunto), que vira o ponto. Veja assuntoDoPonto em registrar.js
 });
 
 export const $ = (seletor, raiz = document) => raiz.querySelector(seletor);
