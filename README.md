@@ -4,13 +4,18 @@ Este é o caderno digital do curso Estudo Cirúrgico. Ele serve para o candidato
 
 ## Como o caderno funciona
 
-O método tem cinco passos, e o caderno tem uma tela para cada um.
+O método tem seis etapas, e o caderno acompanha cada uma.
 
-1. O aluno registra a questão logo depois de resolver: o dia, a questão, o ponto do conteúdo, o que marcou, se respondeu tendo certeza ou com dúvida e o gabarito. O caderno mostra na hora se ele acertou tendo certeza, acertou na dúvida, errou na dúvida ou errou tendo certeza.
-2. Quando não acerta tendo certeza, ele escolhe o motivo entre seis: não sabia, esqueci, confundi, interpretei mal, pegadinha ou desatenção.
-3. Ele escreve o que mudou no próprio material por causa do erro.
-4. Ele revisa todos os dias os pontos que o caderno indica, resolvendo uma questão diferente sobre o mesmo ponto. A revisão seguinte fica para um dia, uma semana ou um mês depois, conforme os acertos. Um ponto fica resolvido quando o aluno acerta tendo certeza duas vezes seguidas, com pelo menos uma semana entre as duas.
-5. Uma vez por semana, ele lê como está o estudo e guarda uma cópia do diário.
+1. Exame. O aluno resolve as questões onde já resolve e registra a sessão pelo total: a disciplina, quantas fez e quantas acertou tendo certeza.
+2. Diagnóstico. Ele detalha só as questões que não foram acerto com certeza, e escolhe uma de seis causas: não sabia, esqueci, confundi, interpretei mal, pegadinha ou desatenção. A causa é obrigatória.
+3. Tratamento. O caderno mostra o tratamento da causa, e o aluno escreve o que mudou no próprio material. Sem essa anotação, o ponto fica em "falta tratar".
+4. Novo exame. Em outro dia, ele resolve uma questão diferente sobre o mesmo ponto, ou responde de memória quando não há outra questão.
+5. Acompanhamento. A revisão seguinte fica para um dia, uma semana ou mais, conforme os acertos. A lista de revisão do dia tem um teto, e dois erros seguidos mandam o aluno de volta à teoria.
+6. Alta. O ponto fica resolvido com dois acertos tendo certeza, com pelo menos uma semana entre os dois. Ele volta em 30, 60 e 120 dias e na revisão geral antes da prova.
+
+Uma vez por semana, o aluno lê três números com a semana anterior ao lado, decide qual assunto recebe mais tempo e guarda uma cópia do diário.
+
+As telas são cinco: Hoje (o que fazer, em listas separadas), Registrar (sessão, questão, simulado e medição), Semana (a leitura semanal), Pontos (o histórico de cada ponto) e Mais (prova, edital, cópia e ajuda). Na primeira abertura, o aluno escolhe um edital modelo ou cria a prova à mão, e quem vem da versão 1 classifica os pontos antigos.
 
 ## Onde ficam os dados
 
@@ -28,29 +33,33 @@ Se o caderno estiver aberto em duas abas, cada gravação avisa a outra, que se 
 
 ## Como o projeto está organizado
 
-A raiz (`index.html`) é a página de apresentação do curso, com o botão que leva ao checkout da Hotmart. O link do checkout fica na constante `CHECKOUT`, no fim do arquivo; enquanto ela estiver vazia, o botão avisa a data de abertura das vendas. O caderno fica em `caderno/` e é aberto e gratuito, como amostra do método. Todo o caderno está no arquivo `caderno/index.html`: a estrutura da página, o estilo e o código. O visual segue o design system da Didatum. A página é publicada pelo GitHub Pages a partir da branch `main`.
+A raiz (`index.html`) é a página de apresentação do curso, com o botão que leva ao checkout da Hotmart. O link do checkout fica na constante `CHECKOUT`, no fim do arquivo; enquanto ela estiver vazia, o botão avisa a data de abertura das vendas. O caderno fica em `caderno/` e é aberto e gratuito, como amostra do método. O visual segue o design system da Didatum. A página é publicada pelo GitHub Pages a partir da branch `main`.
 
-- `caderno/index.html`: a página do caderno, com a estrutura, o estilo e o script. O visual segue o design system da Didatum.
+- `caderno/index.html`: a moldura da página (cabeçalho, navegação e estilo). Feita primeiro para o celular.
+- `js/telas/`: as telas. `app.js` abre o caderno e cuida da navegação, `base.js` tem os textos e as peças comuns, e cada tela fica num arquivo (`hoje`, `registrar`, `semana`, `pontos`, `mais` e `inicio`). Só a tela de hoje é carregada na abertura. As telas não calculam regra: situação do ponto, fila, indicadores e prescrição vêm do núcleo.
 - `js/nucleo/`: a lógica pura, sem dependência da página, do relógio ou do armazenamento. Recebe o diário e a data de hoje e devolve o resultado. Roda no Node.
 - `js/armazenamento/`: a parte que depende do navegador (IndexedDB, localStorage e pedido de proteção dos dados), reunida numa fachada que a página usa.
 - `editais/`: os editais modelo em JSON, com disciplinas, assuntos e número de questões.
 - `docs/contrato-de-dados.md`: o contrato de dados da lógica (entidades, vocabulário, o que cada cálculo devolve e o que fica para a interface). É o documento de quem vai fazer as telas.
+- `docs/pedidos-ao-back-end.md`: o que faltou na lógica e na fachada durante a construção das telas.
 - `caderno/sw.js`: o service worker, que só controla o caderno. Todo arquivo novo de `js/`, de `editais/` ou da marca precisa entrar na lista dele, e um teste confere isso.
 - `testes/`: os testes, descritos abaixo.
 
-
-Enquanto a página não é refeita, ela ainda fala em "registros" da versão 1. A ponte em `js/nucleo/ponte.js` converte esses registros para o diário do esquema 2 e de volta.
+A ponte em `js/nucleo/ponte.js` converte o diário para o formato de registros da versão 1 e de volta. Ela continua em uso na guarda de reserva (sem IndexedDB) e na importação de cópias antigas.
 
 A página usa módulos do navegador, então precisa ser aberta por um endereço (como o do GitHub Pages) e não direto pelo arquivo. A página é publicada pelo GitHub Pages a partir da branch `main`, e o caderno fica no endereço `/caderno/`.
 
 ## Como testar
 
 - `npm test` roda os testes da lógica no Node (22 ou mais novo), sem dependências. Eles cobrem os cenários da seção 12 do documento de requisitos, a migração, a cópia e a fusão.
-- `npm run teste:navegador` abre o caderno no Chromium (precisa do Playwright) e confere a migração a partir do localStorage, a gravação, a cópia entre dois aparelhos, o uso sem internet, a queda para o localStorage e a criação do concurso a partir do edital modelo.
+- `npm run teste:navegador` abre o caderno no Chromium (precisa do Playwright). `guarda.cjs` confere a migração a partir do localStorage, a gravação, a cópia entre dois aparelhos, o uso sem internet, a queda para o localStorage e a criação do concurso a partir do edital modelo. `fluxos.cjs` percorre as telas com tamanho de celular: a sessão de 30 questões e o detalhamento, a causa obrigatória, o teto da revisão, o novo exame, a volta à teoria, a alta, a leitura da semana, a medição, o simulado e os alvos de toque.
+- `npm run teste:abertura` mede a abertura da página de verdade até o primeiro desenho da tela do dia, com a CPU a 4x, num diário pequeno e no de volume.
 - `npm run teste:gravacao` mede quanto custa guardar uma mudança num diário de 20 mil tentativas, pela página atual e pela tela nova.
 - `npm run teste:volume` mede o recálculo completo com 20 mil tentativas e 3 mil sessões no Chromium com a CPU limitada a 4x, para imitar um celular intermediário. `npm run teste:volume-tela` compara a primeira tela com o cálculo completo, a frio. Os números e o que eles pedem da interface estão no fim do contrato de dados.
 
-O bloco entre os marcadores `LOGICA-INICIO` e `LOGICA-FIM` do `caderno/index.html` é a lógica de revisão da versão 1. Ela ainda é a que a página usa, e os testes a usam como referência para conferir que a migração preserva a situação de cada ponto.
+A lógica de revisão da versão 1 ficou guardada em `testes/referencia-v1.js`, entre os marcadores `LOGICA-INICIO` e `LOGICA-FIM`. A página não a usa mais. Os testes a usam como referência para conferir que a migração preserva a situação de cada ponto.
+
+Antes de publicar, vale conferir num celular de verdade, em iPhone e em Android: escolher a prova, registrar uma sessão de 30 questões e detalhar as que sobraram, fazer uma revisão pela tela de hoje, abrir a leitura da semana, enviar a cópia e trazê-la no computador, adicionar o caderno à tela inicial e abrir sem internet.
 
 ## Licença
 

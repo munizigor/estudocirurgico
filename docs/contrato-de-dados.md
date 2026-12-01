@@ -53,7 +53,7 @@ O id e o momento (`agora`) vêm de fora, porque a lógica não lê o relógio ne
 | `lembreteDeCopia()` | `{ atrasada, motivo, diasDesdeCopia, registrosNovos }`. O motivo é `nunca`, `dias` ou `registros`. |
 | `armazenamento` | `protegido`, `comum` ou `indisponivel`. |
 | `aparelho` | O identificador deste aparelho. |
-| `estadoV1`, `gravar(estado)` | Só para a página atual, que ainda fala em registros da versão 1. A tela nova não usa. |
+| `estadoV1`, `gravar(estado)` | Caminho da versão 1. A tela nova só usa `gravar` para marcar a cópia como feita, enquanto não há operação própria (veja `docs/pedidos-ao-back-end.md`). |
 
 Os três estados do armazenamento:
 

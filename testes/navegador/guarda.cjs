@@ -1,100 +1,27 @@
 // Teste no navegador (Chromium): guarda dos dados, migração, cópia, uso sem rede e queda para o localStorage.
 // Roda separado do npm test, porque precisa do Playwright e de um navegador: npm run teste:navegador
+// Os fluxos de uso das telas (sessão, revisão, teto, leitura da semana) ficam em fluxos.cjs.
 
-const http = require("node:http");
-const fs = require("node:fs");
-const path = require("node:path");
 const assert = require("node:assert/strict");
 const { chromium } = require("playwright");
+const { servir, hoje, iso, REGISTROS_V1, pronto, vivas, esperarVivas, novaPagina, ir, comDiarioV1, escolherProva, preencherQuestao, registrarQuestao, lerBanco, corredor } = require("./apoio.cjs");
 
-const RAIZ = path.resolve(__dirname, "../..");
-const TIPOS = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".json": "application/json", ".png": "image/png", ".css": "text/css" };
+const { caso, fechar } = corredor();
 
-function servir() {
-  return new Promise((resolve) => {
-    const servidor = http.createServer((req, res) => {
-      const url = decodeURIComponent(new URL(req.url, "http://x").pathname);
-      let arquivo = path.join(RAIZ, url);
-      if (fs.existsSync(arquivo) && fs.statSync(arquivo).isDirectory()) arquivo = path.join(arquivo, "index.html");
-      if (!arquivo.startsWith(RAIZ) || !fs.existsSync(arquivo) || fs.statSync(arquivo).isDirectory()) {
-        res.writeHead(404);
-        res.end("não achei");
-        return;
-      }
-      res.writeHead(200, { "Content-Type": TIPOS[path.extname(arquivo)] || "application/octet-stream", "Cache-Control": "no-store" });
-      fs.createReadStream(arquivo).pipe(res);
-    });
-    servidor.listen(0, "127.0.0.1", () => resolve(servidor));
-  });
+// O texto da cópia, lido da tela da cópia.
+async function textoDaCopia(p) {
+  await ir(p, "#mais/copia");
+  await p.click("#ver-texto summary");
+  await p.waitForFunction(() => document.querySelector("#exp").value.length > 2);
+  return p.inputValue("#exp");
 }
-
-const hoje = new Date();
-const iso = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-const diaIso = (n) => iso(new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() + n));
-
-const REGISTROS_V1 = [
-  { id: "r1", criado: 1000, data: diaIso(-10), questao: "Q1", ponto: "Penal: penas", marquei: "Certo", gabarito: "Errado", certeza: "certeza", causa: "Esqueci", mudanca: "Anotei a exceção" },
-  { id: "r2", criado: 2000, data: diaIso(-6), questao: "Q2", ponto: "penal:  PENAS", marquei: "Errado", gabarito: "Errado", certeza: "certeza", causa: "", mudanca: "" },
-  { id: "r3", criado: 3000, data: diaIso(-2), questao: "Q3", ponto: "Crase", marquei: "A", gabarito: "B", certeza: "duvida", causa: "Confundi", mudanca: "" },
-];
-
-async function novaPagina(contexto, base, { semIndexedDB = false } = {}) {
-  const pagina = await contexto.newPage();
-  const erros = [];
-  pagina.on("pageerror", (e) => erros.push("pageerror: " + e.message));
-  pagina.on("console", (m) => { if (m.type() === "error" && !/fonts|ERR_FAILED|Failed to load resource/.test(m.text())) erros.push("console: " + m.text()); });
-  await pagina.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
-  if (semIndexedDB) await pagina.addInitScript(() => { Object.defineProperty(window, "indexedDB", { value: undefined, configurable: true }); });
-  pagina.erros = erros;
-  await pagina.goto(base + "/caderno/");
-  await pagina.waitForFunction(() => document.querySelector("#lista-diario") && document.querySelector("#exp").value !== undefined);
-  return pagina;
-}
-
-const cartoesDoDiario = async (p) => { await p.evaluate(() => { location.hash = "#diario"; }); return p.locator("#lista-diario .cartao").count(); };
-const textoDoDiario = async (p) => { await p.evaluate(() => { location.hash = "#diario"; }); return p.locator("#lista-diario").innerText(); };
-
-async function lerBanco(pagina) {
-  return pagina.evaluate(() => new Promise((resolve, reject) => {
-    const req = indexedDB.open("qr-caderno");
-    req.onerror = () => reject(req.error);
-    req.onsuccess = () => {
-      const db = req.result;
-      const nomes = [...db.objectStoreNames];
-      const tx = db.transaction(nomes, "readonly");
-      const saida = {};
-      for (const n of nomes) { const r = tx.objectStore(n).getAll(); r.onsuccess = () => { saida[n] = r.result; }; }
-      tx.oncomplete = () => { db.close(); resolve(saida); };
-    };
-  }));
-}
-
-async function registrar(p, { questao, ponto, marquei = "Certo", gabarito = "Certo", certeza = "certeza" }) {
-  await p.evaluate(() => { location.hash = "#registrar"; });
-  await p.fill("#f-questao", questao);
-  await p.fill("#f-ponto", ponto);
-  const marcar = (grupo, valor) => p.locator(`#g-${grupo} label.op`, { hasText: new RegExp("^" + valor + "$") }).click();
-  await marcar("marquei", marquei);
-  await marcar("gabarito", gabarito);
-  await marcar("certeza", certeza === "certeza" ? "Certeza" : "Dúvida");
-  if (marquei !== gabarito) {
-    await p.locator("#g-causa label.op", { hasText: "Esqueci" }).click();
-    await p.fill("#f-mudanca", "Anotação do teste");
-  }
-  await p.click("#salvar");
-  await p.waitForFunction(() => /salvo|guardar/.test(document.querySelector("#msg-form").textContent));
-}
-
-const resultados = [];
-async function caso(nome, fn) {
-  try {
-    await fn();
-    resultados.push([true, nome]);
-    console.log("ok   " + nome);
-  } catch (e) {
-    resultados.push([false, nome]);
-    console.log("FALHOU " + nome + "\n     " + String(e.stack || e).split("\n").slice(0, 6).join("\n     "));
-  }
+async function trazerCopia(p, texto, esperado) {
+  await ir(p, "#mais/copia");
+  await p.evaluate(() => { for (const d of document.querySelectorAll("#tela details")) d.open = true; });
+  await p.fill("#imp", texto);
+  await p.click("#importar");
+  await p.waitForFunction((r) => new RegExp(r).test(document.querySelector("#msg-imp").textContent), esperado.source);
+  return p.innerText("#msg-imp");
 }
 
 (async () => {
@@ -102,70 +29,107 @@ async function caso(nome, fn) {
   const base = "http://127.0.0.1:" + servidor.address().port;
   const navegador = await chromium.launch();
 
-  await caso("primeira visita: mostra o exemplo e não grava nada no banco", async () => {
+  await caso("primeira visita: pede a escolha da prova e não grava nada no banco", async () => {
     const ctx = await navegador.newContext();
     const p = await novaPagina(ctx, base);
-    assert.equal(await cartoesDoDiario(p), 2);
-    assert.equal(await p.locator("#aviso-exemplo").isVisible(), true);
+    assert.match(await p.innerText("#tela h1"), /Comece escolhendo a sua prova/);
     const banco = await lerBanco(p);
     assert.equal(banco.tentativas.length, 0);
+    assert.equal(banco.concursos.length, 0);
     assert.deepEqual(p.erros, []);
     await ctx.close();
   });
 
-  await caso("migra o diário da versão 1 sem alterar o localStorage e sem perder registro", async () => {
+  await caso("o aluno novo escolhe o edital e vê o ponto de exemplo, que some no primeiro registro e nunca entra na cópia", async () => {
+    const ctx = await navegador.newContext();
+    const p = await novaPagina(ctx, base);
+    await escolherProva(p);
+    assert.equal(await p.locator("#aviso-exemplo").isVisible(), true);
+    assert.equal(await p.locator("#s-revisar .cartao").count(), 1);
+    assert.equal(JSON.parse(await p.evaluate(() => window.cadernoApp.caderno.texto())).dados.tentativas.length, 0);
+    await registrarQuestao(p, { ponto: "Meu primeiro ponto" });
+    await ir(p, "#hoje");
+    assert.equal(await p.locator("#aviso-exemplo").count(), 0);
+    await p.reload();
+    await pronto(p);
+    const banco = await lerBanco(p);
+    assert.equal(banco.tentativas.some((t) => t.exemplo), false);
+    assert.equal(banco.pontos.some((t) => t.exemplo), false);
+    assert.equal(banco.tentativas.length, 1);
+    assert.deepEqual(p.erros, []);
+    await ctx.close();
+  });
+
+  await caso("migra o diário da versão 1 sem alterar o localStorage e sem perder registro, e leva à classificação dos pontos", async () => {
     const ctx = await navegador.newContext();
     const p = await novaPagina(ctx, base);
     const texto = JSON.stringify({ v: 1, registros: REGISTROS_V1, ultimaCopia: null, exemplo: false });
     await p.evaluate((t) => localStorage.setItem("qr.diario.v1", t), texto);
     await p.reload();
-    await p.waitForFunction(() => document.querySelectorAll("#lista-diario .cartao").length > 0);
-    assert.equal(await cartoesDoDiario(p), 3);
+    await pronto(p);
+    await esperarVivas(p, 3);
+    assert.match(await p.innerText("#veio-da-v1"), /3 questões em 2 pontos/);
     assert.equal(await p.evaluate(() => localStorage.getItem("qr.diario.v1")), texto, "o localStorage da versão 1 foi alterado");
-    const banco = await lerBanco(p);
+    let banco = await lerBanco(p);
     assert.deepEqual(banco.tentativas.map((t) => t.id).sort(), ["r1", "r2", "r3"]);
     assert.equal(banco.pontos.length, 2);
     const meta = Object.fromEntries(banco.meta.map((m) => [m.chave, m.valor]));
     assert.equal(meta["v1-original"], texto);
     assert.equal(meta.config.migradoDeV1, true);
-    // A lista de hoje continua com o mesmo conteúdo da versão 1: os dois pontos têm pendência.
-    await p.evaluate(() => { location.hash = "#hoje"; });
-    assert.ok((await p.locator("#lista-hoje .cartao").count()) >= 1);
+
+    await escolherProva(p);
+    assert.equal(await p.evaluate(() => location.hash), "#classificar");
+    assert.equal(await p.locator("form[data-ponto]").count(), 2);
+    // "Penal: penas" não começa com o nome de nenhuma disciplina do edital, então vem sem sugestão. O aluno escolhe.
+    const form = p.locator("form[data-ponto]", { hasText: "Crase" });
+    await form.locator('[data-c="disc"]').selectOption({ label: "Língua Portuguesa" });
+    await form.locator('[data-c="ass"]').selectOption({ label: "5. Emprego do sinal indicativo de crase" });
+    await form.locator("button[type=submit]").click();
+    await p.waitForFunction(() => document.querySelectorAll("form[data-ponto]").length === 1);
+    // A lista de hoje continua com as pendências da versão 1: um ponto a tratar e um em acompanhamento.
+    await ir(p, "#hoje");
+    assert.equal(await p.locator("#s-tratar .cartao").count(), 1);
+    assert.match(await p.innerText("#aviso-classificar"), /Um ponto do seu diário antigo/);
+    await p.reload();
+    await pronto(p);
+    banco = await lerBanco(p);
+    assert.equal(banco.pontos.find((x) => x.nome === "Crase").assuntoId, "pmdf-cfp-2023/d1/5");
+    assert.equal(banco.tentativas.filter((t) => !t.apagadoEm).length, 3);
+    assert.equal(await p.evaluate(() => localStorage.getItem("qr.diario.v1")), texto);
     assert.deepEqual(p.erros, []);
     await ctx.close();
   });
 
-  await caso("registrar, editar e apagar valem depois de recarregar", async () => {
+  await caso("registrar, corrigir e apagar valem depois de recarregar", async () => {
     const ctx = await navegador.newContext();
     const p = await novaPagina(ctx, base);
-    await p.evaluate((t) => localStorage.setItem("qr.diario.v1", t), JSON.stringify({ v: 1, registros: REGISTROS_V1 }));
+    await comDiarioV1(p);
+    await escolherProva(p);
+    await registrarQuestao(p, { ponto: "Administrativo: atos" });
     await p.reload();
-    await p.waitForFunction(() => document.querySelectorAll("#lista-diario .cartao").length === 3);
+    await esperarVivas(p, 4);
+    await ir(p, "#pontos");
+    assert.match(await p.innerText("#lista"), /Administrativo: atos/);
 
-    await registrar(p, { questao: "Questão nova", ponto: "Administrativo: atos" });
-    await p.reload();
-    await p.waitForFunction(() => document.querySelectorAll("#lista-diario .cartao").length === 4);
-    assert.match(await textoDoDiario(p), /Administrativo: atos/);
-
-    await p.evaluate(() => { location.hash = "#diario"; });
-    await p.locator('#lista-diario button[data-editar="r3"]').click();
+    await ir(p, "#editar/r3");
     await p.fill("#f-mudanca", "Agora com anotação");
     await p.click("#salvar");
-    await p.waitForFunction(() => /salvo/.test(document.querySelector("#msg-form").textContent));
-    await p.evaluate(() => { location.hash = "#diario"; });
-    await p.locator('#lista-diario button[data-apagar="r1"]').click();
-    await p.locator('#lista-diario button[data-apagar="r1"]').click();
-    await p.waitForFunction(() => document.querySelectorAll("#lista-diario .cartao").length === 3);
+    await p.waitForFunction(() => location.hash.startsWith("#ponto/"));
+    await p.locator('button[data-apagar="r3"]').waitFor();
+    const idPenal = await p.evaluate(() => window.cadernoApp.caderno.diario.pontos.find((x) => x.nome === "Penal: penas").id);
+    await ir(p, "#ponto/" + encodeURIComponent(idPenal));
+    await p.locator('button[data-apagar="r1"]').click();
+    await p.locator('button[data-apagar="r1"]').click();
+    await esperarVivas(p, 3);
     for (let i = 0; i < 50; i++) { // a gravação é assíncrona: espera a marca de exclusão chegar ao banco
       const t = (await lerBanco(p)).tentativas.find((x) => x.id === "r1");
       if (t && t.apagadoEm) break;
       await p.waitForTimeout(100);
     }
     await p.reload();
-    await p.waitForFunction(() => document.querySelectorAll("#lista-diario .cartao").length === 3);
-    const texto = await textoDoDiario(p);
-    assert.match(texto, /Agora com anotação/);
+    await esperarVivas(p, 3);
     const banco = await lerBanco(p);
+    assert.equal(banco.tentativas.find((t) => t.id === "r3").mudanca, "Agora com anotação");
     const apagada = banco.tentativas.find((t) => t.id === "r1");
     assert.equal(typeof apagada.apagadoEm, "number");
     assert.equal(apagada.mudanca, undefined, "o texto do registro apagado deveria ter sumido");
@@ -173,48 +137,53 @@ async function caso(nome, fn) {
     await ctx.close();
   });
 
-  await caso("a cópia sai no formato novo e entra em outro aparelho, sem duplicar ao importar de novo", async () => {
+  await caso("a cópia leva o diário inteiro para outro aparelho com uma ação em cada um, sem duplicar ao trazer de novo", async () => {
     const a = await navegador.newContext();
     const pa = await novaPagina(a, base);
-    await pa.evaluate((t) => localStorage.setItem("qr.diario.v1", t), JSON.stringify({ v: 1, registros: REGISTROS_V1 }));
-    await pa.reload();
-    await pa.waitForFunction(() => document.querySelectorAll("#lista-diario .cartao").length === 3);
-    await pa.evaluate(() => { location.hash = "#copia"; });
-    const copia = await pa.inputValue("#exp");
+    await comDiarioV1(pa);
+    await escolherProva(pa);
+    await ir(pa, "#registrar");
+    await pa.selectOption("#f-disc", { index: 1 });
+    await pa.fill("#f-total", "10");
+    await pa.fill("#f-ac", "10");
+    await pa.click("#salvar");
+    await pa.waitForFunction(() => /foi registrada/.test(document.querySelector("#vivo").textContent));
+    assert.equal(await pa.evaluate(() => window.cadernoApp.caderno.lembreteDeCopia().motivo), "nunca");
+    const copia = await textoDaCopia(pa);
     const o = JSON.parse(copia);
     assert.equal(o.formato, "questao-resolvida");
     assert.equal(o.esquema, 2);
     assert.equal(o.dados.tentativas.length, 3);
+    assert.equal(o.dados.sessoes.length, 1);
+    // Baixar o arquivo marca a cópia como feita, e o lembrete some.
+    const [baixado] = await Promise.all([pa.waitForEvent("download"), pa.click("#baixar")]);
+    assert.match(baixado.suggestedFilename(), /^estudo-cirurgico-\d{4}-\d{2}-\d{2}\.json$/);
+    await pa.waitForFunction(() => /baixado/.test(document.querySelector("#msg-exp").textContent));
+    assert.equal(await pa.evaluate(() => window.cadernoApp.caderno.lembreteDeCopia().atrasada), false);
 
+    // No outro aparelho, que acabou de abrir o caderno, basta trazer a cópia: a prova vem junto.
     const b = await navegador.newContext();
     const pb = await novaPagina(b, base);
-    await pb.evaluate(() => { location.hash = "#copia"; });
-    await pb.fill("#imp", copia);
-    await pb.click("#importar");
-    await pb.waitForFunction(() => /trazidos/.test(document.querySelector("#msg-imp").textContent));
-    assert.match(await pb.innerText("#msg-imp"), /^3 registros foram trazidos/);
-    assert.equal(await cartoesDoDiario(pb), 3);
-    await pb.evaluate(() => { location.hash = "#copia"; });
-    await pb.fill("#imp", copia);
-    await pb.evaluate(() => { document.querySelector("#msg-imp").textContent = ""; });
-    await pb.click("#importar");
-    await pb.waitForFunction(() => /^0 registros/.test(document.querySelector("#msg-imp").textContent));
-    assert.equal(await cartoesDoDiario(pb), 3);
+    assert.match(await trazerCopia(pb, copia, /A cópia entrou/), /itens novos/);
+    assert.equal(await vivas(pb), 3);
+    await ir(pb, "#hoje");
+    assert.match(await pb.innerText("#tela h1"), /Veja o que fazer hoje/);
+    assert.equal(await pb.evaluate(() => window.cadernoApp.caderno.diario.sessoes.length), 1);
+    await trazerCopia(pb, copia, /já tinha tudo/);
+    assert.equal(await vivas(pb), 3);
 
     // Uma edição no aparelho A chega no B pela cópia seguinte.
-    await pa.evaluate(() => { location.hash = "#diario"; });
-    await pa.locator('#lista-diario button[data-editar="r3"]').click();
+    await ir(pa, "#editar/r3");
     await pa.fill("#f-mudanca", "Editado no A");
     await pa.click("#salvar");
-    await pa.waitForFunction(() => /salvo/.test(document.querySelector("#msg-form").textContent));
-    await pa.evaluate(() => { location.hash = "#copia"; });
-    const copia2 = await pa.inputValue("#exp");
-    await pb.evaluate(() => { location.hash = "#copia"; });
-    await pb.fill("#imp", copia2);
-    await pb.evaluate(() => { document.querySelector("#msg-imp").textContent = ""; });
-    await pb.click("#importar");
-    await pb.waitForFunction(() => /trazido/.test(document.querySelector("#msg-imp").textContent));
-    assert.match(await textoDoDiario(pb), /Editado no A/);
+    await pa.waitForFunction(() => location.hash.startsWith("#ponto/"));
+    const copia2 = await textoDaCopia(pa);
+    await trazerCopia(pb, copia2, /A cópia entrou/);
+    assert.equal(await pb.evaluate(() => window.cadernoApp.caderno.diario.tentativas.find((t) => t.id === "r3").mudanca), "Editado no A");
+    // A última importação pode ser desfeita.
+    await pb.click("#desfazer");
+    await pb.waitForFunction(() => /desfeita/.test(document.querySelector("#msg-imp").textContent));
+    assert.equal(await pb.evaluate(() => window.cadernoApp.caderno.diario.tentativas.find((t) => t.id === "r3").mudanca), "");
     assert.deepEqual([...pa.erros, ...pb.erros], []);
     await a.close();
     await b.close();
@@ -223,29 +192,20 @@ async function caso(nome, fn) {
   await caso("a cópia cortada ou estranha não altera nada", async () => {
     const ctx = await navegador.newContext();
     const p = await novaPagina(ctx, base);
-    await p.evaluate((t) => localStorage.setItem("qr.diario.v1", t), JSON.stringify({ v: 1, registros: REGISTROS_V1 }));
-    await p.reload();
-    await p.waitForFunction(() => document.querySelectorAll("#lista-diario .cartao").length === 3);
-    await p.evaluate(() => { location.hash = "#copia"; });
-    const copia = await p.inputValue("#exp");
-    for (const [texto, esperado] of [[copia.slice(0, copia.length / 2), /não é uma cópia do diário/], ["{}", /Não encontrei nenhum registro/]]) {
-      await p.fill("#imp", texto);
-      await p.click("#importar");
-      await p.waitForFunction((r) => new RegExp(r).test(document.querySelector("#msg-imp").textContent), esperado.source);
-    }
-    assert.equal(await cartoesDoDiario(p), 3);
+    await comDiarioV1(p);
+    const copia = await textoDaCopia(p);
+    await trazerCopia(p, copia.slice(0, copia.length / 2), /não é uma cópia do diário/);
+    await trazerCopia(p, "{}", /Não encontrei nenhum registro/);
+    assert.equal(await vivas(p), 3);
     await ctx.close();
   });
 
   await caso("a cópia da versão 1 continua entrando pelo mesmo caminho", async () => {
     const ctx = await navegador.newContext();
     const p = await novaPagina(ctx, base);
-    await p.evaluate(() => { location.hash = "#copia"; });
-    await p.fill("#imp", JSON.stringify({ v: 1, exportadoEm: iso(hoje), registros: REGISTROS_V1 }));
-    await p.click("#importar");
-    await p.waitForFunction(() => /trazidos/.test(document.querySelector("#msg-imp").textContent));
-    assert.equal(await cartoesDoDiario(p), 3);
-    assert.equal(await p.locator("#aviso-exemplo").isVisible(), false);
+    await trazerCopia(p, JSON.stringify({ v: 1, exportadoEm: iso(hoje), registros: REGISTROS_V1 }), /A cópia entrou/);
+    assert.equal(await vivas(p), 3);
+    assert.deepEqual(p.erros, []);
     await ctx.close();
   });
 
@@ -255,53 +215,56 @@ async function caso(nome, fn) {
     await p.evaluate(() => navigator.serviceWorker.ready.then(() => true));
     await p.reload(); // a segunda visita já passa pelo service worker
     await p.waitForFunction(() => navigator.serviceWorker.controller !== null);
+    await pronto(p);
     const guardados = await p.evaluate(async () => (await (await caches.open((await caches.keys())[0])).keys()).map((r) => new URL(r.url).pathname));
-    for (const f of ["/caderno/index.html", "/js/nucleo/index.js", "/js/armazenamento/caderno.js", "/editais/pmdf-cfp-2023.json"]) assert.ok(guardados.includes(f), "não guardou " + f);
+    for (const f of ["/caderno/index.html", "/js/nucleo/index.js", "/js/armazenamento/caderno.js", "/js/telas/app.js", "/js/telas/semana.js", "/editais/pmdf-cfp-2023.json"]) assert.ok(guardados.includes(f), "não guardou " + f);
     await ctx.setOffline(true);
     await p.reload();
-    await p.waitForFunction(() => document.querySelectorAll("#lista-diario .cartao").length > 0);
-    await registrar(p, { questao: "Sem rede", ponto: "Offline: ponto" });
+    await pronto(p);
+    // Sem rede, o aluno escolhe o edital, registra e abre as telas que ainda não tinha aberto.
+    await escolherProva(p);
+    await registrarQuestao(p, { ponto: "Offline: ponto" });
+    await ir(p, "#semana");
+    await p.waitForSelector("#tres-numeros");
     await p.reload();
-    await p.waitForFunction(() => document.querySelectorAll("#lista-diario .cartao").length > 0);
-    assert.match(await textoDoDiario(p), /Offline: ponto/);
+    await esperarVivas(p, 1);
+    await ir(p, "#pontos");
+    assert.match(await p.innerText("#lista"), /Offline: ponto/);
     assert.deepEqual(p.erros.filter((e) => !/net::|Failed to fetch/.test(e)), []);
     await ctx.close();
   });
 
-  await caso("sem IndexedDB o caderno guarda no localStorage, como na versão 1", async () => {
+  await caso("sem IndexedDB o caderno guarda as questões no localStorage, como na versão 1, e avisa o que não fica guardado", async () => {
     const ctx = await navegador.newContext();
     const p = await novaPagina(ctx, base, { semIndexedDB: true });
-    await registrar(p, { questao: "Sem banco", ponto: "Fallback: ponto" });
+    await escolherProva(p);
+    assert.match(await p.innerText("#aviso-armazenamento"), /guarda só uma parte do diário/);
+    await registrarQuestao(p, { ponto: "Fallback: ponto" });
     const guardado = await p.evaluate(() => JSON.parse(localStorage.getItem("qr.diario.v1")));
     assert.equal(guardado.registros.some((r) => r.ponto === "Fallback: ponto"), true);
     await p.reload();
-    await p.waitForFunction(() => document.querySelectorAll("#lista-diario .cartao").length > 0);
-    assert.match(await textoDoDiario(p), /Fallback: ponto/);
+    await esperarVivas(p, 1);
+    assert.equal(await p.evaluate(() => window.cadernoApp.caderno.diario.pontos.some((x) => x.nome === "Fallback: ponto")), true);
     assert.deepEqual(p.erros, []);
     await ctx.close();
   });
 
   await caso("sem IndexedDB nem localStorage o caderno avisa que só vale com a página aberta", async () => {
     const ctx = await navegador.newContext();
-    const p = await ctx.newPage();
-    await p.route(/fonts\./, (r) => r.abort());
-    await p.addInitScript(() => {
-      Object.defineProperty(window, "indexedDB", { value: undefined, configurable: true });
-      Object.defineProperty(window, "localStorage", { get() { throw new Error("bloqueado"); }, configurable: true });
-    });
-    await p.goto(base + "/caderno/");
-    await p.waitForFunction(() => document.querySelector("#exp").value !== undefined);
-    await registrar(p, { questao: "Memória", ponto: "Só memória", marquei: "Certo", gabarito: "Certo" }).catch(() => {});
-    await p.waitForFunction(() => /só vale enquanto a página estiver aberta/.test(document.querySelector("#msg-form").textContent));
+    const p = await novaPagina(ctx, base, { semIndexedDB: true, semLocalStorage: true });
+    await escolherProva(p);
+    assert.match(await p.innerText("#aviso-armazenamento"), /não deixou guardar o diário/);
+    await ir(p, "#questao");
+    await preencherQuestao(p, { ponto: "Só memória" });
+    await p.click("#salvar");
+    await p.waitForFunction(() => /vale só enquanto esta página estiver aberta/.test(document.querySelector("#vivo").textContent));
     await ctx.close();
   });
 
   await caso("o concurso criado a partir do edital modelo, o concurso ativo e a classificação de pontos sobrevivem a recarregar", async () => {
     const ctx = await navegador.newContext();
     const p = await novaPagina(ctx, base);
-    await p.evaluate((t) => localStorage.setItem("qr.diario.v1", t), JSON.stringify({ v: 1, registros: REGISTROS_V1 }));
-    await p.reload();
-    await p.waitForFunction(() => document.querySelectorAll("#lista-diario .cartao").length === 3);
+    await comDiarioV1(p);
     const antes = await p.evaluate(async () => {
       const { abrirCaderno } = await import("/js/armazenamento/index.js");
       const nucleo = await import("/js/nucleo/index.js");
@@ -316,7 +279,7 @@ async function caso(nome, fn) {
     });
     assert.deepEqual([antes.ok1, antes.ok2], [true, true]);
     await p.reload();
-    await p.waitForFunction(() => document.querySelectorAll("#lista-diario .cartao").length === 3);
+    await esperarVivas(p, 3);
     const depois = await p.evaluate(async () => {
       const { abrirCaderno } = await import("/js/armazenamento/index.js");
       const caderno = await abrirCaderno();
@@ -336,8 +299,8 @@ async function caso(nome, fn) {
     assert.equal(depois.retaFinal, true);
     assert.deepEqual(depois.aClassificar, ["Penal: penas"]);
     assert.equal(depois.lembrete, "nunca");
-    assert.equal(depois.registrosDaPagina, 3); // a página antiga continua vendo os três registros
-    assert.equal(await cartoesDoDiario(p), 3);
+    assert.equal(depois.registrosDaPagina, 3); // a ponte da versão 1 continua vendo os três registros
+    assert.equal(await vivas(p), 3);
     assert.deepEqual(p.erros, []);
     await ctx.close();
   });
@@ -345,9 +308,7 @@ async function caso(nome, fn) {
   await caso("registrar, atualizar e apagar por entidade regravam só o que mudou, recusam o inválido e sobrevivem a recarregar", async () => {
     const ctx = await navegador.newContext();
     const p = await novaPagina(ctx, base);
-    await p.evaluate((t) => localStorage.setItem("qr.diario.v1", t), JSON.stringify({ v: 1, registros: REGISTROS_V1 }));
-    await p.reload();
-    await p.waitForFunction(() => document.querySelectorAll("#lista-diario .cartao").length === 3);
+    await comDiarioV1(p);
     const r = await p.evaluate(async () => {
       const { abrirCaderno } = await import("/js/armazenamento/index.js");
       const n = await import("/js/nucleo/index.js");
@@ -388,22 +349,23 @@ async function caso(nome, fn) {
   await caso("duas abas: o que uma registra aparece na outra sem recarregar", async () => {
     const ctx = await navegador.newContext();
     const a = await novaPagina(ctx, base);
-    await a.evaluate((t) => localStorage.setItem("qr.diario.v1", t), JSON.stringify({ v: 1, registros: REGISTROS_V1 }));
-    await a.reload();
-    await a.waitForFunction(() => document.querySelectorAll("#lista-diario .cartao").length === 3);
+    await comDiarioV1(a);
+    await escolherProva(a);
     const b = await novaPagina(ctx, base);
-    await b.waitForFunction(() => document.querySelectorAll("#lista-diario .cartao").length === 3);
-    await registrar(a, { questao: "Da aba A", ponto: "Ponto da aba A" });
-    await b.waitForFunction(() => document.querySelectorAll("#lista-diario .cartao").length === 4, null, { timeout: 8000 });
-    assert.match(await textoDoDiario(b), /Ponto da aba A/);
+    await esperarVivas(b, 3);
+    await ir(b, "#pontos");
+    await registrarQuestao(a, { ponto: "Ponto da aba A" });
+    await esperarVivas(b, 4, { timeout: 8000 });
+    await b.waitForFunction(() => /Ponto da aba A/.test(document.querySelector("#lista").textContent), null, { timeout: 8000 });
     // E de volta: o que a B registra chega na A.
-    await registrar(b, { questao: "Da aba B", ponto: "Ponto da aba B" });
-    await a.waitForFunction(() => document.querySelectorAll("#lista-diario .cartao").length === 5, null, { timeout: 8000 });
+    await registrarQuestao(b, { ponto: "Ponto da aba B" });
+    await esperarVivas(a, 5, { timeout: 8000 });
     // Apagar numa aba apaga na outra.
-    await a.evaluate(() => { location.hash = "#diario"; });
-    await a.locator('#lista-diario button[data-apagar="r1"]').click();
-    await a.locator('#lista-diario button[data-apagar="r1"]').click();
-    await b.waitForFunction(() => document.querySelectorAll("#lista-diario .cartao").length === 4, null, { timeout: 8000 });
+    const idPenal = await a.evaluate(() => window.cadernoApp.caderno.diario.pontos.find((x) => x.nome === "Penal: penas").id);
+    await ir(a, "#ponto/" + encodeURIComponent(idPenal));
+    await a.locator('button[data-apagar="r1"]').click();
+    await a.locator('button[data-apagar="r1"]').click();
+    await esperarVivas(b, 4, { timeout: 8000 });
     const banco = await lerBanco(a);
     assert.equal(banco.tentativas.filter((x) => !x.apagadoEm).length, 4);
     assert.deepEqual([...a.erros, ...b.erros], []);
@@ -413,9 +375,7 @@ async function caso(nome, fn) {
   await caso("o cálculo em segundo plano devolve o mesmo que o da thread principal, e sem trabalhador cai para ela", async () => {
     const ctx = await navegador.newContext();
     const p = await novaPagina(ctx, base);
-    await p.evaluate((t) => localStorage.setItem("qr.diario.v1", t), JSON.stringify({ v: 1, registros: REGISTROS_V1 }));
-    await p.reload();
-    await p.waitForFunction(() => document.querySelectorAll("#lista-diario .cartao").length === 3);
+    await comDiarioV1(p);
     const r = await p.evaluate(async () => {
       let criados = 0;
       const W = window.Worker;
@@ -483,7 +443,7 @@ async function caso(nome, fn) {
         navigator.storage.persist = async () => { window.__pedidos++; return true; };
       }, jaProtegido);
       await p.goto(base + "/caderno/");
-      await p.waitForFunction(() => document.querySelector("#exp").value !== undefined);
+      await p.waitForFunction(() => window.cadernoApp && window.cadernoApp.caderno);
       await p.waitForTimeout(300);
       assert.equal(await p.evaluate(() => window.__pedidos), jaProtegido ? 0 : 1);
       await ctx.close();
@@ -492,7 +452,5 @@ async function caso(nome, fn) {
 
   await navegador.close();
   servidor.close();
-  const falhas = resultados.filter(([ok]) => !ok).length;
-  console.log(`\n${resultados.length - falhas} de ${resultados.length} passaram`);
-  process.exit(falhas ? 1 : 0);
+  process.exit(fechar() ? 1 : 0);
 })();

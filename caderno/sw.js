@@ -5,7 +5,7 @@
 // sinal, e o aluno sem sinal (biblioteca, transporte) abre o que já tinha. Se a rede demora, vale a cópia.
 // Todo arquivo novo da pasta js, da pasta editais ou da marca precisa entrar na lista abaixo (há um teste que confere).
 
-const CACHE = "qr-caderno-v2";
+const CACHE = "qr-caderno-v3";
 const ESPERA_DA_REDE_MS = 3000;
 
 const ARQUIVOS = [
@@ -35,6 +35,14 @@ const ARQUIVOS = [
   "../js/nucleo/prescricao.js",
   "../js/nucleo/registro.js",
   "../js/nucleo/tudo.js",
+  "../js/telas/app.js",
+  "../js/telas/base.js",
+  "../js/telas/hoje.js",
+  "../js/telas/inicio.js",
+  "../js/telas/mais.js",
+  "../js/telas/pontos.js",
+  "../js/telas/registrar.js",
+  "../js/telas/semana.js",
 ];
 
 const FONTES = ["fonts.googleapis.com", "fonts.gstatic.com"];
