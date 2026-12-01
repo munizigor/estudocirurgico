@@ -27,3 +27,7 @@ A lógica que agrupa as tentativas por ponto e calcula a situação e a próxima
 ## Licença
 
 O código do caderno é aberto, sob a licença MIT. Você pode usar, mudar e distribuir o caderno, desde que mantenha o aviso de licença que está no arquivo `LICENSE`.
+
+## Marca
+
+Os arquivos da marca ficam em `assets/marca`: o ícone usado como favicon e na tela inicial do celular, o logo horizontal, a miniatura quadrada da Hotmart e o cabeçalho da área de membros. A marca é a caixa marcada em azul-marinho com o nome na Sora, na mesma família visual da Didatum.
