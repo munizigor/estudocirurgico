@@ -116,6 +116,11 @@ export function validarDiario(d) {
   return problemas;
 }
 
+// Registro apagado: guarda só o id e as datas, porque quem apaga espera que o texto suma.
+export function apagarEntidade(e, agora) {
+  return { id: e.id, criadoEm: e.criadoEm, atualizadoEm: agora, apagadoEm: agora };
+}
+
 // Segue as fusões de pontos até o ponto de destino. Um ponto fundido guarda o destino em fundidoEm.
 export function resolverPonto(porId, id) {
   let atual = porId.get(id);

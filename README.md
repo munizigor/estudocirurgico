@@ -14,15 +14,35 @@ O método tem cinco passos, e o caderno tem uma tela para cada um.
 
 ## Onde ficam os dados
 
-O caderno é uma página só, sem servidor e sem conta. Os registros ficam guardados no navegador do aluno, no aparelho que ele usa, e não passam por nenhum servidor. Por isso o caderno pede que o aluno guarde uma cópia toda semana e oferece um jeito de trazer essa cópia de volta. No iPhone, o navegador pode apagar os dados de uma página que fica sete dias sem uso, e a orientação é adicionar a página à tela inicial.
+O caderno continua sem servidor e sem conta. Os registros ficam no navegador do aluno, no aparelho que ele usa, e não passam por nenhum servidor.
+
+Eles são guardados no IndexedDB, que comporta o volume de mais de um ano de estudo intenso. Se o navegador não oferecer o IndexedDB, o caderno guarda no localStorage, como fazia antes, e se nem isso funcionar, os dados valem só até a página ser fechada. O caderno também pede ao navegador que não apague os dados por conta própria.
+
+O diário da versão 1, que ficava no localStorage, é migrado sozinho na primeira abertura. O texto original continua no localStorage, sem alteração, e uma segunda cópia fica no banco.
+
+Para o aluno não perder o diário, o caderno oferece uma cópia em texto. Ao trazer uma cópia de volta, os registros são fundidos um a um: vale a versão editada por último, e o registro apagado continua apagado. O resultado é o mesmo em qualquer ordem de importação, e cópias da versão 1 também são aceitas.
+
+Depois da primeira visita, o service worker (`sw.js`) permite abrir e usar o caderno sem internet.
 
 ## Como o projeto está organizado
 
-Todo o caderno está no arquivo `index.html`: a estrutura da página, o estilo e o código. O visual segue o design system da Didatum. A página é publicada pelo GitHub Pages a partir da branch `main`.
+- `index.html`: a página, com a estrutura, o estilo e o script. O visual segue o design system da Didatum.
+- `js/nucleo/`: a lógica pura, sem dependência da página, do relógio ou do armazenamento. Recebe o diário e a data de hoje e devolve o resultado. Roda no Node.
+- `js/armazenamento/`: a parte que depende do navegador (IndexedDB, localStorage e pedido de proteção dos dados), reunida numa fachada que a página usa.
+- `editais/`: os editais modelo em JSON, com disciplinas, assuntos e número de questões.
+- `sw.js`: o service worker. Todo arquivo novo de `js/`, de `editais/` ou da marca precisa entrar na lista dele, e um teste confere isso.
+- `testes/`: os testes, descritos abaixo.
 
-## Como testar a lógica de revisão
+Enquanto a página não é refeita, ela ainda fala em "registros" da versão 1. A ponte em `js/nucleo/ponte.js` converte esses registros para o diário do esquema 2 e de volta.
 
-A lógica que agrupa as tentativas por ponto e calcula a situação e a próxima revisão fica entre os marcadores `LOGICA-INICIO` e `LOGICA-FIM` do `index.html`. Ela não depende da página e pode ser executada à parte no Node.
+A página usa módulos do navegador, então precisa ser aberta por um endereço (como o do GitHub Pages) e não direto pelo arquivo. A página é publicada pelo GitHub Pages a partir da branch `main`.
+
+## Como testar
+
+- `npm test` roda os testes da lógica no Node (22 ou mais novo), sem dependências. Eles cobrem os cenários da seção 12 do documento de requisitos, a migração, a cópia e a fusão.
+- `npm run teste:navegador` abre o caderno no Chromium (precisa do Playwright) e confere a migração a partir do localStorage, a gravação, a cópia entre dois aparelhos, o uso sem internet e a queda para o localStorage.
+
+O bloco entre os marcadores `LOGICA-INICIO` e `LOGICA-FIM` do `index.html` é a lógica de revisão da versão 1. Ela ainda é a que a página usa, e os testes a usam como referência para conferir que a migração preserva a situação de cada ponto.
 
 ## Licença
 

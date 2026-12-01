@@ -77,23 +77,23 @@ export function lerCopia(texto) {
   try {
     o = JSON.parse(texto);
   } catch (e) {
-    return { ok: false, erro: "O arquivo não pôde ser lido. Ele pode estar cortado ou não ser uma cópia do diário." };
+    return { ok: false, codigo: "ilegivel", erro: "O arquivo não pôde ser lido. Ele pode estar cortado ou não ser uma cópia do diário." };
   }
   if (ehFormatoV1(o)) {
     const diario = migrarV1(o);
     const lidos = Array.isArray(o) ? o.length : o.registros.length;
-    if (lidos > 0 && diario.tentativas.length === 0) return { ok: false, erro: "A cópia não tem nenhum registro que possa ser lido." };
+    if (lidos > 0 && diario.tentativas.length === 0) return { ok: false, codigo: "sem-registros", erro: "A cópia não tem nenhum registro que possa ser lido." };
     return { ok: true, diario, origem: "v1", aparelho: "", exportadoEm: null };
   }
   if (!o || typeof o !== "object" || o.formato !== FORMATO_COPIA || !o.dados) {
-    return { ok: false, erro: "O arquivo não é uma cópia do diário do caderno." };
+    return { ok: false, codigo: "formato", erro: "O arquivo não é uma cópia do diário do caderno." };
   }
   if (!Number.isInteger(o.esquema) || o.esquema > ESQUEMA) {
-    return { ok: false, erro: "A cópia foi feita por uma versão mais nova do caderno. Atualize esta página antes de importar." };
+    return { ok: false, codigo: "versao-nova", erro: "A cópia foi feita por uma versão mais nova do caderno. Atualize esta página antes de importar." };
   }
   const diario = { ...diarioVazio(), ...o.dados, esquema: ESQUEMA };
   const problemas = validarDiario(diario);
-  if (problemas.length) return { ok: false, erro: "A cópia está incompleta ou corrompida: " + problemas[0] + ".", problemas };
+  if (problemas.length) return { ok: false, codigo: "incompleta", erro: "A cópia está incompleta ou corrompida: " + problemas[0] + ".", problemas };
   return { ok: true, diario, origem: "v2", aparelho: o.aparelho || "", exportadoEm: o.exportadoEm ?? null };
 }
 
@@ -101,7 +101,7 @@ export function lerCopia(texto) {
 // A cópia é validada inteira antes de qualquer mudança. Quando ela tem problema, o diário devolvido é o próprio local.
 export function importarCopia(local, texto) {
   const lida = lerCopia(texto);
-  if (!lida.ok) return { ok: false, erro: lida.erro, diario: local, relatorio: null };
+  if (!lida.ok) return { ok: false, codigo: lida.codigo, erro: lida.erro, diario: local, relatorio: null };
   const { diario, relatorio } = fundirDiarios(local, semExemplo(lida.diario));
   return { ok: true, diario, relatorio, origem: lida.origem };
 }

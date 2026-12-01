@@ -8,6 +8,7 @@
     "node": ">=20"
   },
   "scripts": {
-    "test": "node --test testes/*.test.mjs"
+    "test": "node --test testes/*.test.mjs",
+    "teste:navegador": "node testes/navegador/guarda.cjs"
   }
 }

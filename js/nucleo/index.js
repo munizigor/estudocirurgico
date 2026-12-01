@@ -13,3 +13,6 @@ export {
   ID_CONCURSO_V1, ID_DISCIPLINA_A_CLASSIFICAR, ID_ASSUNTO_A_CLASSIFICAR,
 } from "./migracao.js";
 export { exportarCopia, lerCopia, importarCopia, fundirDiarios, semExemplo, FORMATO_COPIA } from "./fusao.js";
+export { copiaAtrasada, classificarArmazenamento } from "./copia.js";
+export { registrosDoDiario, diarioDosRegistros, ehRegistroDaPagina } from "./ponte.js";
+export { apagarEntidade } from "./modelo.js";
