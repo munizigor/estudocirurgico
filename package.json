@@ -10,6 +10,7 @@
   "scripts": {
     "test": "node --test testes/*.test.mjs",
     "teste:navegador": "node testes/navegador/guarda.cjs",
-    "teste:volume": "node testes/navegador/volume.cjs 4"
+    "teste:volume": "node testes/navegador/volume.cjs 4",
+    "teste:volume-tela": "node testes/navegador/volume-tela.cjs 4"
   }
 }

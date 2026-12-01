@@ -30,6 +30,7 @@ Depois da primeira visita, o service worker (`sw.js`) permite abrir e usar o cad
 - `js/nucleo/`: a lógica pura, sem dependência da página, do relógio ou do armazenamento. Recebe o diário e a data de hoje e devolve o resultado. Roda no Node.
 - `js/armazenamento/`: a parte que depende do navegador (IndexedDB, localStorage e pedido de proteção dos dados), reunida numa fachada que a página usa.
 - `editais/`: os editais modelo em JSON, com disciplinas, assuntos e número de questões.
+- `docs/contrato-de-dados.md`: o contrato de dados da lógica (entidades, vocabulário, o que cada cálculo devolve e o que fica para a interface). É o documento de quem vai fazer as telas.
 - `sw.js`: o service worker. Todo arquivo novo de `js/`, de `editais/` ou da marca precisa entrar na lista dele, e um teste confere isso.
 - `testes/`: os testes, descritos abaixo.
 
@@ -40,7 +41,8 @@ A página usa módulos do navegador, então precisa ser aberta por um endereço 
 ## Como testar
 
 - `npm test` roda os testes da lógica no Node (22 ou mais novo), sem dependências. Eles cobrem os cenários da seção 12 do documento de requisitos, a migração, a cópia e a fusão.
-- `npm run teste:navegador` abre o caderno no Chromium (precisa do Playwright) e confere a migração a partir do localStorage, a gravação, a cópia entre dois aparelhos, o uso sem internet e a queda para o localStorage.
+- `npm run teste:navegador` abre o caderno no Chromium (precisa do Playwright) e confere a migração a partir do localStorage, a gravação, a cópia entre dois aparelhos, o uso sem internet, a queda para o localStorage e a criação do concurso a partir do edital modelo.
+- `npm run teste:volume` mede o recálculo completo com 20 mil tentativas e 3 mil sessões no Chromium com a CPU limitada a 4x, para imitar um celular intermediário. `npm run teste:volume-tela` compara a primeira tela com o cálculo completo, a frio. Os números e o que eles pedem da interface estão no fim do contrato de dados.
 
 O bloco entre os marcadores `LOGICA-INICIO` e `LOGICA-FIM` do `index.html` é a lógica de revisão da versão 1. Ela ainda é a que a página usa, e os testes a usam como referência para conferir que a migração preserva a situação de cada ponto.
 

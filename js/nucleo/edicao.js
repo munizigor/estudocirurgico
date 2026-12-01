@@ -2,7 +2,7 @@
 // a partir de um edital modelo. Todas devolvem um diário novo e não alteram o que receberam.
 // O momento (agora) vem de fora, porque a lógica não lê o relógio.
 
-import { vivo } from "./modelo.js";
+import { vivo, apagarEntidade } from "./modelo.js";
 
 function achar(d, colecao, id) {
   const e = d[colecao].find((x) => x.id === id);
@@ -98,5 +98,35 @@ export function criarConcursoDoModelo(diario, modelo, { agora, idBase = modelo.i
       d.assuntos.push(base(`${did}/${a.item}`, { disciplinaId: did, nome: a.nome, item: a.item, grupo: a.grupo || "", ordem: j + 1 }));
     });
   });
+  return d;
+}
+
+const COLECOES_EDITAVEIS = ["concursos", "disciplinas", "assuntos", "pontos", "tentativas", "sessoes", "simulados"];
+
+// Acrescenta uma entidade nova ao diário.
+export function criarEntidade(diario, colecao, nova) {
+  if (!COLECOES_EDITAVEIS.includes(colecao)) throw new Error(`Não existe a lista ${colecao}.`);
+  if (diario[colecao].some((e) => e.id === nova.id)) throw new Error(`Já existe ${colecao.slice(0, -1)} com o id ${nova.id}.`);
+  const d = structuredClone(diario);
+  d[colecao].push(structuredClone(nova));
+  return d;
+}
+
+// Muda campos de uma entidade viva e marca o momento da mudança, que é o que decide a fusão entre aparelhos.
+// O id e as datas de criação e exclusão não mudam por aqui.
+export function atualizarEntidade(diario, colecao, id, mudancas, agora) {
+  const d = structuredClone(diario);
+  const e = achar(d, colecao, id);
+  const { id: _id, criadoEm: _c, atualizadoEm: _a, apagadoEm: _x, ...permitidas } = mudancas;
+  Object.assign(e, permitidas, { atualizadoEm: agora });
+  return d;
+}
+
+// Apaga uma entidade. Ela fica só com o id e as datas, e a exclusão vale em todos os aparelhos.
+// Apagar um assunto ou um ponto não apaga o que está dentro dele: a interface decide o que fazer com as tentativas.
+export function apagarNoDiario(diario, colecao, id, agora) {
+  const d = structuredClone(diario);
+  const e = achar(d, colecao, id);
+  d[colecao][d[colecao].indexOf(e)] = apagarEntidade(e, agora);
   return d;
 }

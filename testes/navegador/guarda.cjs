@@ -295,6 +295,52 @@ async function caso(nome, fn) {
     await ctx.close();
   });
 
+  await caso("o concurso criado a partir do edital modelo, o concurso ativo e a classificação de pontos sobrevivem a recarregar", async () => {
+    const ctx = await navegador.newContext();
+    const p = await novaPagina(ctx, base);
+    await p.evaluate((t) => localStorage.setItem("qr.diario.v1", t), JSON.stringify({ v: 1, registros: REGISTROS_V1 }));
+    await p.reload();
+    await p.waitForFunction(() => document.querySelectorAll("#lista-diario .cartao").length === 3);
+    const antes = await p.evaluate(async () => {
+      const { abrirCaderno } = await import("/js/armazenamento/index.js");
+      const nucleo = await import("/js/nucleo/index.js");
+      const caderno = await abrirCaderno();
+      const modelo = await (await fetch("/editais/pmdf-cfp-2023.json")).json();
+      const ok1 = await caderno.aplicar(nucleo.criarConcursoDoModelo(caderno.diario, modelo, { agora: Date.now(), dataProva: "2099-05-23" }));
+      await caderno.definirConcursoAtivo("pmdf-cfp-2023");
+      const ponto = caderno.diario.pontos.find((x) => x.nome === "Crase");
+      const assunto = caderno.diario.assuntos.find((x) => x.nome === "Emprego do sinal indicativo de crase");
+      const ok2 = await caderno.aplicar(nucleo.moverPonto(caderno.diario, { pontoId: ponto.id, assuntoId: assunto.id, agora: Date.now() }));
+      return { ok1, ok2, disciplinas: caderno.diario.disciplinas.length };
+    });
+    assert.deepEqual([antes.ok1, antes.ok2], [true, true]);
+    await p.reload();
+    await p.waitForFunction(() => document.querySelectorAll("#lista-diario .cartao").length === 3);
+    const depois = await p.evaluate(async () => {
+      const { abrirCaderno } = await import("/js/armazenamento/index.js");
+      const caderno = await abrirCaderno();
+      const t = caderno.calcular("2099-05-05");
+      const crase = t.pontos.find((x) => x.nome === "Crase");
+      return {
+        concursos: caderno.diario.concursos.filter((c) => !c.provisorio).map((c) => c.id), ativo: caderno.concursoAtivo,
+        disciplinas: caderno.diario.disciplinas.filter((d) => !d.provisorio).length, assuntos: caderno.diario.assuntos.filter((a) => !a.provisorio).length,
+        peso: crase.pesoRelativo, retaFinal: t.hoje.retaFinal.ativa, aClassificar: t.aClassificar.map((x) => x.nome).sort(), lembrete: caderno.lembreteDeCopia().motivo,
+        registrosDaPagina: caderno.estadoV1 ? caderno.estadoV1.registros.length : -1,
+      };
+    });
+    assert.deepEqual(depois.concursos, ["pmdf-cfp-2023"]);
+    assert.equal(depois.ativo, "pmdf-cfp-2023");
+    assert.deepEqual([depois.disciplinas, depois.assuntos], [12, 236]);
+    assert.ok(Math.abs(depois.peso - 10 / 80) < 1e-12);
+    assert.equal(depois.retaFinal, true);
+    assert.deepEqual(depois.aClassificar, ["Penal: penas"]);
+    assert.equal(depois.lembrete, "nunca");
+    assert.equal(depois.registrosDaPagina, 3); // a página antiga continua vendo os três registros
+    assert.equal(await cartoesDoDiario(p), 3);
+    assert.deepEqual(p.erros, []);
+    await ctx.close();
+  });
+
   await caso("o caderno pede ao navegador que não apague os dados, uma vez, e só se ainda não estiverem protegidos", async () => {
     for (const jaProtegido of [false, true]) {
       const ctx = await navegador.newContext();

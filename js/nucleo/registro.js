@@ -85,4 +85,51 @@ export function novaSessao(dados, { id, agora }) {
   };
 }
 
+function entidade(dados, { id, agora }) {
+  return { id, criadoEm: agora, atualizadoEm: agora, apagadoEm: null, ...dados };
+}
+
+export function novoConcurso(d, ctx) {
+  return entidade({
+    nome: d.nome, banca: d.banca || "", dataProva: d.dataProva ?? null, tipoQuestao: d.tipoQuestao || "certoErrado",
+    erradaAnulaCerta: d.erradaAnulaCerta === true, metaQuestoesDia: d.metaQuestoesDia ?? null, tetoRevisoesDia: d.tetoRevisoesDia ?? null,
+  }, ctx);
+}
+export function novaDisciplina(d, ctx) {
+  return entidade({ concursoId: d.concursoId, nome: d.nome, questoesNaProva: d.questoesNaProva ?? null, peso: d.peso ?? 1 }, ctx);
+}
+export function novoAssunto(d, ctx) {
+  return entidade({ disciplinaId: d.disciplinaId, nome: d.nome, ordem: d.ordem ?? 0 }, ctx);
+}
+export function novoPonto(d, ctx) {
+  return entidade({ assuntoId: d.assuntoId, nome: String(d.nome || "").trim(), teoriaRevistaEm: null }, ctx);
+}
+// Um simulado: tempo usado e limite, e para cada disciplina o total, os acertos, os erros e os brancos.
+export function novoSimulado(d, ctx) {
+  return entidade({
+    data: d.data, nome: d.nome || "", concursoId: d.concursoId ?? null, tempoUsadoMinutos: d.tempoUsadoMinutos ?? null, tempoLimiteMinutos: d.tempoLimiteMinutos ?? null,
+    disciplinas: (d.disciplinas || []).map((l) => ({ disciplinaId: l.disciplinaId, total: l.total, acertos: l.acertos, erros: l.erros, brancos: l.brancos ?? 0 })),
+  }, ctx);
+}
+
+// Confere um simulado: em cada disciplina, acertos, erros e brancos somam o total.
+export function validarNovoSimulado(s) {
+  const problemas = [];
+  if (!dataValida(s.data)) problemas.push({ campo: "data", motivo: "obrigatorio" });
+  if (!Array.isArray(s.disciplinas) || !s.disciplinas.length) problemas.push({ campo: "disciplinas", motivo: "obrigatorio" });
+  (s.disciplinas || []).forEach((l, i) => {
+    const naoNegativos = [l.total, l.acertos, l.erros, l.brancos].every((v) => Number.isInteger(v) && v >= 0);
+    if (!texto(l.disciplinaId)) problemas.push({ campo: `disciplinas.${i}.disciplinaId`, motivo: "obrigatorio" });
+    if (!naoNegativos || l.acertos + l.erros + l.brancos !== l.total) problemas.push({ campo: `disciplinas.${i}`, motivo: "nao-fecha" });
+  });
+  return problemas;
+}
+
+// Procura um ponto vivo pelo nome, sem acento, maiúsculas e espaços repetidos. É assim que o caderno junta as tentativas.
+export function acharPontoPorNome(diario, nome) {
+  const alvo = normalizarNome(nome);
+  if (!alvo) return null;
+  return diario.pontos.filter((p) => vivo(p) && !p.fundidoEm && normalizarNome(p.nome) === alvo).sort((a, b) => a.criadoEm - b.criadoEm || (a.id < b.id ? -1 : 1))[0] || null;
+}
+
 export { leitura };

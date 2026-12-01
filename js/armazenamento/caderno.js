@@ -8,6 +8,7 @@
 import {
   COLECOES, diarioVazio, migrarV1, registrosDoDiario, diarioDosRegistros,
   exportarCopia, lerCopia, importarCopia, classificarArmazenamento, validarDiario, ESQUEMA,
+  calcularTudo, copiaAtrasada, escolherConcurso,
 } from "../nucleo/index.js";
 import { abrirBanco, carregarTudo, gravarAlteracoes, lerMeta } from "./banco.js";
 
@@ -195,6 +196,35 @@ export async function abrirCaderno({
     },
     get aparelho() {
       return config.valor.aparelho;
+    },
+
+    // Guarda um diário novo, resultado de uma operação do núcleo (fundirPontos, moverPonto, criarConcursoDoModelo e outras).
+    // Resolve com true quando os dados ficaram guardados.
+    aplicar(novoDiario) {
+      const problemas = validarDiario(novoDiario);
+      if (problemas.length) throw new Error("O diário não passou na validação: " + problemas[0]);
+      diario = novoDiario;
+      return persistir();
+    },
+
+    // O concurso em que o aluno está estudando. Sem escolha, vale o primeiro concurso dele.
+    get concursoAtivo() {
+      const c = escolherConcurso(diario, config.valor.concursoAtivo);
+      return c ? c.id : null;
+    },
+    definirConcursoAtivo(id) {
+      config.valor.concursoAtivo = id;
+      return persistir();
+    },
+
+    // Tudo o que as telas precisam para a data de hoje, num cálculo só (listas do dia, indicadores e leitura da semana).
+    calcular(hoje) {
+      return calcularTudo(diario, hoje, { concursoId: caderno.concursoAtivo });
+    },
+
+    // Diz se a cópia está atrasada (7 dias desde a última, ou 100 registros novos).
+    lembreteDeCopia() {
+      return copiaAtrasada(diario, { ultimaCopiaEm: config.valor.ultimaCopiaEm, agora: agora() });
     },
 
     // Guarda o estado que a página mostra. Resolve com true quando os dados ficaram guardados.
