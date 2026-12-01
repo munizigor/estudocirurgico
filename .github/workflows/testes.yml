@@ -1,0 +1,49 @@
+# Roda os testes do caderno a cada envio de código e a cada pull request.
+# Os testes de volume (npm run teste:volume e os parentes) ficam de fora, porque medem tempo e o tempo de uma máquina compartilhada oscila.
+
+name: Testes
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Um envio novo na mesma branch cancela a rodada anterior que ainda não terminou.
+concurrency:
+  group: testes-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  logica:
+    name: Lógica (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm test
+
+  navegador:
+    name: Navegador (Chromium)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # O Playwright só é usado nos testes, e por isso não entra no package.json do site.
+      - name: Instalar o Playwright e o Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - run: npm run teste:navegador
