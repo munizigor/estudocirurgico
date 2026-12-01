@@ -13,11 +13,11 @@
 import { dataDoNumero } from "./datas.js";
 import { CAUSAS } from "./modelo.js";
 import { criarContexto, situacaoDaSessao } from "./contexto.js";
+import { MEMORIA, SESSAO, SIMULADO, EXEMPLO, REVISAO, SEM_DATA } from "./colunas.js";
 
 const semanaDe = (n) => Math.floor((n + 3) / 7); // a semana começa na segunda-feira
 const inicioDaSemanaN = (w) => w * 7 - 3;
 const NOMES_DAS_CAUSAS = Object.keys(CAUSAS);
-const INDICE_DA_CAUSA = Object.fromEntries(NOMES_DAS_CAUSAS.map((c, i) => [c, i]));
 
 export function referenciaSemanal(hojeN, modo = "auto") {
   const diaDaSemana = (((hojeN + 3) % 7) + 7) % 7; // 0 segunda ... 6 domingo
@@ -85,12 +85,11 @@ export function prepararBase(ctx, { semana = "auto" } = {}) {
   }
   for (const p of ctx.pontos) {
     if (p.exemplo) continue;
-    const { seq, codigos, dias } = p.interno;
-    for (let i = 0; i < seq.length; i++) {
-      const t = seq[i];
-      if (t.modo === "memoria" || t.sessaoId || t.simuladoId || t.exemplo === true) continue;
-      const c = codigos[i];
-      registrar(b, dias[i], p.disciplinaId, p.assuntoId, 1, c === "ac" ? 1 : 0, c === "ad" ? 1 : 0, c === "ec" ? 1 : 0, c === "ed" ? 1 : 0, 0, 0, false);
+    const { C, a, b: fim } = p.interno;
+    for (let i = a; i < fim; i++) {
+      if (C.flags[i] & (MEMORIA | SESSAO | SIMULADO | EXEMPLO)) continue;
+      const c = C.cod[i]; // 0 ac, 1 ad, 2 ed, 3 ec
+      registrar(b, C.dn[i], p.disciplinaId, p.assuntoId, 1, c === 0 ? 1 : 0, c === 1 ? 1 : 0, c === 3 ? 1 : 0, c === 2 ? 1 : 0, 0, 0, false);
     }
   }
   for (const sim of ctx.simulados) {
@@ -185,27 +184,27 @@ export function calcularIndicadores(diario, hoje, opcoes = {}) {
 
   for (const p of reais) {
     for (const dn of p.interno.altasN) contarEvento(altas, dn, p.disciplinaId, p.assuntoId);
-    const { seq, codigos, dias: dd } = p.interno;
+    const { C, a, b: fim } = p.interno;
     let pendencia = false;
-    for (let i = 0; i < seq.length; i++) {
-      const t = seq[i];
-      if (t.exemplo === true) continue;
-      const dn = dd[i];
-      const cod = codigos[i];
+    for (let i = a; i < fim; i++) {
+      const f = C.flags[i];
+      if (f & EXEMPLO) continue;
+      const dn = C.dn[i];
+      const cod = C.cod[i];
       dias.add(dn);
-      if (t.origem === "revisao") revisoesNoDia.set(dn, (revisoesNoDia.get(dn) || 0) + 1);
-      if (t.modo !== "memoria") testados.add(p.assuntoId);
-      if (cod !== "ac") {
-        if (pendencia && (cod === "ec" || cod === "ed")) contarEvento(voltas, dn, p.disciplinaId, p.assuntoId);
+      if (f & REVISAO) revisoesNoDia.set(dn, (revisoesNoDia.get(dn) || 0) + 1);
+      if (!(f & MEMORIA)) testados.add(p.assuntoId);
+      if (cod !== 0) {
+        if (pendencia && cod >= 2) contarEvento(voltas, dn, p.disciplinaId, p.assuntoId);
         pendencia = true;
-        const ic = INDICE_DA_CAUSA[t.causa];
-        if (ic === undefined) semCausa++;
+        const ic = C.causa[i];
+        if (ic < 0) semCausa++;
         else {
           contarCausa(causaTotal, "total", ic);
           if (hojeN - dn >= 0 && hojeN - dn < janelaDias) contarCausa(causaJanela, "janela", ic);
           contarCausa(causaDisc, p.disciplinaId, ic);
           contarCausa(causaAss, p.assuntoId, ic);
-          contarCausa(causaBanca, t.banca || bancaDoConcurso, ic);
+          contarCausa(causaBanca, C.obj[i].banca || bancaDoConcurso, ic);
         }
       }
     }
@@ -304,17 +303,17 @@ export function calcularIndicadores(diario, hoje, opcoes = {}) {
   const tamanho = Math.max(0, hojeN - inicioJanela + 1);
   const vencidosNoDia = new Int32Array(tamanho);
   for (const p of reais) {
-    const { n: diasDosPassos, prox, sit, vt } = p.interno.passos;
-    const total = diasDosPassos.length;
+    const { C, a, b: fim } = p.interno;
+    const { dn: diasDosPassos, pProx: prox, pSit: sit, pVt: vt } = C;
     const proximaFinal = p.proxima ? n(p.proxima) : null;
-    let j = -1;
+    let j = a - 1;
     for (let d = inicioJanela; d <= hojeN; d++) {
-      while (j + 1 < total && diasDosPassos[j + 1] < d) j++;
-      if (j < 0) continue;
-      const ultimo = j === total - 1;
+      while (j + 1 < fim && diasDosPassos[j + 1] < d) j++;
+      if (j < a) continue;
+      const ultimo = j === fim - 1;
       if (sit[j] < 2) continue; // sem pendência ou falta tratar
       if (ultimo ? p.voltarTeoria : vt[j] === 1) continue;
-      const dia = ultimo ? proximaFinal : prox[j];
+      const dia = ultimo ? proximaFinal : prox[j] === SEM_DATA ? null : prox[j];
       if (dia !== null && dia <= d) vencidosNoDia[d - inicioJanela]++;
     }
   }

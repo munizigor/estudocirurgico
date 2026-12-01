@@ -16,6 +16,7 @@ const ARQUIVOS = [
   "js/armazenamento/caderno.js",
   "js/armazenamento/index.js",
   "js/nucleo/agenda.js",
+  "js/nucleo/colunas.js",
   "js/nucleo/contexto.js",
   "js/nucleo/copia.js",
   "js/nucleo/datas.js",

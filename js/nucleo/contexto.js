@@ -4,7 +4,8 @@
 import { PARAMETROS } from "./parametros.js";
 import { numeroDoDia } from "./datas.js";
 import { vivo, leitura } from "./modelo.js";
-import { tentativasPorPonto, calcularPonto } from "./agenda.js";
+import { calcularPontoNasColunas } from "./agenda.js";
+import { montarColunas, NOME_DO_CODIGO, SESSAO } from "./colunas.js";
 
 const porCriacao = (a, b) => a.criadoEm - b.criadoEm || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
 
@@ -57,20 +58,24 @@ export function criarContexto(diario, hoje, { concursoId = null, parametros = PA
   // Para cada sessão em lote, quantas das tentativas ligadas a ela não foram ac e de que tipo.
   const detalhadas = new Map();
   const pontos = [];
-  for (const { ponto, seq } of tentativasPorPonto(diario).values()) {
+  const { pontos: destinos, inicio, C } = montarColunas(diario);
+  for (let k = 0; k < destinos.length; k++) {
+    const a = inicio[k];
+    const b = inicio[k + 1];
+    if (a === b) continue;
+    const ponto = destinos[k];
     const assunto = assuntos.get(ponto.assuntoId);
     if (!assunto) continue; // ponto de outro concurso
-    const calculado = calcularPonto(ponto, seq, hoje, parametros);
+    const calculado = calcularPontoNasColunas(ponto, C, a, b, hoje, parametros);
     calculado.disciplinaId = assunto.disciplinaId;
     calculado.pesoRelativo = pesos.get(assunto.disciplinaId) ?? 1;
     pontos.push(calculado);
-    const { codigos } = calculado.interno;
-    for (let i = 0; i < seq.length; i++) {
-      const sid = seq[i].sessaoId;
-      if (!sid || codigos[i] === "ac") continue;
+    for (let i = a; i < b; i++) {
+      if (!(C.flags[i] & SESSAO) || C.cod[i] === 0) continue;
+      const sid = C.obj[i].sessaoId;
       let l = detalhadas.get(sid);
       if (!l) detalhadas.set(sid, (l = { ad: 0, ec: 0, ed: 0, total: 0 }));
-      l[codigos[i]]++;
+      l[NOME_DO_CODIGO[C.cod[i]]]++;
       l.total++;
     }
   }
@@ -82,7 +87,7 @@ export function criarContexto(diario, hoje, { concursoId = null, parametros = PA
   }
   const simulados = diario.simulados.filter((x) => vivo(x) && (!concurso || !x.concursoId || x.concursoId === concurso.id));
 
-  return { diario, hoje, hojeN, n, parametros, concurso, disciplinas, assuntos, pesos, pontos, detalhadas, sessoes, simulados };
+  return { diario, hoje, hojeN, n, parametros, concurso, disciplinas, assuntos, pesos, pontos, colunas: C, detalhadas, sessoes, simulados };
 }
 
 // Quantas questões de uma sessão ainda faltam detalhar, e se os números fecham.

@@ -3,6 +3,7 @@
 
 import { criarContexto, situacaoDaSessao } from "./contexto.js";
 import { anotacoesDoPonto } from "./agenda.js";
+import { MEMORIA, EXEMPLO, REVISAO } from "./colunas.js";
 
 function item(p) {
   return {
@@ -58,10 +59,10 @@ function calcularListaDeTestar(ctx) {
   // As tentativas de cada ponto estão em ordem de data, então a última questão do ponto é a última que não é de memória nem de exemplo.
   for (const p of pontos) {
     if (p.exemplo) continue;
-    const { seq, dias } = p.interno;
-    for (let i = seq.length - 1; i >= 0; i--) {
-      if (seq[i].modo !== "memoria" && seq[i].exemplo !== true) {
-        marcar(p.assuntoId, dias[i]);
+    const { C, a, b } = p.interno;
+    for (let i = b - 1; i >= a; i--) {
+      if (!(C.flags[i] & (MEMORIA | EXEMPLO))) {
+        marcar(p.assuntoId, C.dn[i]);
         break;
       }
     }
@@ -136,8 +137,8 @@ export function calcularHoje(diario, hoje, opcoes = {}) {
   let feitasHoje = 0;
   for (const p of pontos) {
     if (p.exemplo) continue;
-    const { seq, dias } = p.interno;
-    for (let i = seq.length - 1; i >= 0 && dias[i] >= ctx.hojeN; i--) if (dias[i] === ctx.hojeN && seq[i].origem === "revisao" && seq[i].exemplo !== true) feitasHoje++;
+    const { C, a, b } = p.interno;
+    for (let i = b - 1; i >= a && C.dn[i] >= ctx.hojeN; i--) if (C.dn[i] === ctx.hojeN && (C.flags[i] & REVISAO) && !(C.flags[i] & EXEMPLO)) feitasHoje++;
   }
   const vagas = Math.max(0, teto - feitasHoje);
   const itens = vencidos.slice(0, vagas).map((p) => ({ ...item(p), motivo: motivoDaPosicao(p) }));

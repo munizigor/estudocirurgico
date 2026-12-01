@@ -366,16 +366,16 @@ Não há celular na bancada, então a medição é no Chromium com a CPU limitad
 
 | Situação (CPU a 4x) | Tempo |
 | --- | --- |
-| Cálculo completo (`calcularTudo`), aquecido | 150 a 160 ms (mediana), com picos de 210 a 310 ms |
-| Primeira tela a frio (`calcularHoje`) | 150 a 265 ms (mediana perto de 200 ms) |
-| Cálculo completo a frio | 260 a 410 ms (mediana perto de 300 ms) |
+| Cálculo completo (`calcularTudo`), aquecido | 110 a 120 ms (mediana), com picos de 180 a 280 ms |
+| Primeira tela a frio (`calcularHoje`) | 130 a 180 ms (mediana perto de 150 ms) |
+| Cálculo completo a frio | 230 a 330 ms (mediana perto de 260 ms) |
 
-Em resumo: aquecido, a meta é atendida na mediana, mas os picos passam dela. A frio, ela não é atendida, e a primeira tela fica no limite. Os números a frio incluem a compilação do código, que uma página real paga uma vez só.
+Em resumo: a primeira tela a frio e o cálculo aquecido ficam dentro dos 200 ms. O cálculo completo a frio ainda não, e os picos aquecidos também passam do limite de vez em quando (coleta de lixo). Os números a frio incluem a compilação do código, que uma página real paga uma vez só.
 
 O que isso pede da interface:
 
 - Na abertura, use `caderno.calcularPorDemanda(hoje)`: cada parte (`hoje`, `indicadores`, `leituraDaSemana` e as outras) só é calculada quando é lida, e uma vez só. Deixe os indicadores para quando o aluno abrir a leitura da semana. O cálculo completo a frio não deve travar a abertura.
-- Considere rodar o cálculo num Web Worker, para a tela não congelar.
+- Se o cálculo completo a frio for um problema na prática, rode-o num Web Worker, para a tela não congelar.
 - Confira num celular de verdade antes de publicar. Os números aqui são uma estimativa.
 
 Para repetir as medições: `npm run teste:volume` (cálculo completo, aquecido e a frio) e `npm run teste:volume-tela` (primeira tela contra cálculo completo, a frio).

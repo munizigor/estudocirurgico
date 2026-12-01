@@ -3,6 +3,7 @@
 
 import { CAUSAS } from "./modelo.js";
 import { listaDeTestar } from "./fila.js";
+import { NOMES_DAS_CAUSAS, EXEMPLO } from "./colunas.js";
 
 // O tratamento de cada causa. As descrições são o texto do curso e servem de referência para a interface.
 export const PRESCRICOES = Object.freeze({
@@ -38,15 +39,15 @@ export function calcularCausaDominante(ctx) {
   const porDisc = new Map();
   for (const p of ctx.pontos) {
     if (p.exemplo) continue;
-    const { seq, codigos, dias: dd } = p.interno;
-    for (let i = 0; i < seq.length; i++) {
-      const t = seq[i];
-      const idade = ctx.hojeN - dd[i];
-      if (codigos[i] === "ac" || t.exemplo === true || idade < 0 || idade >= dias || !Object.hasOwn(CAUSAS, t.causa)) continue;
-      geral.push(t.causa);
+    const { C, a, b } = p.interno;
+    for (let i = a; i < b; i++) {
+      const idade = ctx.hojeN - C.dn[i];
+      if (C.cod[i] === 0 || (C.flags[i] & EXEMPLO) || idade < 0 || idade >= dias || C.causa[i] < 0) continue;
+      const causa = NOMES_DAS_CAUSAS[C.causa[i]];
+      geral.push(causa);
       let lista = porDisc.get(p.disciplinaId);
       if (!lista) porDisc.set(p.disciplinaId, (lista = []));
-      lista.push(t.causa);
+      lista.push(causa);
     }
   }
   const porDisciplina = {};
