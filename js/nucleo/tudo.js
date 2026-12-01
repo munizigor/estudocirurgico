@@ -22,3 +22,40 @@ export function calcularTudo(diario, hoje, opcoes = {}) {
     aClassificar: pontosAClassificar(diario),
   };
 }
+
+// O mesmo resultado de calcularTudo, mas cada parte só é calculada quando é lida, e uma vez só.
+// A abertura paga o contexto e a parte que a primeira tela lê, e não o cálculo completo.
+// calculadas() diz quais partes já foram calculadas.
+export function calcularPorDemanda(diario, hoje, opcoes = {}) {
+  let ctx = null;
+  let base = null;
+  const feitas = new Set();
+  const contexto = () => ctx || (ctx = criarContexto(diario, hoje, opcoes));
+  const memo = (nome, f) => {
+    let valor;
+    let pronto = false;
+    return () => {
+      if (!pronto) {
+        valor = f();
+        pronto = true;
+        feitas.add(nome);
+      }
+      return valor;
+    };
+  };
+  const partes = {
+    hoje: memo("hoje", () => calcularHoje(diario, hoje, { ...opcoes, ctx: contexto() })),
+    indicadores: memo("indicadores", () => {
+      base = prepararBase(contexto(), opcoes);
+      return calcularIndicadores(diario, hoje, { ...opcoes, ctx: contexto(), base });
+    }),
+    causaDominante: memo("causaDominante", () => calcularCausaDominante(contexto())),
+    leituraDaSemana: memo("leituraDaSemana", () => calcularLeituraDaSemana(contexto(), partes.indicadores(), partes.causaDominante())),
+    pontos: memo("pontos", () => contexto().pontos.map((p) => publico(p))),
+    aClassificar: memo("aClassificar", () => pontosAClassificar(diario)),
+  };
+  const resultado = {};
+  for (const nome of Object.keys(partes)) Object.defineProperty(resultado, nome, { enumerable: true, get: partes[nome] });
+  Object.defineProperty(resultado, "calculadas", { value: () => [...feitas] });
+  return resultado;
+}

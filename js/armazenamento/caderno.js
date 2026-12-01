@@ -8,7 +8,7 @@
 import {
   COLECOES, diarioVazio, migrarV1, registrosDoDiario, diarioDosRegistros,
   exportarCopia, lerCopia, importarCopia, classificarArmazenamento, validarDiario, ESQUEMA,
-  calcularTudo, copiaAtrasada, escolherConcurso,
+  calcularTudo, calcularPorDemanda, copiaAtrasada, escolherConcurso,
 } from "../nucleo/index.js";
 import { abrirBanco, carregarTudo, gravarAlteracoes, lerMeta } from "./banco.js";
 
@@ -220,6 +220,11 @@ export async function abrirCaderno({
     // Tudo o que as telas precisam para a data de hoje, num cálculo só (listas do dia, indicadores e leitura da semana).
     calcular(hoje) {
       return calcularTudo(diario, hoje, { concursoId: caderno.concursoAtivo });
+    },
+
+    // O mesmo resultado de calcular, mas cada parte só é calculada quando é lida. É o caminho para a abertura do caderno.
+    calcularPorDemanda(hoje) {
+      return calcularPorDemanda(diario, hoje, { concursoId: caderno.concursoAtivo });
     },
 
     // Diz se a cópia está atrasada (7 dias desde a última, ou 100 registros novos).

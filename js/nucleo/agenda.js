@@ -68,11 +68,11 @@ export function calcularPonto(ponto, seq, hoje, parametros = PARAMETROS) {
   let teveEc = false;
   let causaPendente = false;
   const altas = [];
-  const dias = new Int32Array(total);
+  const dias = new Array(total);
   const codigos = new Array(total);
   // Linha do tempo: depois de cada tentativa, a próxima revisão e a situação naquele momento.
   // Serve para saber, em dias passados, o que estava vencido. A marca de voltar à teoria aqui ignora a data da teoria.
-  const passos = { n: dias, prox: new Int32Array(total), sit: new Uint8Array(total), vt: new Uint8Array(total) };
+  const passos = { n: dias, prox: new Array(total), sit: new Array(total), vt: new Array(total) };
 
   let erroAnterior = false;
   let ultimoTemMudanca = false;

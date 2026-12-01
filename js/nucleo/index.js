@@ -25,4 +25,4 @@ export { fundirPontos, moverPonto, moverAssunto, registrarTeoriaRevista, criarCo
 export { calcularHoje, calcularRetaFinal } from "./fila.js";
 export { calcularIndicadores, referenciaSemanal } from "./indicadores.js";
 export { PRESCRICOES, prescricaoDaCausa, calcularCausaDominante, calcularLeituraDaSemana } from "./prescricao.js";
-export { calcularTudo } from "./tudo.js";
+export { calcularTudo, calcularPorDemanda } from "./tudo.js";

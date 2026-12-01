@@ -488,3 +488,20 @@ describe("Criar, alterar e apagar entidades", () => {
     assert.equal(novoSimulado({ ...ok, disciplinas: [{ disciplinaId: "d1", total: 2, acertos: 1, erros: 1 }] }, ctx("s")).disciplinas[0].brancos, 0);
   });
 });
+
+describe("Cálculo por demanda", () => {
+  it("devolve o mesmo que o cálculo completo, calculando cada parte só quando é lida e uma vez só", async () => {
+    const { calcularPorDemanda } = await import("../js/nucleo/index.js");
+    const m = new Montador({ dataProva: dia(60) }).ponto("p1").tentativa("p1", 0, "ec", { mudanca: "x" }).sessao("s1", 1, { total: 10, acertosCerteza: 5 });
+    const completo = calcularTudo(m.diario, dia(50), CONCURSO);
+    const lazy = calcularPorDemanda(m.diario, dia(50), CONCURSO);
+    assert.deepEqual(lazy.calculadas(), []);
+    assert.deepEqual(lazy.hoje, completo.hoje);
+    assert.deepEqual(lazy.calculadas(), ["hoje"]);
+    assert.equal(lazy.hoje, lazy.hoje, "a segunda leitura devolve o mesmo objeto");
+    assert.deepEqual(lazy.leituraDaSemana, completo.leituraDaSemana);
+    assert.deepEqual(lazy.calculadas().sort(), ["causaDominante", "hoje", "indicadores", "leituraDaSemana"]);
+    assert.deepEqual(JSON.parse(JSON.stringify(lazy)), JSON.parse(JSON.stringify(completo)));
+    assert.deepEqual(Object.keys(lazy), Object.keys(completo));
+  });
+});
