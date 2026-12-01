@@ -1,6 +1,6 @@
-# Caderno digital do método Erro Certo
+# Caderno digital do Estudo Cirúrgico
 
-Este é o caderno digital do curso Aprender Errando, que ensina o método Erro Certo. Ele serve para o candidato registrar cada questão que resolve, entender por que errou, ajustar o próprio material e revisar no tempo certo.
+Este é o caderno digital do curso Estudo Cirúrgico. Ele serve para o candidato registrar cada questão que resolve, entender por que errou, ajustar o próprio material e revisar no tempo certo.
 
 ## Como o caderno funciona
 
@@ -30,4 +30,4 @@ O código do caderno é aberto, sob a licença MIT. Você pode usar, mudar e dis
 
 ## Marca
 
-Os arquivos da marca ficam em `assets/marca`: o ícone usado como favicon e na tela inicial do celular, o logo horizontal, a miniatura quadrada da Hotmart e o cabeçalho da área de membros. A marca é a caixa marcada em azul-marinho com o nome "Aprender Errando" na Sora, com "Errando" no verde da resposta certa, na mesma família visual da Didatum.
+Os arquivos da marca ficam em `assets/marca`: o ícone usado como favicon e na tela inicial do celular, o logo horizontal, a miniatura quadrada da Hotmart e o cabeçalho da área de membros. A marca é a caixa marcada em azul-marinho com o nome "Estudo Cirúrgico" na Sora, com "Cirúrgico" no verde da resposta certa, na mesma família visual da Didatum.
