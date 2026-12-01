@@ -1,4 +1,4 @@
-# Caderno digital do Estudo Cirúrgico
+# Estudo Cirúrgico: página do curso e caderno digital
 
 Este é o caderno digital do curso Estudo Cirúrgico. Ele serve para o candidato registrar cada questão que resolve, entender por que errou, ajustar o próprio material e revisar no tempo certo.
 
@@ -18,11 +18,11 @@ O caderno é uma página só, sem servidor e sem conta. Os registros ficam guard
 
 ## Como o projeto está organizado
 
-Todo o caderno está no arquivo `index.html`: a estrutura da página, o estilo e o código. O visual segue o design system da Didatum. A página é publicada pelo GitHub Pages a partir da branch `main`.
+A raiz (`index.html`) é a página de apresentação do curso, com o botão que leva ao checkout da Hotmart. O link do checkout fica na constante `CHECKOUT`, no fim do arquivo; enquanto ela estiver vazia, o botão avisa a data de abertura das vendas. O caderno fica em `caderno/` e é aberto e gratuito, como amostra do método. Todo o caderno está no arquivo `caderno/index.html`: a estrutura da página, o estilo e o código. O visual segue o design system da Didatum. A página é publicada pelo GitHub Pages a partir da branch `main`.
 
 ## Como testar a lógica de revisão
 
-A lógica que agrupa as tentativas por ponto e calcula a situação e a próxima revisão fica entre os marcadores `LOGICA-INICIO` e `LOGICA-FIM` do `index.html`. Ela não depende da página e pode ser executada à parte no Node.
+A lógica que agrupa as tentativas por ponto e calcula a situação e a próxima revisão fica entre os marcadores `LOGICA-INICIO` e `LOGICA-FIM` do `caderno/index.html`. Ela não depende da página e pode ser executada à parte no Node.
 
 ## Licença
 
