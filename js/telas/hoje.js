@@ -25,11 +25,11 @@ export function avisos(app) {
     saida.push(`<p class="aviso alerta" id="aviso-copia"><span>${motivo} <a href="#mais/copia">Guardar cópia</a></span></p>`);
   }
   if (app.temExemplo()) {
-    saida.push(`<div class="aviso" id="aviso-exemplo"><p>O ponto sobre penas vedadas é um exemplo. Ele some no seu primeiro registro.</p><div class="linha"><button type="button" data-acao="apagar-exemplo">Apagar o exemplo</button></div></div>`);
+    saida.push(`<div class="aviso" id="aviso-exemplo"><p>O assunto sobre penas vedadas é um exemplo. Ele some no seu primeiro registro.</p><div class="linha"><button type="button" data-acao="apagar-exemplo">Apagar o exemplo</button></div></div>`);
   }
   const aClassificar = app.calc.aClassificar.filter((p) => !(app.cat.ponto(p.pontoId) || {}).exemplo);
   if (aClassificar.length) {
-    saida.push(`<p class="aviso" id="aviso-classificar"><span>${aClassificar.length === 1 ? "1 ponto antigo está sem assunto." : `${aClassificar.length} pontos antigos estão sem assunto.`} <a href="#classificar">Classificar</a></span></p>`);
+    saida.push(`<p class="aviso" id="aviso-classificar"><span>${aClassificar.length === 1 ? "1 assunto antigo está sem disciplina." : `${aClassificar.length} assuntos antigos estão sem disciplina.`} <a href="#classificar">Classificar</a></span></p>`);
   }
   return saida.join("");
 }
@@ -99,7 +99,7 @@ function desenharHoje(raiz, app) {
     partes.push(`<section class="bloco" id="s-teoria"><h2>Voltar à teoria (${h.voltarTeoria.length})</h2>
       ${emLotes(h.voltarTeoria, "teoria", (p) => cartaoDoPonto(app, p,
         p.teoriaRevisoes > 0 ? `<div>${pill("tratar", "Refazer o diagnóstico")}</div>` : "",
-        `<button type="button" class="pri" data-acao="teoria" data-id="${esc(p.pontoId)}">Revi a teoria</button><a class="botao" href="${link("ponto", p.pontoId)}">Ver o ponto</a>`), ["ponto", "pontos"])}
+        `<button type="button" class="pri" data-acao="teoria" data-id="${esc(p.pontoId)}">Revi a teoria</button><a class="botao" href="${link("ponto", p.pontoId)}">Ver o assunto</a>`), ["ponto", "pontos"])}
     </section>`);
   }
 
@@ -137,7 +137,7 @@ function desenharHoje(raiz, app) {
       b.disabled = true;
       const novo = app.nucleo.registrarTeoriaRevista(app.caderno.diario, { pontoId: b.dataset.id, data: app.hoje, agora: Date.now() });
       await app.guardar(() => app.caderno.aplicar(novo));
-      app.dizer("Anotado. O ponto volta à revisão amanhã.");
+      app.dizer("Anotado. O assunto volta à revisão amanhã.");
       app.redesenhar();
     } else if (b.dataset.acao === "apagar-exemplo") {
       await app.removerExemplo();
@@ -159,9 +159,9 @@ function desenharRetaFinal(raiz, app) {
       const notas = p.anotacoes;
       return `<article class="cartao">${materia(app, p.disciplinaId)}<div class="topo"><b>${esc(p.nome)}</b>${pill(p.situacao, SITUACOES[p.situacao])}</div>
         ${notas.length ? `<ul>${notas.map((n) => `<li><span class="data">${brCurta(n.data)}</span> ${esc(n.texto)}</li>`).join("")}</ul>` : ""}
-        <div class="linha"><a class="botao" href="${link("ponto", p.pontoId)}">Ver o ponto</a></div></article>`;
+        <div class="linha"><a class="botao" href="${link("ponto", p.pontoId)}">Ver o assunto</a></div></article>`;
     }).join("") 
-      : `<p class="vazio">Nenhum ponto por enquanto.</p>`}
+      : `<p class="vazio">Nada por enquanto.</p>`}
     <p><a href="#hoje">Voltar</a></p>`;
 }
 

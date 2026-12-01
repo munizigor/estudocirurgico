@@ -15,9 +15,13 @@ O método tem seis etapas, e o caderno acompanha cada uma.
 
 Uma vez por semana, o aluno lê três números com a semana anterior ao lado, decide qual assunto recebe mais tempo e guarda uma cópia do diário.
 
-As telas são cinco: Hoje (o que fazer, em listas separadas), Registrar (várias questões de uma vez, e o simulado), Semana (a leitura semanal, a medição e as ações da semana), Pontos (o histórico de cada ponto) e Mais (prova, edital, cópia, tour e ajuda). Na primeira abertura, o aluno escolhe um edital modelo ou cria a prova à mão, e quem vem da versão 1 classifica os pontos antigos. Na primeira chegada à tela de hoje, um tour guiado apresenta as partes do caderno.
+As telas são cinco: Hoje (tratar, voltar à teoria e revisar), Registrar (várias questões de uma vez, com + e −), Semana (os três números e as ações da semana), Assuntos (o histórico de cada assunto) e Mais (cópia, prova, tour e ajuda). Na primeira abertura, o aluno escolhe um edital modelo ou cria a prova à mão, e quem vem da versão 1 diz a disciplina dos assuntos antigos. Na primeira chegada à tela de hoje, um tour guiado apresenta as partes do caderno.
 
-O registro de sessão em lote (total e acertos com certeza) continua existindo para a medição e para corrigir sessões antigas, no endereço `#sessao`, mas saiu da tela de registro.
+### Versão mínima
+
+O caderno começa numa versão mínima, com o ciclo do método: registrar, diagnosticar, tratar e revisar no dia certo. Os outros recursos estão prontos, mas desligados na constante `RECURSOS`, em `js/telas/base.js`: a lista de questões novas, a revisão geral antes da prova, o simulado, a medição, os números de apoio da semana, o formulário de foco, a aba de sessões e simulados, a edição do edital e o assunto separado do ponto. Para ligar um deles, troque o valor para `true`. O cálculo continua rodando por baixo, então o histórico do aluno já estará lá.
+
+No registro, o aluno preenche um campo só, o Assunto. A lista sugere os assuntos do edital e os nomes que ele já usou. Por baixo, o que ele escreve é guardado como ponto: se for o nome de um assunto do edital, o ponto fica nesse assunto, e se não for, fica no assunto "Geral" da disciplina.
 
 ## Onde ficam os dados
 

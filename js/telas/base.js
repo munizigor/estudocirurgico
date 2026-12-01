@@ -67,7 +67,7 @@ export const CAUSAS_POR_FAMILIA = Object.keys(FAMILIAS).map((f) => [FAMILIAS[f],
 
 // O tratamento de cada causa, escrito para o aluno. O código do tratamento vem do núcleo.
 const TRATAMENTOS = {
-  "voltar-a-fonte": "Volte à fonte e estude o ponto antes de fazer mais questões dele.",
+  "voltar-a-fonte": "Volte à fonte e estude o assunto antes de fazer mais questões dele.",
   "cartao-de-memoria": "Crie um cartão de memória com a pergunta que você errou.",
   "dois-conceitos": "Anote os dois conceitos lado a lado e diga a diferença entre eles.",
   "palavra-do-enunciado": "Anote a palavra do enunciado que enganou você.",

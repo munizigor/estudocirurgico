@@ -155,7 +155,7 @@ async function registrarSessao(p, { total, acertos, data, disciplina = 1 }) {
     await preencherQuestao(p, { marquei: "C", gabarito: "C" });
     await p.click("#salvar");
     await p.waitForFunction(() => location.hash === "#hoje");
-    assert.match(await p.innerText("#vivo"), /O ponto recebeu alta\. Volta em/);
+    assert.match(await p.innerText("#vivo"), /Recebeu alta\. Volta em/);
 
     // Tentativa de memória, para quando não existe outra questão do ponto.
     await p.locator('#s-revisar [data-ponto="p-Sem outra questão"] a.botao').click();
@@ -233,15 +233,13 @@ async function registrarSessao(p, { total, acertos, data, disciplina = 1 }) {
     // 20 da sessão mais 2 tentativas avulsas, com 21 acertos com certeza. Na anterior, 10 mais 2, com 11.
     assert.match(cartoes[0], /Acerto tendo certeza 95% 21 de 22 questões 92% semana anterior/);
     assert.match(cartoes[1], /Erros que voltam 1 nesta semana 0 semana anterior/);
-    assert.match(cartoes[2], /Pontos resolvidos 1 nesta semana 0 semana anterior/);
+    assert.match(cartoes[2], /Assuntos resolvidos 1 nesta semana 0 semana anterior/);
     assert.match(await p.innerText("#recomendacoes"), /Coloque mais tempo em/);
     // O cartão de foco guarda a decisão da semana num toque.
     await p.click("#recomendacoes button[data-foco-assunto]");
-    await p.waitForFunction(() => /Guardado/.test(document.querySelector("#msg-decisao").textContent));
+    await p.waitForFunction(() => document.querySelector("#recomendacoes button[data-foco-assunto]").disabled);
     // O caderno não usa meta de acerto, não projeta nota e não compara alunos.
     assert.doesNotMatch(await p.innerText("#tela"), /nota projetada|ranking|outros candidatos|meta de acerto de/i);
-    await p.click("#salvar-decisao");
-    await p.waitForFunction(() => /Guardado/.test(document.querySelector("#msg-decisao").textContent));
     await ir(p, "#hoje");
     assert.match(await p.innerText("#decisao"), /Foco da semana/);
     assert.deepEqual(p.erros, []);
@@ -260,12 +258,10 @@ async function registrarSessao(p, { total, acertos, data, disciplina = 1 }) {
     await p.waitForFunction(() => location.hash.startsWith("#detalhar/"));
     await ir(p, "#sessao?tipo=medicao");
     await p.waitForFunction(() => document.querySelectorAll("#medicoes .num").length === 2);
-    await ir(p, "#semana");
-    await p.waitForSelector("#medicoes");
     const lado = await p.locator("#medicoes .num").evaluateAll((l) => l.map((x) => x.innerText.replace(/\s+/g, " ")));
     assert.equal(lado.length, 2);
-    assert.match(lado[0], /Ponto de partida.*40%.*12 de 30 questões/);
-    assert.match(lado[1], /Mais recente.*70%.*21 de 30 questões/);
+    assert.match(lado[0], /40%.*12 de 30/);
+    assert.match(lado[1], /70%.*21 de 30/);
     const caixas = await p.locator("#medicoes .num").evaluateAll((l) => l.map((x) => x.getBoundingClientRect().top));
     assert.equal(caixas[0], caixas[1], "os dois resultados deveriam ficar na mesma linha");
     assert.deepEqual(p.erros, []);
@@ -297,9 +293,8 @@ async function registrarSessao(p, { total, acertos, data, disciplina = 1 }) {
     const sim = banco.simulados[0];
     assert.deepEqual(sim.disciplinas.map((l) => [l.total, l.acertos, l.erros, l.brancos]), [[10, 6, 3, 1], [10, 9, 0, 1]]);
     assert.equal(banco.tentativas.find((t) => t.origem === "simulado").simuladoId, sim.id);
-    await ir(p, "#semana");
-    await p.waitForSelector("#simulados");
-    assert.match(await p.innerText("#simulados"), /15 acertos, 3 erros e 2 em branco, de 20/);
+    const lista = await p.evaluate(() => window.cadernoApp.calc.indicadores.simulados.lista.map((x) => [x.acertos, x.erros, x.brancos, x.total]));
+    assert.deepEqual(lista, [[15, 3, 2, 20]]);
     assert.deepEqual(p.erros, []);
     await ctx.close();
   });
@@ -314,16 +309,13 @@ async function registrarSessao(p, { total, acertos, data, disciplina = 1 }) {
     await p.waitForFunction(() => location.hash === "#hoje");
     await ir(p, "#registrar");
     await p.selectOption("#q-disc-1", { label: "Direito Penal" });
-    await p.fill("#q-ponto-1", "Erro de tipo");
-    await p.selectOption("#q-ass-1", "__novo");
-    await p.fill("#q-novo-1", "Teoria do crime");
     await preencherBloco(p, 1, { ponto: "Erro de tipo", marquei: "Certo", gabarito: "Errado" });
     await p.click("#salvar");
     await p.waitForFunction(() => window.cadernoApp.caderno.diario.tentativas.length === 1);
     await p.reload();
     await pronto(p);
     const banco = await lerBanco(p);
-    assert.equal(banco.assuntos.find((a) => a.nome === "Teoria do crime").disciplinaId, banco.disciplinas.find((d) => d.nome === "Direito Penal").id);
+    assert.equal(banco.assuntos.find((a) => a.nome === "Geral").disciplinaId, banco.disciplinas.find((d) => d.nome === "Direito Penal").id);
     assert.equal(banco.pontos[0].assuntoId, banco.assuntos[0].id);
     assert.deepEqual(p.erros, []);
     await ctx.close();
@@ -335,12 +327,13 @@ async function registrarSessao(p, { total, acertos, data, disciplina = 1 }) {
     assert.equal(await p.locator(".questao").count(), 1);
     assert.equal(await p.locator('.questao [data-remover]').isVisible(), false, "a única questão não pode ser tirada");
     await p.selectOption("#q-disc-1", { label: "Língua Portuguesa" });
-    await preencherBloco(p, 1, { ponto: "Crase antes de pronome", assunto: 5, marquei: "A", gabarito: "A" });
+    await preencherBloco(p, 1, { ponto: "Emprego do sinal indicativo de crase", marquei: "A", gabarito: "A" });
+    // A lista do campo de assunto sugere os assuntos do edital da disciplina.
+    assert.ok((await p.evaluate(() => [...document.querySelectorAll("#q-lista-1 option")].map((o) => o.value))).includes("Ortografia"));
     assert.equal(await p.locator('.questao[data-i="1"] [data-c="erro"]').isVisible(), false, "acerto com certeza não pede causa");
     await p.click("#mais-questao");
     // A questão nova já vem com a disciplina e o assunto da anterior.
     assert.equal(await p.inputValue("#q-disc-2"), await p.inputValue("#q-disc-1"));
-    assert.equal(await p.inputValue("#q-ass-2"), await p.inputValue("#q-ass-1"));
     await preencherBloco(p, 2, { ponto: "Regência do verbo assistir", causa: "Confundi", questao: "AOCP 2023, Q12: O verbo assistir, no sentido de ver, é transitivo direto." });
     await p.click("#mais-questao");
     assert.equal(await p.innerText("#salvar"), "Salvar 3 questões");
@@ -357,7 +350,9 @@ async function registrarSessao(p, { total, acertos, data, disciplina = 1 }) {
     await p.waitForFunction(() => window.cadernoApp.caderno.diario.tentativas.filter((t) => !t.exemplo && !t.apagadoEm).length === 2);
     assert.match(await p.innerText("#vivo"), /2 questões registradas/);
     const r = await p.evaluate(() => window.cadernoApp.calc.pontos.map((x) => [x.nome, x.situacao]).sort());
-    assert.deepEqual(r, [["Crase antes de pronome", "sem"], ["Regência do verbo assistir", "acomp"]]);
+    assert.deepEqual(r, [["Emprego do sinal indicativo de crase", "sem"], ["Regência do verbo assistir", "acomp"]]);
+    const onde = await p.evaluate(() => { const app = window.cadernoApp; return app.caderno.diario.pontos.filter((x) => !x.exemplo).map((x) => [x.nome, app.cat.nomeDoAssunto(x.assuntoId)]).sort(); });
+    assert.deepEqual(onde, [["Emprego do sinal indicativo de crase", "5. Emprego do sinal indicativo de crase"], ["Regência do verbo assistir", "Geral"]]);
     // O texto da questão fica guardado e aparece no histórico do ponto.
     const idRegencia = await p.evaluate(() => window.cadernoApp.caderno.diario.pontos.find((x) => x.nome === "Regência do verbo assistir").id);
     await ir(p, "#ponto/" + encodeURIComponent(idRegencia));
@@ -400,7 +395,7 @@ async function registrarSessao(p, { total, acertos, data, disciplina = 1 }) {
   await caso("no celular, os alvos de toque têm pelo menos 44 px, a tela não rola de lado e o foco vai para o título", async () => {
     const { ctx, p } = await abrirComProva(navegador, base);
     await semear(p, [{ nome: "Ponto de teste", tentativas: [{ dias: -2, l: "ec" }] }]);
-    for (const destino of ["#hoje", "#registrar", "#questao", "#simulado", "#pontos", "#ponto/" + encodeURIComponent("p-Ponto de teste"), "#mais", "#mais/copia", "#mais/concurso", "#mais/edital", "#semana"]) {
+    for (const destino of ["#hoje", "#registrar", "#questao", "#simulado", "#pontos", "#ponto/" + encodeURIComponent("p-Ponto de teste"), "#mais", "#mais/copia", "#mais/concurso", "#mais/ajuda", "#semana"]) {
       await ir(p, destino);
       if (destino === "#semana") await p.waitForSelector("#tres-numeros");
       const r = await p.evaluate(() => {

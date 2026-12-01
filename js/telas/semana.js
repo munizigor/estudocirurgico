@@ -48,9 +48,10 @@ function cartaoDaRecomendacao(r, cat, app, semana) {
     const jaNoFoco = app.decisao && app.decisao.semana === semana && app.decisao.assuntoId === assuntoId;
     return cartaoDeAcao({
       tipo: "Foco",
-      titulo: `Coloque mais tempo em ${esc(cat.nomeDoAssunto(assuntoId))}`,
+      // O assunto "Geral" reúne o que o aluno escreveu à mão. Nesse caso, o foco é a disciplina.
+      titulo: `Coloque mais tempo em ${esc((cat.assunto(assuntoId) || {}).nome === "Geral" ? cat.nomeDaDisciplina(disciplinaId) : cat.nomeDoAssunto(assuntoId))}`,
       numero: pontosEmAberto,
-      rotulo: pontosEmAberto === 1 ? "ponto em aberto" : "pontos em aberto",
+      rotulo: pontosEmAberto === 1 ? "assunto em aberto" : "assuntos em aberto",
       extras: `<div class="linha">${etiquetas.join("")}</div>`,
       acoes: `<button type="button" class="pri" data-foco-assunto="${esc(assuntoId)}"${jaNoFoco ? " disabled" : ""}>${jaNoFoco ? "No foco da semana" : "Pôr no foco da semana"}</button>
         <a class="botao" href="#registrar?d=${encodeURIComponent(disciplinaId)}&a=${encodeURIComponent(assuntoId)}">Registrar questões</a>`,
@@ -107,7 +108,7 @@ function desenharLeitura(raiz, app, ind, leitura) {
       <div class="tres" id="tres-numeros">
         ${cartaoPercentual("Acerto tendo certeza", "", ind.acertoCerteza.semana)}
         ${cartaoContagem("Erros que voltam", "nesta semana", ind.errosQueVoltam.semana)}
-        ${cartaoContagem("Pontos resolvidos", "nesta semana", ind.pontosResolvidosNaSemana.semana)}
+        ${cartaoContagem("Assuntos resolvidos", "nesta semana", ind.pontosResolvidosNaSemana.semana)}
       </div>
     </section>
 

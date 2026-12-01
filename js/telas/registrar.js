@@ -15,9 +15,9 @@ function fraseDaSituacao(app, pontoId, situacaoAntes) {
   if (!p) return "";
   if (p.voltarTeoria) return "Dois erros seguidos: reveja a teoria antes da próxima questão.";
   if (p.situacao === "tratar") return "Falta anotar a mudança no material.";
-  if (p.situacao === "resolvido") return situacaoAntes === "resolvido" ? `Continua resolvido. Próxima revisão em ${br(p.proxima)}.` : `O ponto recebeu alta. Volta em ${br(p.proxima)}.`;
+  if (p.situacao === "resolvido") return situacaoAntes === "resolvido" ? `Continua resolvido. Próxima revisão em ${br(p.proxima)}.` : `Recebeu alta. Volta em ${br(p.proxima)}.`;
   if (p.situacao === "acomp") return `Próxima revisão em ${br(p.proxima)}.`;
-  return "Ponto sem pendência.";
+  return "Sem pendência.";
 }
 
 /* ---------- Sessão em lote e medição ---------- */
@@ -118,7 +118,7 @@ function mostrarMedicao(raiz, app) {
 
 const ERROS_DA_QUESTAO = {
   data: "Informe o dia.",
-  pontoId: "Escreva o ponto do conteúdo.",
+  pontoId: "Escreva o assunto.",
   certeza: "Marque certeza ou dúvida.",
   marquei: "Marque a sua resposta.",
   gabarito: "Marque o gabarito.",
@@ -126,8 +126,8 @@ const ERROS_DA_QUESTAO = {
   causa: "Escolha a causa do erro.",
 };
 const AVISOS = {
-  "questao-repetida": "Questão já usada neste ponto. O método pede uma diferente.",
-  "mesmo-dia": "Já há tentativa deste ponto neste dia. O método pede outro dia.",
+  "questao-repetida": "Questão já usada neste assunto. O método pede uma diferente.",
+  "mesmo-dia": "Já há tentativa deste assunto neste dia. O método pede outro dia.",
 };
 
 function blocoDaCausa(causa, mudanca) {
@@ -170,7 +170,7 @@ function montarQuestao(raiz, app, cfg) {
   const referenciaAVista = cfg.origem === "revisao";
   const campoReferencia = `<div class="campo"><label for="f-ref">Questão (opcional)</label><input type="text" id="f-ref" value="${esc(t ? t.referencia : "")}" placeholder="Banca, ano, cargo, número" autocomplete="off"></div>`;
 
-  const campoDoPonto = `<div class="campo" id="c-ponto"><label for="f-ponto">Ponto do conteúdo</label>
+  const campoDoPonto = `<div class="campo" id="c-ponto"><label for="f-ponto">Assunto</label>
     <input type="text" id="f-ponto" list="lista-pontos" value="${esc(pontoDaEdicao ? pontoDaEdicao.nome : "")}" placeholder="Ex.: penas vedadas na Constituição"${disciplinaId && !t ? " data-foco" : ""}>
     <datalist id="lista-pontos"></datalist></div>`;
 
@@ -178,7 +178,7 @@ function montarQuestao(raiz, app, cfg) {
     <div class="pilha"><h1 tabindex="-1">${cfg.titulo}</h1>${cfg.intro || ""}</div>
     <form id="form" class="pilha" novalidate autocomplete="off">
       ${pontoFixo ? "" : `
-        ${camposDeAssunto(cat, { disciplinaId, assuntoId, opcional: false, fixaDisciplina: !!cfg.sessao, rotuloAssunto: "Assunto do ponto", entre: campoDoPonto })}
+        ${camposDeAssunto(cat, { disciplinaId, assuntoId, opcional: false, fixaDisciplina: !!cfg.sessao, rotuloAssunto: "Onde fica no edital", entre: campoDoPonto })}
       `}
       ${podeMemoria ? `<label class="caixa-marcar"><input type="checkbox" id="f-memoria"><span>Sem outra questão: vou responder de memória, em voz alta.</span></label>` : ""}
       <div id="b-questao" class="pilha${ehMemoria ? " oculto" : ""}">
@@ -281,7 +281,7 @@ function montarQuestao(raiz, app, cfg) {
     if (!pontoFixo && !achado && nomeDoPonto) {
       const v = $("#f-assunto", raiz).value;
       if (!$("#f-disc", raiz).value) { mensagens.push("Escolha a disciplina."); foco = "#f-disc"; }
-      else if (!v || (v === "__novo" && !$("#f-assunto-novo", raiz).value.trim())) { mensagens.push("Escolha o assunto do ponto."); foco = v === "__novo" ? "#f-assunto-novo" : "#f-assunto"; }
+      else if (!v || (v === "__novo" && !$("#f-assunto-novo", raiz).value.trim())) { mensagens.push("Diga onde fica no edital."); foco = v === "__novo" ? "#f-assunto-novo" : "#f-assunto"; }
     }
     if (!t && cfg.sessao && cod === "ac") mensagens.push("Acerto com certeza já está contado na sessão. Detalhe só as outras.");
     if (mensagens.length) {
@@ -609,7 +609,7 @@ function telaRevisar(raiz, rota, app) {
   const ponto = app.cat.ponto(rota.args[0]);
   const p = ponto && app.calc.pontos.find((x) => x.pontoId === ponto.id);
   if (!ponto || ponto.apagadoEm || !p) {
-    raiz.innerHTML = `<h1 tabindex="-1">Ponto não encontrado</h1><p><a href="#hoje">Voltar</a></p>`;
+    raiz.innerHTML = `<h1 tabindex="-1">Assunto não encontrado</h1><p><a href="#hoje">Voltar</a></p>`;
     return;
   }
   montarQuestao(raiz, app, {
@@ -653,7 +653,7 @@ function telaTratar(raiz, rota, app) {
   const p = app.calc.pontos.find((x) => x.pontoId === rota.args[0]);
   const t = p && app.caderno.diario.tentativas.find((x) => x.id === p.ultimaTentativaId);
   if (!p || !t) {
-    raiz.innerHTML = `<h1 tabindex="-1">Ponto não encontrado</h1><p><a href="#hoje">Voltar</a></p>`;
+    raiz.innerHTML = `<h1 tabindex="-1">Assunto não encontrado</h1><p><a href="#hoje">Voltar</a></p>`;
     return;
   }
   const cod = app.nucleo.leitura(t);
