@@ -1,0 +1,13 @@
+{
+  "name": "questao-resolvida",
+  "private": true,
+  "description": "Caderno digital do Questão Resolvida. Site estático; este arquivo existe só para rodar os testes da lógica no Node.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test testes/*.test.mjs"
+  }
+}
