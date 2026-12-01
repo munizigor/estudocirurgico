@@ -192,7 +192,7 @@ describe("Sessão em lote", () => {
 
   it("Cenário 13: sessão com 40 questões, 31 acertos com certeza e 6 tentativas ligadas que não foram ac", () => {
     const d = sessao13().diario;
-    assert.deepEqual(resumoSessao(d, "s1"), { faltamDetalhar: 3, incompleta: true });
+    assert.deepEqual(resumoSessao(d, "s1"), { faltamDetalhar: 3, incompleta: true, inconsistente: false });
     assert.equal(calcularIndicadores(d, dia(0), CONCURSO).questoesFeitas.total, 40);
     const hoje = calcularHoje(d, dia(0), CONCURSO);
     assert.ok(hoje.tratar.sessoes.some((s) => s.sessaoId === "s1" && s.faltamDetalhar === 3));

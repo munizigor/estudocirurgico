@@ -1,0 +1,102 @@
+// Operações que mudam a estrutura do diário: fusão e movimentação de pontos, teoria revista e criação do concurso
+// a partir de um edital modelo. Todas devolvem um diário novo e não alteram o que receberam.
+// O momento (agora) vem de fora, porque a lógica não lê o relógio.
+
+import { vivo } from "./modelo.js";
+
+function achar(d, colecao, id) {
+  const e = d[colecao].find((x) => x.id === id);
+  if (!e || !vivo(e)) throw new Error(`Não achei ${colecao.slice(0, -1)} com o id ${id}.`);
+  return e;
+}
+
+// Junta dois pontos que eram o mesmo. As tentativas do ponto de origem passam para o destino, o ponto de origem
+// fica apagado e aponta para o destino, e a situação é recalculada com a sequência completa.
+// A data da teoria revista do destino passa a ser a mais recente das duas.
+export function fundirPontos(diario, { origemId, destinoId, agora }) {
+  if (origemId === destinoId) throw new Error("Escolha dois pontos diferentes para juntar.");
+  const d = structuredClone(diario);
+  const origem = achar(d, "pontos", origemId);
+  const destino = achar(d, "pontos", destinoId);
+  for (const t of d.tentativas) {
+    if (vivo(t) && t.pontoId === origemId) {
+      t.pontoId = destinoId;
+      t.atualizadoEm = agora;
+    }
+  }
+  const teoria = [origem.teoriaRevistaEm, destino.teoriaRevistaEm].filter(Boolean).sort().pop() || null;
+  const revisoes = (origem.teoriaRevisoes || 0) + (destino.teoriaRevisoes || 0);
+  if (teoria !== (destino.teoriaRevistaEm || null) || revisoes !== (destino.teoriaRevisoes || 0)) {
+    destino.teoriaRevistaEm = teoria;
+    if (revisoes) destino.teoriaRevisoes = revisoes;
+    destino.atualizadoEm = agora;
+  }
+  // O ponto fundido guarda só o destino, para que tentativas que chegarem de outro aparelho ainda apontem para o lugar certo.
+  d.pontos[d.pontos.indexOf(origem)] = { id: origem.id, criadoEm: origem.criadoEm, atualizadoEm: agora, apagadoEm: agora, fundidoEm: destinoId };
+  return d;
+}
+
+// Muda um ponto de assunto, sem perder histórico.
+export function moverPonto(diario, { pontoId, assuntoId, agora }) {
+  const d = structuredClone(diario);
+  const ponto = achar(d, "pontos", pontoId);
+  achar(d, "assuntos", assuntoId);
+  if (ponto.assuntoId !== assuntoId) {
+    ponto.assuntoId = assuntoId;
+    ponto.atualizadoEm = agora;
+  }
+  return d;
+}
+
+// Muda um assunto de disciplina. Os pontos vão junto, e as sessões ligadas ao assunto passam para a nova disciplina.
+export function moverAssunto(diario, { assuntoId, disciplinaId, agora }) {
+  const d = structuredClone(diario);
+  const assunto = achar(d, "assuntos", assuntoId);
+  achar(d, "disciplinas", disciplinaId);
+  if (assunto.disciplinaId !== disciplinaId) {
+    assunto.disciplinaId = disciplinaId;
+    assunto.atualizadoEm = agora;
+    for (const s of d.sessoes) {
+      if (vivo(s) && s.assuntoId === assuntoId && s.disciplinaId !== disciplinaId) {
+        s.disciplinaId = disciplinaId;
+        s.atualizadoEm = agora;
+      }
+    }
+  }
+  return d;
+}
+
+// O aluno revisou a teoria do ponto. A data tira a marca "voltar à teoria" se for igual ou posterior à do último erro.
+// A contagem de revisões de teoria serve para a interface sugerir um novo diagnóstico quando o erro volta mesmo depois de estudar.
+export function registrarTeoriaRevista(diario, { pontoId, data, agora }) {
+  const d = structuredClone(diario);
+  const ponto = achar(d, "pontos", pontoId);
+  ponto.teoriaRevistaEm = data;
+  ponto.teoriaRevisoes = (ponto.teoriaRevisoes || 0) + 1;
+  ponto.atualizadoEm = agora;
+  return d;
+}
+
+// Cria o concurso, as disciplinas e os assuntos a partir de um edital modelo (arquivo da pasta editais).
+// Os ids são estáveis a partir do id do modelo (ou de idBase, para criar o mesmo modelo mais de uma vez),
+// então o mesmo modelo criado em dois aparelhos se funde no mesmo concurso em vez de duplicar.
+export function criarConcursoDoModelo(diario, modelo, { agora, idBase = modelo.id, dataProva = modelo.dataProva ?? null, tetoRevisoesDia = null, metaQuestoesDia = null }) {
+  const d = structuredClone(diario);
+  if (d.concursos.some((c) => c.id === idBase)) throw new Error("Já existe um concurso com este id. Use outro idBase para criar de novo.");
+  const base = (id, campos) => ({ id, criadoEm: agora, atualizadoEm: agora, apagadoEm: null, ...campos });
+  d.concursos.push(base(idBase, {
+    nome: modelo.nome, banca: modelo.banca, dataProva, tipoQuestao: modelo.tipoQuestao,
+    erradaAnulaCerta: modelo.erradaAnulaCerta, metaQuestoesDia, tetoRevisoesDia, modeloId: modelo.id,
+  }));
+  modelo.disciplinas.forEach((disc, i) => {
+    const did = `${idBase}/d${i + 1}`;
+    d.disciplinas.push(base(did, {
+      concursoId: idBase, nome: disc.nome, grupo: disc.grupo || "", questoesNaProva: disc.questoesNaProva, peso: disc.peso ?? 1,
+      ...(disc.questoesEstimadas ? { questoesEstimadas: true } : {}),
+    }));
+    disc.assuntos.forEach((a, j) => {
+      d.assuntos.push(base(`${did}/${a.item}`, { disciplinaId: did, nome: a.nome, item: a.item, grupo: a.grupo || "", ordem: j + 1 }));
+    });
+  });
+  return d;
+}

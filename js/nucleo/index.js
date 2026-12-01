@@ -16,3 +16,10 @@ export { exportarCopia, lerCopia, importarCopia, fundirDiarios, semExemplo, FORM
 export { copiaAtrasada, classificarArmazenamento } from "./copia.js";
 export { registrosDoDiario, diarioDosRegistros, ehRegistroDaPagina } from "./ponte.js";
 export { apagarEntidade } from "./modelo.js";
+export { escolherConcurso, pesosRelativos, criarContexto } from "./contexto.js";
+export { resumoSessao, validarNovaTentativa, validarNovaSessao, avisosDaTentativa, novaTentativa, novaSessao } from "./registro.js";
+export { fundirPontos, moverPonto, moverAssunto, registrarTeoriaRevista, criarConcursoDoModelo } from "./edicao.js";
+export { calcularHoje, calcularRetaFinal } from "./fila.js";
+export { calcularIndicadores, referenciaSemanal } from "./indicadores.js";
+export { PRESCRICOES, prescricaoDaCausa, calcularCausaDominante, calcularLeituraDaSemana } from "./prescricao.js";
+export { calcularTudo } from "./tudo.js";

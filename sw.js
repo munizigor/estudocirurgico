@@ -16,14 +16,21 @@ const ARQUIVOS = [
   "js/armazenamento/caderno.js",
   "js/armazenamento/index.js",
   "js/nucleo/agenda.js",
+  "js/nucleo/contexto.js",
   "js/nucleo/copia.js",
   "js/nucleo/datas.js",
+  "js/nucleo/edicao.js",
+  "js/nucleo/fila.js",
   "js/nucleo/fusao.js",
+  "js/nucleo/indicadores.js",
   "js/nucleo/index.js",
   "js/nucleo/migracao.js",
   "js/nucleo/modelo.js",
   "js/nucleo/parametros.js",
   "js/nucleo/ponte.js",
+  "js/nucleo/prescricao.js",
+  "js/nucleo/registro.js",
+  "js/nucleo/tudo.js",
 ];
 
 const FONTES = ["fonts.googleapis.com", "fonts.gstatic.com"];
