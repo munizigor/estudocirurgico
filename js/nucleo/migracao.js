@@ -103,7 +103,13 @@ export function pontosAClassificar(diario) {
   const disciplinas = diario.disciplinas.filter((d) => vivo(d) && !d.provisorio);
   return diario.pontos
     .filter((p) => vivo(p) && !p.fundidoEm && provisorios.has(p.assuntoId))
-    .map((p) => ({ pontoId: p.id, nome: p.nome, disciplinaSugeridaId: sugerirDisciplina(p.nome, disciplinas) }));
+    .map((p) => ({ pontoId: p.id, nome: p.nome, disciplinaSugeridaId: sugerirDisciplina(p.nome, disciplinas) }))
+    // Por nome, e depois por id, para a lista não mudar de ordem conforme a forma de guardar.
+    .sort((x, y) => {
+      const a = normalizarNome(x.nome);
+      const b = normalizarNome(y.nome);
+      return a < b ? -1 : a > b ? 1 : x.pontoId < y.pontoId ? -1 : x.pontoId > y.pontoId ? 1 : 0;
+    });
 }
 
 // Devolve o id da disciplina cujo nome começa o texto do ponto, ou null. Entre duas, vale a de nome mais longo.

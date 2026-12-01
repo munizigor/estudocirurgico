@@ -14,12 +14,16 @@ const caderno = await abrirCaderno();           // lê o banco, migra a versão 
 const tudo = caderno.calcular("2026-12-14");    // listas do dia, indicadores e leitura da semana
 ```
 
-Para mudar o diário, use as operações do núcleo, que devolvem um diário novo, e guarde com `caderno.aplicar(novoDiario)`.
+Para mudanças pequenas (um registro, uma edição, uma exclusão), use as operações da fachada. Elas alteram o diário no lugar e regravam só o que mudou:
 
 ```js
 const t = novaTentativa({ data, pontoId, marquei, gabarito, certeza, causa }, { id, agora: Date.now() });
-if (validarNovaTentativa(t).length === 0) await caderno.aplicar(criarEntidade(caderno.diario, "tentativas", t));
+if (validarNovaTentativa(t).length === 0) await caderno.registrar("tentativas", t);
+await caderno.atualizar("tentativas", t.id, { mudanca: "Anotei a exceção" });
+await caderno.apagar("tentativas", t.id);
 ```
+
+Para mudanças de estrutura (fundir pontos, mover ponto ou assunto, registrar teoria revista), use as operações do núcleo, que devolvem um diário novo, e guarde com `caderno.aplicar(novoDiario)`. Esse caminho compara tudo com o banco, então não o use a cada registro.
 
 O id e o momento (`agora`) vêm de fora, porque a lógica não lê o relógio nem sorteia ids.
 
@@ -29,7 +33,18 @@ O id e o momento (`agora`) vêm de fora, porque a lógica não lê o relógio ne
 | --- | --- |
 | `diario` | O diário atual, só para leitura. |
 | `calcular(hoje)` | Tudo o que as telas precisam, para o concurso ativo. |
-| `aplicar(diario)` | Valida e guarda um diário novo. Devolve uma promessa com `true` quando os dados ficaram guardados. |
+| `calcularPorDemanda(hoje)` | O mesmo resultado, mas cada parte só é calculada quando é lida. Leia as partes logo, porque uma mudança depois do pedido deixa o resultado velho. |
+| `calcularEmSegundoPlano(hoje, { partes })` | O cálculo fora da thread principal, para a tela não congelar. Devolve só as partes pedidas (ou todas). Sem trabalhador ou sem banco, calcula na thread principal e devolve o mesmo resultado. |
+| `espaco()` | `{ usado, quota, fracao }` do que o navegador reserva para o site, ou `null` se ele não informa. |
+| `modelosDisponiveis()` | Os editais modelo do site, `[{ id, nome, banca, arquivo }]`. Funciona sem internet depois da primeira visita. |
+| `criarConcursoDoModelo(id, opcoes)` | Cria o concurso a partir de um edital modelo, e o torna o ativo se o aluno ainda não tinha um. Devolve o id do concurso. |
+| `versao` | Número que aumenta a cada mudança, inclusive as vindas de outra aba. Serve para saber se um cálculo ficou velho. |
+| `registrar(colecao, entidade)` | Valida e acrescenta uma entidade. Recusa (lança erro) a que não passa na validação e o id repetido. |
+| `atualizar(colecao, id, mudancas)` | Muda campos de uma entidade viva e marca o momento. O id e as datas não mudam por aqui. Recusa o resultado inválido. |
+| `apagar(colecao, id)` | Apaga a entidade, que fica só com o id e as datas. Não apaga o que está dentro dela. |
+| `aplicar(diario)` | Valida e guarda um diário novo, resultado de uma operação do núcleo. Compara tudo com o banco. |
+| `aoMudar(f)` | Chama `f` quando outra aba mudar o diário. Devolve uma função que cancela o aviso. |
+| `estadoAtual()` | O estado no formato da versão 1, para a página atual se redesenhar depois de `aoMudar`. |
 | `concursoAtivo`, `definirConcursoAtivo(id)` | O concurso em que o aluno estuda. Sem escolha, vale o primeiro concurso dele. |
 | `texto()` | O texto da cópia, no formato novo, sem os dados de exemplo. |
 | `importar(texto)` | Funde uma cópia (formato novo ou da versão 1). Antes, guarda o estado anterior. |
@@ -49,8 +64,13 @@ Os três estados do armazenamento:
 
 O caderno pede ao navegador a proteção dos dados quando ele oferece esse recurso. O pedido pode abrir uma pergunta ao aluno, então `armazenamento` pode mudar de `comum` para `protegido` depois da abertura.
 
+## Várias abas
+
+Cada gravação avisa as outras abas por um canal do navegador. A aba que recebe o aviso lê o banco, junta o que mudou com o que tem na memória (vale a versão de `atualizadoEm` mais recente, como na cópia entre aparelhos) e chama os ouvintes de `aoMudar`. A tela deve ler o estado de novo e se redesenhar. Uma mudança feita nas duas abas ao mesmo tempo no mesmo registro fica com a mais recente.
+
 ## Convenções
 
+- **Ordem das listas.** Os pontos vêm ordenados por id, e os pontos a classificar por nome. Não depende de como o diário está guardado, então a ordem não muda ao recarregar. As listas do dia têm a ordem própria descrita abaixo.
 - **Datas de estudo** são dias do calendário, no formato `AAAA-MM-DD`. A conta de dias não varia com fuso nem horário de verão.
 - **Momentos** (`criadoEm`, `atualizadoEm`, `apagadoEm`) são milissegundos desde 1970.
 - **Semana** vai de segunda a domingo.
@@ -162,6 +182,8 @@ O ponto também tem `voltarTeoria` (verdadeiro quando as duas tentativas mais re
 | `validarNovaTentativa(t)` | Lista de problemas `{ campo, motivo }`, vazia quando está certo. |
 | `validarNovaSessao(s)` | Idem. |
 | `validarNovoSimulado(s)` | Idem. |
+| `validarEntidade(colecao, e)` | O problema de uma entidade avulsa em texto, ou `null`. |
+| `validarModelo(modelo)` | Lista de problemas de um edital modelo, vazia quando está certo. |
 | `avisosDaTentativa(diario, t)` | Avisos que não bloqueiam, só para tentativas de revisão. |
 | `resumoSessao(diario, sessaoId)` | `{ faltamDetalhar, incompleta, inconsistente }`. |
 
@@ -372,10 +394,12 @@ Não há celular na bancada, então a medição é no Chromium com a CPU limitad
 
 Em resumo: a primeira tela a frio e o cálculo aquecido ficam dentro dos 200 ms. O cálculo completo a frio ainda não, e os picos aquecidos também passam do limite de vez em quando (coleta de lixo). Os números a frio incluem a compilação do código, que uma página real paga uma vez só.
 
+Guardar uma mudança num diário de 20 mil tentativas (CPU sem limite, incluindo a escrita no banco): cerca de 29 ms pelo caminho da página atual (`gravar`, que recebe o estado inteiro) e cerca de 1 ms pela tela nova (`registrar`, `atualizar`, `apagar`). Com a CPU a 4x, espere algo perto de quatro vezes isso.
+
 O que isso pede da interface:
 
 - Na abertura, use `caderno.calcularPorDemanda(hoje)`: cada parte (`hoje`, `indicadores`, `leituraDaSemana` e as outras) só é calculada quando é lida, e uma vez só. Deixe os indicadores para quando o aluno abrir a leitura da semana. O cálculo completo a frio não deve travar a abertura.
-- Se o cálculo completo a frio for um problema na prática, rode-o num Web Worker, para a tela não congelar.
+- Se o cálculo completo a frio for um problema na prática, use `caderno.calcularEmSegundoPlano(hoje, { partes })`, que roda num Web Worker e não congela a tela. O trabalhador lê o banco por conta própria, então o diário não é copiado da tela. O resultado volta por cópia, então peça só as partes de que precisa.
 - Confira num celular de verdade antes de publicar. Os números aqui são uma estimativa.
 
-Para repetir as medições: `npm run teste:volume` (cálculo completo, aquecido e a frio) e `npm run teste:volume-tela` (primeira tela contra cálculo completo, a frio).
+Para repetir as medições: `npm run teste:volume` (cálculo completo, aquecido e a frio), `npm run teste:volume-tela` (primeira tela contra cálculo completo, a frio) e `npm run teste:gravacao` (custo de guardar uma mudança).

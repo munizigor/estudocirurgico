@@ -77,10 +77,38 @@ export function registrarTeoriaRevista(diario, { pontoId, data, agora }) {
   return d;
 }
 
+// Confere um edital modelo (arquivo da pasta editais). Devolve a lista de problemas, vazia quando está certo.
+export function validarModelo(modelo) {
+  const problemas = [];
+  if (!modelo || typeof modelo !== "object") return ["o modelo não é um objeto"];
+  if (modelo.formato !== 1) problemas.push("formato de modelo desconhecido");
+  if (typeof modelo.id !== "string" || !modelo.id) problemas.push("modelo sem id");
+  if (typeof modelo.nome !== "string" || !modelo.nome) problemas.push("modelo sem nome");
+  if (!["certoErrado", "multipla4", "multipla5"].includes(modelo.tipoQuestao)) problemas.push("tipo de questão inválido");
+  if (typeof modelo.erradaAnulaCerta !== "boolean") problemas.push("erradaAnulaCerta deve ser verdadeiro ou falso");
+  if (!Array.isArray(modelo.disciplinas) || !modelo.disciplinas.length) return [...problemas, "modelo sem disciplinas"];
+  const nomes = new Set();
+  for (const d of modelo.disciplinas) {
+    if (typeof d.nome !== "string" || !d.nome || nomes.has(d.nome)) problemas.push(`disciplina sem nome ou repetida (${d.nome})`);
+    nomes.add(d.nome);
+    if (!(d.questoesNaProva > 0) || !(d.peso > 0)) problemas.push(`disciplina com questões ou peso inválidos (${d.nome})`);
+    if (!Array.isArray(d.assuntos) || !d.assuntos.length) problemas.push(`disciplina sem assuntos (${d.nome})`);
+    const itens = new Set();
+    for (const a of d.assuntos || []) {
+      if (typeof a.item !== "string" || !a.item || typeof a.nome !== "string" || !a.nome) problemas.push(`assunto sem item ou sem nome em ${d.nome}`);
+      else if (itens.has(a.item)) problemas.push(`item repetido em ${d.nome} (${a.item})`);
+      itens.add(a.item);
+    }
+  }
+  return problemas;
+}
+
 // Cria o concurso, as disciplinas e os assuntos a partir de um edital modelo (arquivo da pasta editais).
 // Os ids são estáveis a partir do id do modelo (ou de idBase, para criar o mesmo modelo mais de uma vez),
 // então o mesmo modelo criado em dois aparelhos se funde no mesmo concurso em vez de duplicar.
 export function criarConcursoDoModelo(diario, modelo, { agora, idBase = modelo.id, dataProva = modelo.dataProva ?? null, tetoRevisoesDia = null, metaQuestoesDia = null }) {
+  const invalidos = validarModelo(modelo);
+  if (invalidos.length) throw new Error("O edital modelo não passou na validação: " + invalidos[0]);
   const d = structuredClone(diario);
   if (d.concursos.some((c) => c.id === idBase)) throw new Error("Já existe um concurso com este id. Use outro idBase para criar de novo.");
   const base = (id, campos) => ({ id, criadoEm: agora, atualizadoEm: agora, apagadoEm: null, ...campos });

@@ -258,7 +258,7 @@ async function caso(nome, fn) {
     for (const f of ["/index.html", "/js/nucleo/index.js", "/js/armazenamento/caderno.js", "/editais/pmdf-cfp-2023.json"]) assert.ok(guardados.includes(f), "não guardou " + f);
     await ctx.setOffline(true);
     await p.reload();
-    await p.waitForFunction(() => document.querySelector("#lista-diario") !== null && document.querySelector("#exp").value.length > 0);
+    await p.waitForFunction(() => document.querySelectorAll("#lista-diario .cartao").length > 0);
     await registrar(p, { questao: "Sem rede", ponto: "Offline: ponto" });
     await p.reload();
     await p.waitForFunction(() => document.querySelectorAll("#lista-diario .cartao").length > 0);
@@ -337,6 +337,136 @@ async function caso(nome, fn) {
     assert.equal(depois.lembrete, "nunca");
     assert.equal(depois.registrosDaPagina, 3); // a página antiga continua vendo os três registros
     assert.equal(await cartoesDoDiario(p), 3);
+    assert.deepEqual(p.erros, []);
+    await ctx.close();
+  });
+
+  await caso("registrar, atualizar e apagar por entidade regravam só o que mudou, recusam o inválido e sobrevivem a recarregar", async () => {
+    const ctx = await navegador.newContext();
+    const p = await novaPagina(ctx, base);
+    await p.evaluate((t) => localStorage.setItem("qr.diario.v1", t), JSON.stringify({ v: 1, registros: REGISTROS_V1 }));
+    await p.reload();
+    await p.waitForFunction(() => document.querySelectorAll("#lista-diario .cartao").length === 3);
+    const r = await p.evaluate(async () => {
+      const { abrirCaderno } = await import("/js/armazenamento/index.js");
+      const n = await import("/js/nucleo/index.js");
+      const c = await abrirCaderno();
+      const escritas = [];
+      const put = IDBObjectStore.prototype.put, del = IDBObjectStore.prototype.delete;
+      IDBObjectStore.prototype.put = function (v) { escritas.push("put " + this.name + ":" + (v.id || v.chave)); return put.apply(this, arguments); };
+      IDBObjectStore.prototype.delete = function (k) { escritas.push("delete " + this.name + ":" + k); return del.apply(this, arguments); };
+      const ponto = c.diario.pontos.find((x) => x.nome === "Crase");
+      const t = n.novaTentativa({ data: "2026-03-01", pontoId: ponto.id, marquei: "A", gabarito: "B", certeza: "duvida", causa: "Pegadinha", mudanca: "x" }, { id: "nova1", agora: Date.now() });
+      const etapas = {};
+      const marca = () => { const x = escritas.splice(0); return x; };
+      etapas.registrar = [await c.registrar("tentativas", t), marca()];
+      etapas.atualizar = [await c.atualizar("tentativas", "nova1", { mudanca: "y", id: "outro" }), marca()];
+      etapas.apagar = [await c.apagar("tentativas", "nova1"), marca()];
+      const erros = [];
+      for (const f of [() => c.registrar("tentativas", { id: "ruim" }), () => c.registrar("tentativas", t), () => c.atualizar("tentativas", "nova1", { mudanca: "z" }), () => c.atualizar("tentativas", "r1", { certeza: "talvez" }), () => c.apagar("pontos", "nao-existe")]) {
+        try { await f(); erros.push("não recusou"); } catch (e) { erros.push(e.message.slice(0, 40)); }
+      }
+      IDBObjectStore.prototype.put = put; IDBObjectStore.prototype.delete = del;
+      return { etapas, erros, versao: c.versao };
+    });
+    assert.deepEqual(r.etapas.registrar, [true, ["put tentativas:nova1"]]);
+    assert.deepEqual(r.etapas.atualizar, [true, ["put tentativas:nova1"]]);
+    assert.deepEqual(r.etapas.apagar, [true, ["put tentativas:nova1"]]);
+    assert.equal(r.erros.length, 5);
+    assert.ok(r.erros.every((e) => e !== "não recusou"), JSON.stringify(r.erros));
+    assert.ok(r.versao >= 3);
+    await p.reload();
+    const banco = await lerBanco(p);
+    const t = banco.tentativas.find((x) => x.id === "nova1");
+    assert.deepEqual(Object.keys(t).sort(), ["apagadoEm", "atualizadoEm", "criadoEm", "id"], "o registro apagado guarda só o id e as datas");
+    assert.equal(banco.tentativas.filter((x) => !x.apagadoEm).length, 3);
+    assert.deepEqual(p.erros, []);
+    await ctx.close();
+  });
+
+  await caso("duas abas: o que uma registra aparece na outra sem recarregar", async () => {
+    const ctx = await navegador.newContext();
+    const a = await novaPagina(ctx, base);
+    await a.evaluate((t) => localStorage.setItem("qr.diario.v1", t), JSON.stringify({ v: 1, registros: REGISTROS_V1 }));
+    await a.reload();
+    await a.waitForFunction(() => document.querySelectorAll("#lista-diario .cartao").length === 3);
+    const b = await novaPagina(ctx, base);
+    await b.waitForFunction(() => document.querySelectorAll("#lista-diario .cartao").length === 3);
+    await registrar(a, { questao: "Da aba A", ponto: "Ponto da aba A" });
+    await b.waitForFunction(() => document.querySelectorAll("#lista-diario .cartao").length === 4, null, { timeout: 8000 });
+    assert.match(await textoDoDiario(b), /Ponto da aba A/);
+    // E de volta: o que a B registra chega na A.
+    await registrar(b, { questao: "Da aba B", ponto: "Ponto da aba B" });
+    await a.waitForFunction(() => document.querySelectorAll("#lista-diario .cartao").length === 5, null, { timeout: 8000 });
+    // Apagar numa aba apaga na outra.
+    await a.evaluate(() => { location.hash = "#diario"; });
+    await a.locator('#lista-diario button[data-apagar="r1"]').click();
+    await a.locator('#lista-diario button[data-apagar="r1"]').click();
+    await b.waitForFunction(() => document.querySelectorAll("#lista-diario .cartao").length === 4, null, { timeout: 8000 });
+    const banco = await lerBanco(a);
+    assert.equal(banco.tentativas.filter((x) => !x.apagadoEm).length, 4);
+    assert.deepEqual([...a.erros, ...b.erros], []);
+    await ctx.close();
+  });
+
+  await caso("o cálculo em segundo plano devolve o mesmo que o da thread principal, e sem trabalhador cai para ela", async () => {
+    const ctx = await navegador.newContext();
+    const p = await novaPagina(ctx, base);
+    await p.evaluate((t) => localStorage.setItem("qr.diario.v1", t), JSON.stringify({ v: 1, registros: REGISTROS_V1 }));
+    await p.reload();
+    await p.waitForFunction(() => document.querySelectorAll("#lista-diario .cartao").length === 3);
+    const r = await p.evaluate(async () => {
+      let criados = 0;
+      const W = window.Worker;
+      window.Worker = class extends W { constructor(...a) { criados++; super(...a); } };
+      const { abrirCaderno } = await import("/js/armazenamento/index.js");
+      const c = await abrirCaderno();
+      await c.criarConcursoDoModelo("pmdf-cfp-2023", { dataProva: "2099-05-23" });
+      const hoje = "2099-05-10";
+      const principal = JSON.stringify(c.calcular(hoje));
+      const segundoPlano = await c.calcularEmSegundoPlano(hoje);
+      const parcial = await c.calcularEmSegundoPlano(hoje, { partes: ["hoje"] });
+      const semTrabalhador = await (await abrirCaderno({ Worker: null })).calcularEmSegundoPlano(hoje);
+      const ordem = ["hoje", "indicadores", "causaDominante", "leituraDaSemana", "pontos", "aClassificar"];
+      // Compara sem depender da ordem das chaves dos objetos. A ordem das listas tem de ser a mesma.
+      const canon = (o) => (Array.isArray(o) ? o.map(canon) : o && typeof o === "object" ? Object.fromEntries(Object.keys(o).sort().map((k) => [k, canon(o[k])])) : o);
+      const texto = (o) => JSON.stringify(canon(Object.fromEntries(ordem.map((k) => [k, JSON.parse(JSON.stringify(o[k]))]))));
+      return {
+        igual: texto(segundoPlano) === texto(JSON.parse(principal)),
+        igualSemTrabalhador: texto(semTrabalhador) === texto(segundoPlano),
+        partesPedidas: Object.keys(parcial), criados, retaFinalAtiva: segundoPlano.hoje.retaFinal.ativa, pontos: segundoPlano.pontos.length,
+      };
+    });
+    assert.equal(r.igual, true, "o cálculo em segundo plano difere do da thread principal");
+    assert.equal(r.igualSemTrabalhador, true);
+    assert.deepEqual(r.partesPedidas, ["hoje"]);
+    assert.ok(r.criados >= 1, "o trabalhador deveria ter sido criado");
+    assert.equal(r.retaFinalAtiva, true);
+    assert.equal(r.pontos, 2);
+    assert.deepEqual(p.erros, []);
+    await ctx.close();
+  });
+
+  await caso("espaço usado, lista de editais modelo e criação do concurso por nome", async () => {
+    const ctx = await navegador.newContext();
+    const p = await novaPagina(ctx, base);
+    const r = await p.evaluate(async () => {
+      const { abrirCaderno } = await import("/js/armazenamento/index.js");
+      const c = await abrirCaderno();
+      const espaco = await c.espaco();
+      const modelos = await c.modelosDisponiveis();
+      const id = await c.criarConcursoDoModelo("pmdf-cfp-2023");
+      let erro = "";
+      try { await c.criarConcursoDoModelo("nao-existe"); } catch (e) { erro = e.message; }
+      let repetido = "";
+      try { await c.criarConcursoDoModelo("pmdf-cfp-2023"); } catch (e) { repetido = e.message; }
+      return { espaco, modelos, id, ativo: c.concursoAtivo, erro, repetido, assuntos: c.diario.assuntos.length };
+    });
+    assert.ok(typeof r.espaco.usado === "number" && r.espaco.quota > 0 && r.espaco.fracao >= 0);
+    assert.deepEqual(r.modelos.map((m) => m.id), ["pmdf-cfp-2023"]);
+    assert.deepEqual([r.id, r.ativo, r.assuntos], ["pmdf-cfp-2023", "pmdf-cfp-2023", 236]);
+    assert.match(r.erro, /Não existe o edital modelo/);
+    assert.match(r.repetido, /Já existe um concurso/);
     assert.deepEqual(p.erros, []);
     await ctx.close();
   });

@@ -24,6 +24,8 @@ Para o aluno não perder o diário, o caderno oferece uma cópia em texto. Ao tr
 
 Depois da primeira visita, o service worker (`sw.js`) permite abrir e usar o caderno sem internet.
 
+Se o caderno estiver aberto em duas abas, cada gravação avisa a outra, que se atualiza sozinha. O cálculo pesado pode rodar num Web Worker (`js/armazenamento/calculo.worker.js`), que lê o banco por conta própria.
+
 ## Como o projeto está organizado
 
 - `index.html`: a página, com a estrutura, o estilo e o script. O visual segue o design system da Didatum.
@@ -42,6 +44,7 @@ A página usa módulos do navegador, então precisa ser aberta por um endereço 
 
 - `npm test` roda os testes da lógica no Node (22 ou mais novo), sem dependências. Eles cobrem os cenários da seção 12 do documento de requisitos, a migração, a cópia e a fusão.
 - `npm run teste:navegador` abre o caderno no Chromium (precisa do Playwright) e confere a migração a partir do localStorage, a gravação, a cópia entre dois aparelhos, o uso sem internet, a queda para o localStorage e a criação do concurso a partir do edital modelo.
+- `npm run teste:gravacao` mede quanto custa guardar uma mudança num diário de 20 mil tentativas, pela página atual e pela tela nova.
 - `npm run teste:volume` mede o recálculo completo com 20 mil tentativas e 3 mil sessões no Chromium com a CPU limitada a 4x, para imitar um celular intermediário. `npm run teste:volume-tela` compara a primeira tela com o cálculo completo, a frio. Os números e o que eles pedem da interface estão no fim do contrato de dados.
 
 O bloco entre os marcadores `LOGICA-INICIO` e `LOGICA-FIM` do `index.html` é a lógica de revisão da versão 1. Ela ainda é a que a página usa, e os testes a usam como referência para conferir que a migração preserva a situação de cada ponto.

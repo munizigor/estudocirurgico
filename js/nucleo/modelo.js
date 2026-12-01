@@ -86,7 +86,13 @@ const REGRAS = {
   simulados: (e) => (dataValida(e.data) ? null : "simulado sem data válida"),
 };
 
+// Confere uma entidade avulsa antes de guardá-la. Devolve o problema encontrado em texto, ou null.
 // Um registro apagado guarda só o id e as datas, e por isso não passa pelas regras de conteúdo.
+export function validarEntidade(colecao, e) {
+  if (!Object.hasOwn(REGRAS, colecao)) return `lista desconhecida (${colecao})`;
+  return problemaDaEntidade(colecao, e);
+}
+
 function problemaDaEntidade(colecao, e) {
   if (!e || typeof e !== "object") return "registro que não é um objeto";
   if (!texto(e.id)) return "registro sem id";

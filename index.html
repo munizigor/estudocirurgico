@@ -271,6 +271,8 @@ function resumo(registros,hoje){
       (r.mudanca?'<div>'+esc(r.mudanca)+'</div>':(cod!=="ac"?'<div class="apoio">Falta escrever o que você mudou no material.</div>':''))+
       '<div class="linha"><button type="button" data-editar="'+esc(r.id)+'">Editar</button><button type="button" class="perigo" data-apagar="'+esc(r.id)+'">Apagar</button></div></div>';
   }
+  /* O texto da cópia pode ter megabytes, então só é gerado quando a tela da cópia está aberta ou vai ser usada. */
+  function atualizarCopia(){$("exp").value=caderno.texto();}
   function desenhar(){
     var h=hojeISO(),res=resumo(estado.registros,h),ps=res.pontos,hj=paraHoje(ps,h);
     $("conta-hoje").textContent=hj.length?"("+hj.length+")":"";
@@ -295,12 +297,13 @@ function resumo(registros,hoje){
     $("lista-pontos-sit").innerHTML=comPend.length?comPend.map(function(p){
       return '<div class="cartao"><div class="topo"><b>'+esc(p.nome)+'</b><span class="pill '+p.sit+'">'+SITS[p.sit]+'</span></div><div class="apoio">Você fez '+p.seq.length+(p.seq.length===1?' tentativa':' tentativas')+' neste ponto, e a próxima revisão é em '+br(p.proxima)+'.</div></div>';
     }).join(""):'<p class="vazio">Nenhum ponto está em aberto.</p>';
-    $("exp").value=caderno.texto();
+    if($("t-copia").classList.contains("on"))atualizarCopia();
   }
 
   function mostrar(t){
     var telas=["registrar","hoje","diario","leitura","copia","ajuda"];if(telas.indexOf(t)<0)t="registrar";
     telas.forEach(function(x){$("t-"+x).classList.toggle("on",x===t);});
+    if(t==="copia"&&caderno)atualizarCopia();
     document.querySelectorAll("nav a").forEach(function(a){if(a.dataset.t===t)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
   }
   function rota(){mostrar((location.hash||"#registrar").slice(1));}
@@ -320,6 +323,7 @@ function resumo(registros,hoje){
     grupo("g-certeza","certeza",[["certeza","Certeza"],["duvida","Dúvida"]]);
     grupo("g-causa","causa",CAUSAS);
     carregar(await abrirCaderno());limparForm();desenhar();rota();
+    caderno.aoMudar(function(){estado=caderno.estadoAtual();desenhar();});
     if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
     window.addEventListener("hashchange",rota);
     $("form").addEventListener("change",atualizarLeitura);
@@ -346,7 +350,7 @@ function resumo(registros,hoje){
     });
     $("apagar-exemplo").addEventListener("click",function(){estado.registros=estado.registros.filter(function(r){return !r.exemplo;});estado.exemplo=false;salvar();limparForm();desenhar();});
     $("copiar").addEventListener("click",function(){
-      var t=$("exp");t.focus();t.select();
+      atualizarCopia();var t=$("exp");t.focus();t.select();
       var ok=function(){$("msg-exp").textContent="O texto foi copiado. Cole num lugar seguro, como uma nota ou um e-mail para você mesmo.";marcarCopia();};
       var falha=function(){$("msg-exp").textContent="Não consegui copiar sozinho, mas o texto está selecionado. Copie pelo menu do aparelho.";};
       try{navigator.clipboard.writeText(t.value).then(ok,falha);}catch(e){falha();}
@@ -355,7 +359,7 @@ function resumo(registros,hoje){
     if(!dentroDeQuadro){
       $("baixar").classList.remove("oculto");
       $("baixar").addEventListener("click",function(){
-        var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([$("exp").value],{type:"application/json"}));
+        atualizarCopia();var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([$("exp").value],{type:"application/json"}));
         a.download="questao-resolvida-"+hojeISO()+".json";document.body.appendChild(a);a.click();a.remove();
         $("msg-exp").textContent="O arquivo foi baixado.";marcarCopia();
       });

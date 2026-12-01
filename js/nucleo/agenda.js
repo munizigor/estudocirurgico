@@ -175,5 +175,5 @@ export function calcularPontos(diario, hoje, parametros = PARAMETROS) {
     if (inicio[k] === inicio[k + 1]) continue;
     saida.push(publico(calcularPontoNasColunas(pontos[k], C, inicio[k], inicio[k + 1], hoje, parametros), { anotacoes: true }));
   }
-  return saida;
+  return saida.sort((x, y) => (x.pontoId < y.pontoId ? -1 : x.pontoId > y.pontoId ? 1 : 0));
 }

@@ -505,3 +505,86 @@ describe("Cálculo por demanda", () => {
     assert.deepEqual(Object.keys(lazy), Object.keys(completo));
   });
 });
+
+describe("Ponte no lugar e validações avulsas", () => {
+  const reg = (id, n, ponto, extra = {}) => ({ id, criado: 1000 + n, data: dia(n), questao: "Q" + id, ponto, marquei: "Certo", gabarito: "Errado", certeza: "certeza", causa: "Esqueci", mudanca: "x", ...extra });
+
+  it("aplicarRegistros dá o mesmo diário que diarioDosRegistros e avisa exatamente o que mudou", async () => {
+    const { aplicarRegistros, diarioDosRegistros } = await import("../js/nucleo/index.js");
+    const um = diarioDosRegistros([reg("a", 0, "Ponto A"), reg("b", 2, "Ponto B"), reg("ex", 3, "Exemplo", { exemplo: true })], diarioVazio(), 9000);
+    const novos = [reg("a", 0, "Ponto A", { mudanca: "editada" }), reg("c", 5, "Ponto C"), reg("ex", 3, "Exemplo", { exemplo: true })]; // b sumiu, a mudou, c é nova
+    const esperado = diarioDosRegistros(novos, um, 12000);
+    const noLugar = structuredClone(um);
+    const tocados = [];
+    const removidos = [];
+    aplicarRegistros(novos, noLugar, 12000, (c, e) => tocados.push(c + ":" + e.id), (c, id) => removidos.push(c + ":" + id));
+    assert.deepEqual(noLugar, esperado);
+    assert.deepEqual(tocados.sort(), ["pontos:" + esperado.pontos.find((p) => p.nome === "Ponto C").id, "tentativas:a", "tentativas:b", "tentativas:c"].sort());
+    assert.deepEqual(removidos, []);
+    // Sem nada que mudar, nada é avisado.
+    const quieto = [];
+    aplicarRegistros(registrosDoDiarioPara(noLugar), noLugar, 99999, (c, e) => quieto.push(c + ":" + e.id), (c, id) => quieto.push("r" + c + ":" + id));
+    assert.deepEqual(quieto, []);
+  });
+
+  it("apagar o exemplo avisa as remoções de vez, sem lápides", async () => {
+    const { aplicarRegistros, diarioDosRegistros } = await import("../js/nucleo/index.js");
+    const d = diarioDosRegistros([reg("ex1", 0, "Exemplo", { exemplo: true }), reg("ex2", 2, "Exemplo", { exemplo: true })], diarioVazio(), 9000);
+    const removidos = [];
+    const tocados = [];
+    aplicarRegistros([], d, 12000, (c, e) => tocados.push(c + ":" + e.id), (c, id) => removidos.push(c + ":" + id));
+    assert.deepEqual(tocados, []);
+    assert.deepEqual(removidos.filter((x) => x.startsWith("tentativas")).sort(), ["tentativas:ex1", "tentativas:ex2"]);
+    assert.ok(removidos.some((x) => x.startsWith("pontos:")) && removidos.some((x) => x.startsWith("concursos:")));
+    for (const c of ["concursos", "disciplinas", "assuntos", "pontos", "tentativas"]) assert.deepEqual(d[c], [], c);
+  });
+
+  it("validarEntidade confere uma entidade avulsa", async () => {
+    const { validarEntidade } = await import("../js/nucleo/index.js");
+    assert.equal(validarEntidade("pontos", base({ id: "p", assuntoId: "a", nome: "x" })), null);
+    assert.match(validarEntidade("pontos", base({ id: "p", nome: "x" })), /ponto sem assunto/);
+    assert.match(validarEntidade("tentativas", base({ id: "t", data: "2026-02-30", pontoId: "p", certeza: "certeza", marquei: "A", gabarito: "A" })), /data válida/);
+    assert.match(validarEntidade("sessoes", base({ id: "s", data: dia(0), disciplinaId: "d", total: 5, acertosCerteza: 6 })), /fora do total/);
+    assert.equal(validarEntidade("pontos", { id: "p", criadoEm: 1, atualizadoEm: 2, apagadoEm: 3 }), null, "a lápide só pede id e datas");
+    assert.match(validarEntidade("outra", base({ id: "x" })), /lista desconhecida/);
+  });
+
+  it("validarModelo aceita o edital da PMDF e recusa os defeitos mais comuns", async () => {
+    const { validarModelo } = await import("../js/nucleo/index.js");
+    const modelo = JSON.parse(readFileSync(new URL("../editais/pmdf-cfp-2023.json", import.meta.url), "utf8"));
+    assert.deepEqual(validarModelo(modelo), []);
+    const mexe = (f) => { const m = structuredClone(modelo); f(m); return validarModelo(m); };
+    assert.match(mexe((m) => { m.formato = 2; })[0], /formato/);
+    assert.match(mexe((m) => { m.tipoQuestao = "x"; })[0], /tipo de questão/);
+    assert.match(mexe((m) => { m.disciplinas[0].peso = 0; })[0], /questões ou peso/);
+    assert.match(mexe((m) => { m.disciplinas[1].nome = m.disciplinas[0].nome; })[0], /repetida/);
+    assert.match(mexe((m) => { m.disciplinas[0].assuntos[1].item = m.disciplinas[0].assuntos[0].item; })[0], /item repetido/);
+    assert.match(mexe((m) => { m.disciplinas = []; })[0], /sem disciplinas/);
+    assert.match(validarModelo(null)[0], /não é um objeto/);
+    assert.throws(() => criarConcursoDoModelo(diarioVazio(), { ...modelo, disciplinas: [] }, { agora: 1 }), /não passou na validação/);
+  });
+
+  it("a ordem das listas não depende da ordem em que as entidades estão guardadas", async () => {
+    const m = new Montador();
+    for (let i = 0; i < 12; i++) m.ponto("p" + String(i).padStart(2, "0")).tentativa("p" + String(i).padStart(2, "0"), i % 5, "ed", { mudanca: "x" });
+    const normal = m.diario;
+    const embaralhado = structuredClone(normal);
+    embaralhado.tentativas.reverse();
+    embaralhado.pontos.reverse();
+    const a = calcularTudo(normal, dia(30), CONCURSO);
+    const b = calcularTudo(embaralhado, dia(30), CONCURSO);
+    assert.deepEqual(a.pontos.map((p) => p.pontoId), b.pontos.map((p) => p.pontoId));
+    assert.deepEqual(a.pontos.map((p) => p.pontoId), [...a.pontos.map((p) => p.pontoId)].sort());
+    assert.deepEqual(a.hoje, b.hoje);
+    assert.deepEqual(calcularPontos(normal, dia(30)).map((p) => p.pontoId), calcularPontos(embaralhado, dia(30)).map((p) => p.pontoId));
+    const solto = migrarV1({ v: 1, registros: ["Zebra", "abelha", "Cachorro"].map((n, i) => ({ id: "r" + i, criado: i, data: dia(0), questao: "", ponto: n, marquei: "A", gabarito: "B", certeza: "certeza", causa: "Esqueci", mudanca: "x" })) });
+    assert.deepEqual(pontosAClassificar(solto).map((x) => x.nome), ["abelha", "Cachorro", "Zebra"]);
+  });
+});
+
+function registrosDoDiarioPara(d) {
+  return d.tentativas.filter((t) => !t.apagadoEm).map((t) => {
+    const ponto = d.pontos.find((p) => p.id === t.pontoId);
+    return { id: t.id, criado: t.criadoEm, data: t.data, questao: t.referencia, ponto: ponto.nome, marquei: t.marquei, gabarito: t.gabarito, certeza: t.certeza, causa: t.causa, mudanca: t.mudanca, ...(t.exemplo ? { exemplo: true } : {}) };
+  });
+}

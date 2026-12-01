@@ -13,6 +13,7 @@ const ARQUIVOS = [
   "editais/indice.json",
   "editais/pmdf-cfp-2023.json",
   "js/armazenamento/banco.js",
+  "js/armazenamento/calculo.worker.js",
   "js/armazenamento/caderno.js",
   "js/armazenamento/index.js",
   "js/nucleo/agenda.js",

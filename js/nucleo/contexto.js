@@ -80,6 +80,9 @@ export function criarContexto(diario, hoje, { concursoId = null, parametros = PA
     }
   }
 
+  // A ordem dos pontos não depende de como estão guardados: é pelo id.
+  pontos.sort((x, y) => (x.pontoId < y.pontoId ? -1 : x.pontoId > y.pontoId ? 1 : 0));
+
   const sessoes = [];
   for (const s of diario.sessoes) {
     if (!vivo(s) || !disciplinas.has(s.disciplinaId)) continue;

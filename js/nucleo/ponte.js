@@ -34,22 +34,33 @@ const porCriacao = (a, b) => a.criadoEm - b.criadoEm || (a.id < b.id ? -1 : a.id
 // Só mexe no que mudou: o registro igual ao que já estava guardado mantém o seu atualizadoEm.
 export function diarioDosRegistros(registros, anterior, agora) {
   const d = structuredClone(anterior);
-  const visiveis = new Set(registrosDoDiario(anterior).map((r) => r.id));
+  aplicarRegistros(registros, d, agora, () => {}, () => {});
+  return d;
+}
+
+// A mesma conta, mas altera o diário recebido no lugar, sem clonar. Para cada entidade nova ou mudada chama tocar(colecao, entidade),
+// e para cada entidade que sumiu de vez chama remover(colecao, id). Assim quem guarda no banco regrava só o que mudou.
+export function aplicarRegistros(registros, d, agora, tocar, remover) {
+  const visiveis = new Set(registrosDoDiario(d).map((r) => r.id));
   const naPagina = new Set(registros.map((r) => r.id));
   const soExemplo = registros.length > 0 && registros.every((r) => r.exemplo);
+  const haExemploNaPagina = registros.some((r) => r.exemplo);
 
-  const pontosPorId = new Map(d.pontos.map((p) => [p.id, p]));
+  const pontosPorId = new Map();
+  for (const p of d.pontos) pontosPorId.set(p.id, p);
   const pontosPorNome = new Map();
   for (const p of d.pontos.filter((x) => vivo(x) && !x.fundidoEm).sort(porCriacao)) {
     const k = normalizarNome(p.nome);
     if (!pontosPorNome.has(k)) pontosPorNome.set(k, p);
   }
-  const tentativasPorId = new Map(d.tentativas.map((t) => [t.id, t]));
+  const tentativasPorId = new Map();
+  for (const t of d.tentativas) tentativasPorId.set(t.id, t);
 
   const garantir = (colecao, id, campos) => {
-    const existente = d[colecao].find((e) => e.id === id);
-    if (existente) return;
-    d[colecao].push({ id, criadoEm: 0, atualizadoEm: 0, apagadoEm: null, ...campos });
+    if (d[colecao].some((e) => e.id === id)) return;
+    const nova = { id, criadoEm: 0, atualizadoEm: 0, apagadoEm: null, ...campos };
+    d[colecao].push(nova);
+    tocar(colecao, nova);
   };
   const garantirTrio = () => {
     garantir("concursos", ID_CONCURSO_V1, {
@@ -59,6 +70,7 @@ export function diarioDosRegistros(registros, anterior, agora) {
     garantir("disciplinas", ID_DISCIPLINA_A_CLASSIFICAR, { concursoId: ID_CONCURSO_V1, nome: "A classificar", questoesNaProva: null, peso: null, provisorio: true });
     garantir("assuntos", ID_ASSUNTO_A_CLASSIFICAR, { disciplinaId: ID_DISCIPLINA_A_CLASSIFICAR, nome: "A classificar", ordem: 0, provisorio: true });
   };
+  const CHAVES = ["data", "referencia", "pontoId", "marquei", "gabarito", "certeza", "causa", "mudanca"];
 
   for (const r of registros) {
     const chave = normalizarNome(r.ponto);
@@ -70,6 +82,7 @@ export function diarioDosRegistros(registros, anterior, agora) {
       if (pontosPorId.has(id)) id += "-" + agora.toString(36);
       ponto = { id, criadoEm: Number(r.criado) || agora, atualizadoEm: agora, apagadoEm: null, assuntoId: ID_ASSUNTO_A_CLASSIFICAR, nome: String(r.ponto).trim(), teoriaRevistaEm: null };
       d.pontos.push(ponto);
+      tocar("pontos", ponto);
       pontosPorId.set(id, ponto);
       pontosPorNome.set(chave, ponto);
     }
@@ -89,48 +102,83 @@ export function diarioDosRegistros(registros, anterior, agora) {
       if (existente) d.tentativas[d.tentativas.indexOf(existente)] = t;
       else d.tentativas.push(t);
       tentativasPorId.set(t.id, t);
+      tocar("tentativas", t);
       continue;
     }
     // Compara com o ponto de destino da fusão, para a tentativa de um ponto fundido não parecer editada.
     const atual = resolverPonto(pontosPorId, existente.pontoId);
-    const mudou = Object.keys(campos).some((k) => (k === "pontoId" ? (atual ? atual.id : existente.pontoId) : existente[k]) !== campos[k])
-      || (existente.exemplo === true) !== (r.exemplo === true);
+    let mudou = (existente.exemplo === true) !== (r.exemplo === true);
+    for (let i = 0; !mudou && i < CHAVES.length; i++) {
+      const k = CHAVES[i];
+      if ((k === "pontoId" ? (atual ? atual.id : existente.pontoId) : existente[k]) !== campos[k]) mudou = true;
+    }
     if (mudou) {
       Object.assign(existente, campos, { atualizadoEm: agora });
       if (r.exemplo) existente.exemplo = true;
       else delete existente.exemplo;
+      tocar("tentativas", existente);
     }
   }
 
   // O que sumiu da página foi apagado. O exemplo nunca foi do aluno e some de vez, sem deixar marca de exclusão.
-  d.tentativas = d.tentativas.flatMap((t) => {
-    if (!vivo(t) || !visiveis.has(t.id) || naPagina.has(t.id)) return [t];
-    return t.exemplo ? [] : [apagarEntidade(t, agora)];
-  });
+  let removeuAlguma = false;
+  const restantes = [];
+  for (const t of d.tentativas) {
+    if (!vivo(t) || !visiveis.has(t.id) || naPagina.has(t.id)) {
+      restantes.push(t);
+      continue;
+    }
+    removeuAlguma = true;
+    if (t.exemplo) remover("tentativas", t.id);
+    else {
+      const lapide = apagarEntidade(t, agora);
+      restantes.push(lapide);
+      tocar("tentativas", lapide);
+    }
+  }
+  if (removeuAlguma) d.tentativas = restantes;
 
   // Sem nenhum registro de exemplo na página, nada de exemplo sobra: some de vez, sem marca de exclusão.
-  if (!registros.some((r) => r.exemplo)) {
-    for (const c of Object.keys(d)) if (Array.isArray(d[c])) d[c] = d[c].filter((e) => !e.exemplo);
+  if (!haExemploNaPagina) {
+    for (const c of Object.keys(d)) {
+      if (!Array.isArray(d[c]) || !d[c].some((e) => e.exemplo)) continue;
+      d[c] = d[c].filter((e) => {
+        if (!e.exemplo) return true;
+        remover(c, e.id);
+        return false;
+      });
+    }
   }
 
   // O ponto é de exemplo quando todas as suas tentativas são de exemplo. O ponto de exemplo sem tentativa some.
-  const vivas = new Map();
-  for (const t of d.tentativas) {
-    if (!vivo(t)) continue;
-    const item = vivas.get(t.pontoId) || { total: 0, exemplos: 0 };
-    item.total++;
-    if (t.exemplo) item.exemplos++;
-    vivas.set(t.pontoId, item);
-  }
-  d.pontos = d.pontos.filter((p) => !(p.exemplo && !vivas.has(p.id)));
-  for (const p of d.pontos) {
-    if (!vivo(p)) continue;
-    const item = vivas.get(p.id);
-    const deveSer = !!item && item.exemplos === item.total;
-    if ((p.exemplo === true) !== deveSer && item) {
-      if (deveSer) p.exemplo = true;
-      else delete p.exemplo;
-      p.atualizadoEm = agora;
+  // Sem nenhum dado de exemplo no diário nem na página, não há o que conferir.
+  const haExemploNoDiario = haExemploNaPagina || d.pontos.some((p) => p.exemplo) || d.tentativas.some((t) => t.exemplo);
+  if (haExemploNoDiario) {
+    const vivas = new Map();
+    for (const t of d.tentativas) {
+      if (!vivo(t)) continue;
+      const item = vivas.get(t.pontoId) || { total: 0, exemplos: 0 };
+      item.total++;
+      if (t.exemplo) item.exemplos++;
+      vivas.set(t.pontoId, item);
+    }
+    d.pontos = d.pontos.filter((p) => {
+      if (p.exemplo && !vivas.has(p.id)) {
+        remover("pontos", p.id);
+        return false;
+      }
+      return true;
+    });
+    for (const p of d.pontos) {
+      if (!vivo(p)) continue;
+      const item = vivas.get(p.id);
+      const deveSer = !!item && item.exemplos === item.total;
+      if ((p.exemplo === true) !== deveSer && item) {
+        if (deveSer) p.exemplo = true;
+        else delete p.exemplo;
+        p.atualizadoEm = agora;
+        tocar("pontos", p);
+      }
     }
   }
 
@@ -142,8 +190,8 @@ export function diarioDosRegistros(registros, anterior, agora) {
         if (soExemplo) e.exemplo = true;
         else delete e.exemplo;
         e.atualizadoEm = agora;
+        tocar(c, e);
       }
     }
   }
-  return d;
 }
