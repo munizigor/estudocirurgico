@@ -2,7 +2,7 @@
 // Abre sozinho na primeira vez que o aluno chega à tela de hoje com a prova escolhida, e pode ser revisto pela tela Mais.
 
 const PASSOS = [
-  { alvo: "#tela h1", titulo: "Esta é a tela de todo dia", texto: "Ela mostra o que fazer hoje, nesta ordem: tratar os erros, voltar à teoria, revisar e só então fazer questões novas." },
+  { alvo: "#tela h1", titulo: "Esta é a tela de todo dia", texto: "Ela mostra o que fazer hoje, nesta ordem: tratar os erros, voltar à teoria e revisar. Depois, siga para as questões novas." },
   { alvo: "#s-tratar", titulo: "Tratar", texto: "Erro sem anotação aparece aqui. Escreva o que mudou no seu material para o ponto seguir para a revisão." },
   { alvo: "#s-revisar", titulo: "Revisar", texto: "Os pontos com revisão marcada para hoje. Use uma questão diferente sobre o mesmo ponto. A lista nunca passa do seu teto." },
   { alvo: "#s-testar", titulo: "Questões novas", texto: "Os assuntos do edital que você ainda não testou, começando pelos que mais pesam na prova." },

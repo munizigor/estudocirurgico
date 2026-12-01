@@ -3,6 +3,20 @@
 
 import { FAMILIAS, CAUSAS, prescricaoDaCausa } from "../nucleo/index.js";
 
+// Recursos que ficam desligados na versão mínima do caderno. O cálculo continua rodando por baixo, então ligar um deles
+// de volta é só trocar o valor aqui: o histórico do aluno já estará lá.
+export const RECURSOS = Object.freeze({
+  questoesNovas: false, // lista de assuntos nunca testados ou frios, na tela de hoje e nas ações da semana
+  retaFinal: false, // revisão geral antes da prova
+  simulado: false,
+  medicao: false,
+  maisNumeros: false, // números de apoio na tela da semana
+  formularioDeFoco: false, // escolha do foco da semana por lista (o cartão de ação continua)
+  sessoesESimulados: false, // aba de sessões e simulados em Pontos
+  edital: false, // edição de disciplinas e assuntos em Mais
+  assuntoObrigatorio: false, // sem assunto, o ponto novo vai para o assunto "Geral" da disciplina
+});
+
 export const $ = (seletor, raiz = document) => raiz.querySelector(seletor);
 export const $$ = (seletor, raiz = document) => [...raiz.querySelectorAll(seletor)];
 

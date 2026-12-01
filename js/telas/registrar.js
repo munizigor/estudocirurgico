@@ -4,7 +4,7 @@
 import {
   $, $$, esc, br, brCurta, plural, link, pill, novoId, grupoOps, valorDe, alternativas, mostrarErros,
   LEITURAS, SITUACOES, CAUSAS_POR_FAMILIA, fraseDaCausa, porcento,
-  camposDeAssunto, ligarAssunto, assuntoEscolhido, opcoesDeDisciplina, opcoesDeAssunto,
+  camposDeAssunto, ligarAssunto, assuntoEscolhido, opcoesDeDisciplina, opcoesDeAssunto, RECURSOS,
 } from "./base.js";
 
 const inteiro = (v) => (String(v).trim() === "" ? NaN : Number(v));
@@ -333,7 +333,7 @@ function blocoDeQuestao(i, app, { disciplinaId = "", assuntoId = "" } = {}) {
       <textarea id="q-texto-${i}" data-c="texto" class="enunciado" placeholder="Cole o enunciado, ou escreva banca, ano e número"></textarea></div>
     <div class="campo"><label for="q-ponto-${i}">Ponto do conteúdo</label>
       <input type="text" id="q-ponto-${i}" data-c="ponto" list="q-lista-${i}" placeholder="Ex.: penas vedadas na Constituição" autocomplete="off"><datalist id="q-lista-${i}"></datalist></div>
-    <div class="campo" data-c="caixa-assunto"><label for="q-ass-${i}">Assunto do ponto</label><select id="q-ass-${i}" data-c="ass">${opcoesDeAssunto(cat, disciplinaId, assuntoId, { opcional: false })}</select></div>
+    <div class="campo" data-c="caixa-assunto"><label for="q-ass-${i}">Assunto do ponto${RECURSOS.assuntoObrigatorio ? "" : " (opcional)"}</label><select id="q-ass-${i}" data-c="ass">${opcoesDeAssunto(cat, disciplinaId, assuntoId, { opcional: !RECURSOS.assuntoObrigatorio })}</select></div>
     <div class="campo oculto" data-c="caixa-novo"><label for="q-novo-${i}">Nome do assunto novo</label><input type="text" id="q-novo-${i}" data-c="novo" autocomplete="off"></div>
     <fieldset><legend>Marquei</legend><div class="ops" id="q-marquei-${i}">${grupoOps("marquei-" + i, alts)}</div></fieldset>
     <fieldset><legend>Certeza ou dúvida?</legend><div class="ops" id="q-certeza-${i}">${grupoOps("certeza-" + i, [["certeza", "Certeza"], ["duvida", "Dúvida"]])}</div></fieldset>
@@ -380,6 +380,16 @@ function atualizarBloco(app, bloco) {
   }
 }
 
+// O ponto sem assunto escolhido fica no assunto "Geral" da disciplina, criado na primeira vez que é preciso.
+async function assuntoGeral(app, disciplinaId) {
+  const existentes = app.cat.assuntosDe(disciplinaId);
+  const geral = existentes.find((a) => a.nome === "Geral");
+  if (geral) return geral.id;
+  const assunto = app.nucleo.novoAssunto({ disciplinaId, nome: "Geral", ordem: existentes.reduce((m, a) => Math.max(m, a.ordem || 0), 0) + 1 }, { id: novoId(), agora: Date.now() });
+  await app.caderno.registrar("assuntos", assunto);
+  return assunto.id;
+}
+
 function telaQuestoes(raiz, rota, app) {
   const cat = app.cat;
   const preferida = cat.disciplinas.some((x) => x.id === app.prefs.disciplina) ? app.prefs.disciplina : "";
@@ -392,7 +402,7 @@ function telaQuestoes(raiz, rota, app) {
       <div id="erros" aria-live="assertive"></div>
       <div class="linha"><button class="pri" type="submit" id="salvar">Salvar</button></div>
     </form>
-    <p class="linha"><a href="#simulado">Registrar simulado</a></p>`;
+    ${RECURSOS.simulado ? `<p class="linha"><a href="#simulado">Registrar simulado</a></p>` : ""}`;
   const blocos = $("#blocos", raiz);
 
   const numerar = () => {
@@ -433,7 +443,7 @@ function telaQuestoes(raiz, rota, app) {
   blocos.addEventListener("change", (ev) => {
     const bloco = ev.target.closest(".questao");
     if (!bloco) return;
-    if (ev.target.dataset.c === "disc") noBloco(bloco, "ass").innerHTML = opcoesDeAssunto(cat, ev.target.value, "", { opcional: false });
+    if (ev.target.dataset.c === "disc") noBloco(bloco, "ass").innerHTML = opcoesDeAssunto(cat, ev.target.value, "", { opcional: !RECURSOS.assuntoObrigatorio });
     atualizarBloco(app, bloco);
     if (ev.target.dataset.c === "ass" && ev.target.value === "__novo") noBloco(bloco, "novo").focus();
   });
@@ -463,7 +473,7 @@ function telaQuestoes(raiz, rota, app) {
       if (nome && !achado) {
         const ass = noBloco(bloco, "ass").value;
         if (!noBloco(bloco, "disc").value) msgs.push("Escolha a disciplina.");
-        else if (!ass || (ass === "__novo" && !noBloco(bloco, "novo").value.trim())) msgs.push("Escolha o assunto do ponto.");
+        else if ((RECURSOS.assuntoObrigatorio && !ass) || (ass === "__novo" && !noBloco(bloco, "novo").value.trim())) msgs.push("Escolha o assunto do ponto.");
       }
       noBloco(bloco, "erros").innerHTML = [...new Set(msgs)].map((m) => `<p class="erro">${esc(m)}</p>`).join("");
       if (msgs.length && !primeiroComErro) primeiroComErro = bloco;
@@ -482,7 +492,7 @@ function telaQuestoes(raiz, rota, app) {
         let ponto = app.nucleo.acharPontoPorNome(app.caderno.diario, nome);
         if (!ponto) {
           const disciplinaId = noBloco(bloco, "disc").value;
-          let assuntoId = noBloco(bloco, "ass").value;
+          let assuntoId = noBloco(bloco, "ass").value || (await assuntoGeral(app, disciplinaId));
           if (assuntoId === "__novo") {
             const nomeAss = noBloco(bloco, "novo").value.trim();
             const existentes = app.cat.assuntosDe(disciplinaId);

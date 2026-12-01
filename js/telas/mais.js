@@ -1,6 +1,6 @@
 // Tela "Mais": prova e rotina, edital, cópia entre aparelhos, estado do armazenamento e ajuda.
 
-import { $, esc, plural, novoId, hojeISO, mostrarErros } from "./base.js";
+import { $, esc, plural, novoId, hojeISO, mostrarErros, RECURSOS } from "./base.js";
 
 const TIPOS = [["certoErrado", "Certo ou errado"], ["multipla5", "Múltipla escolha com cinco alternativas"], ["multipla4", "Múltipla escolha com quatro alternativas"]];
 const ARMAZENAMENTO = {
@@ -22,9 +22,9 @@ function telaMenu(raiz, rota, app) {
     <nav class="menu" aria-label="Ajustes">
       <a href="#mais/copia"><b>Cópia entre aparelhos</b></a>
       <a href="#mais/concurso"><b>Prova e rotina</b></a>
-      <a href="#mais/edital"><b>Edital</b></a>
+      ${RECURSOS.edital ? `<a href="#mais/edital"><b>Edital</b></a>` : ""}
       ${aClassificar ? `<a href="#classificar"><b>Classificar pontos antigos (${aClassificar})</b></a>` : ""}
-      <a href="#retafinal"><b>Revisão geral</b></a>
+      ${RECURSOS.retaFinal ? `<a href="#retafinal"><b>Revisão geral</b></a>` : ""}
       <a href="#hoje" id="ver-tour"><b>Ver o tour</b></a>
       <a href="#mais/ajuda"><b>Como usar</b></a>
     </nav>

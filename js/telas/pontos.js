@@ -2,11 +2,11 @@
 // (renomear, mover de assunto e juntar dois pontos). Também lista as sessões e os simulados, para corrigir ou apagar.
 
 import {
-  $, esc, br, brCurta, plural, link, pill, LEITURAS, SITUACOES, fraseDaCausa, mostrarErros,
+  RECURSOS, $, esc, br, brCurta, plural, link, pill, LEITURAS, SITUACOES, fraseDaCausa, mostrarErros,
   camposDeAssunto, ligarAssunto, assuntoEscolhido,
 } from "./base.js";
 
-const abas = (atual) => `<nav class="abas" aria-label="Partes do diário"><a href="#pontos"${atual === "pontos" ? ' aria-current="page"' : ""}>Pontos</a><a href="#pontos/sessoes"${atual === "sessoes" ? ' aria-current="page"' : ""}>Sessões e simulados</a></nav>`;
+const abas = (atual) => (!RECURSOS.sessoesESimulados ? "" : `<nav class="abas" aria-label="Partes do diário"><a href="#pontos"${atual === "pontos" ? ' aria-current="page"' : ""}>Pontos</a><a href="#pontos/sessoes"${atual === "sessoes" ? ' aria-current="page"' : ""}>Sessões e simulados</a></nav>`);
 const sem = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
 // Botão que pede um segundo toque antes de apagar.

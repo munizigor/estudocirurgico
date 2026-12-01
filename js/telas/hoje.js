@@ -1,7 +1,7 @@
 // Tela do dia: o que fazer hoje, em listas separadas e na ordem do método.
 // Primeiro o que falta tratar, depois a teoria, depois a revisão com questão (com teto) e só então as questões novas.
 
-import { $, esc, brCurta, plural, link, pill, SITUACOES } from "./base.js";
+import { $, esc, brCurta, plural, link, pill, SITUACOES, RECURSOS } from "./base.js";
 
 const iPhone = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 const naTelaInicial = () => navigator.standalone === true || (globalThis.matchMedia && matchMedia("(display-mode: standalone)").matches);
@@ -78,7 +78,7 @@ function desenharHoje(raiz, app) {
     partes.push(`<p class="aviso bom" id="decisao">Foco da semana: ${esc(cat.nomeDoAssunto(app.decisao.assuntoId))}.</p>`);
   }
 
-  if (h.retaFinal.ativa) {
+  if (RECURSOS.retaFinal && h.retaFinal.ativa) {
     partes.push(`<section class="bloco" id="s-reta"><h2>Revisão geral antes da prova (${h.retaFinal.itens.length})</h2>
       <div class="linha"><a class="botao" href="#retafinal">Abrir</a></div></section>`);
   }
@@ -110,12 +110,13 @@ function desenharHoje(raiz, app) {
       : `<p class="vazio">${r.foraDoTeto ? "Teto de hoje cumprido." : "Nenhuma revisão para hoje."}</p>`}
   </section>`);
 
-  const t = h.testar.itens;
+  const t = RECURSOS.questoesNovas ? h.testar.itens : [];
   const itemDeTeste = (x) => `<article class="cartao">
     ${materia(app, x.disciplinaId)}
     <div class="topo"><b>${esc(cat.nomeDoAssunto(x.assuntoId))}</b>${pill("neutra", x.tipo === "nunca" ? "Nunca testado" : "Frio")}</div>
     <div class="linha"><a class="botao" href="#registrar?d=${encodeURIComponent(x.disciplinaId)}&a=${encodeURIComponent(x.assuntoId)}">Registrar questões</a></div></article>`;
-  partes.push(`<section class="bloco" id="s-testar"><h2>Questões novas</h2>
+  if (!RECURSOS.questoesNovas) partes.push(`<div class="linha"><a class="botao pri" href="#registrar">Registrar questões</a></div>`);
+  else partes.push(`<section class="bloco" id="s-testar"><h2>Questões novas</h2>
     ${t.length ? `${t.slice(0, 3).map(itemDeTeste).join("")}
       ${t.length > 3 ? `<details><summary>Ver mais assuntos</summary><div class="pilha">${t.slice(3, 40).map(itemDeTeste).join("")}</div></details>` : ""}`
       : `<p class="vazio">Todos os assuntos têm questão recente.</p>`}

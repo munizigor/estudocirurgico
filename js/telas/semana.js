@@ -1,7 +1,7 @@
 // Leitura da semana: os três números do curso com a semana anterior ao lado, as recomendações em texto e a decisão.
 // Os números, as ressalvas e as recomendações vêm do núcleo. O cálculo roda em segundo plano, para a tela não congelar.
 
-import { $, esc, br, brCurta, plural, num, pill, porcento, textoDoTratamento, NOMES_DAS_FAMILIAS } from "./base.js";
+import { $, esc, br, brCurta, plural, num, pill, porcento, textoDoTratamento, NOMES_DAS_FAMILIAS, RECURSOS } from "./base.js";
 
 // As ressalvas do cálculo viram etiquetas: amostra pequena não permite conclusão, e sessão a detalhar deixa o número incompleto.
 const nota = (p) => {
@@ -87,7 +87,7 @@ function barras(linhas) {
 function desenharLeitura(raiz, app, ind, leitura) {
   const cat = app.cat;
   const s = ind.semana;
-  const recs = leitura.recomendacoes;
+  const recs = leitura.recomendacoes.filter((r) => RECURSOS.questoesNovas || r.tipo !== "assuntos-nunca-testados");
   const sugerido = (recs.find((r) => r.tipo === "assunto-com-mais-pendencias") || { itens: {} }).itens.assuntoId || "";
   const pendentes = ind.pendenciasPonderadas.assuntos.filter((a) => cat.assunto(a.assuntoId) && !cat.assunto(a.assuntoId).provisorio).slice(0, 8);
   const escolhido = app.decisao && app.decisao.semana === s.inicio ? app.decisao.assuntoId : sugerido;
@@ -115,7 +115,7 @@ function desenharLeitura(raiz, app, ind, leitura) {
       ${recs.length ? `<div id="recomendacoes" class="acoes">${recs.map((r) => cartaoDaRecomendacao(r, cat, app, s.inicio)).join("")}</div>` : `<p class="vazio" id="recomendacoes">Ainda sem registros suficientes.</p>`}
     </section>
 
-    <section class="bloco"><h2>Foco da próxima semana</h2>
+    ${!RECURSOS.formularioDeFoco ? "" : `<section class="bloco"><h2>Foco da próxima semana</h2>
       <form id="form-decisao" class="pilha" novalidate>
         <div class="campo"><label for="f-decisao">Assunto que recebe mais tempo</label><select id="f-decisao">
           <option value="">Escolha o assunto</option>
@@ -124,9 +124,9 @@ function desenharLeitura(raiz, app, ind, leitura) {
         </select></div>
         <div class="linha"><button type="submit" class="pri" id="salvar-decisao">Guardar</button><span id="msg-decisao" aria-live="polite">${app.decisao && app.decisao.semana === s.inicio ? `Guardado em ${brCurta(app.decisao.em)}.` : ""}</span></div>
       </form>
-    </section>
+    </section>`}
 
-    <section class="bloco" id="s-medicao"><h2>Medição</h2>
+    ${!RECURSOS.medicao ? "" : `<section class="bloco" id="s-medicao"><h2>Medição</h2>
       ${med.comparavel ? `<div class="grade" id="medicoes">
           <div class="num"><span>Ponto de partida, ${br(med.primeira.data)}</span><b>${porcento(med.primeira.geral)}</b><span>${deQuantas(med.primeira.geral)}</span></div>
           <div class="num"><span>Mais recente, ${br(med.maisRecente.data)}</span><b>${porcento(med.maisRecente.geral)}</b><span>${deQuantas(med.maisRecente.geral)}</span></div>
@@ -135,9 +135,9 @@ function desenharLeitura(raiz, app, ind, leitura) {
         : med.primeira ? `<div class="grade" id="medicoes"><div class="num"><span>Ponto de partida, ${br(med.primeira.data)}</span><b>${porcento(med.primeira.geral)}</b><span>${deQuantas(med.primeira.geral)}</span></div></div>`
           : `<p class="vazio">Sem ponto de partida ainda (30 questões do seu concurso).</p>`}
       <div class="linha"><a class="botao" href="#sessao?tipo=medicao">${med.primeira ? "Nova medição" : "Registrar ponto de partida"}</a></div>
-    </section>
+    </section>`}
 
-    <section class="bloco"><h2>Mais números</h2>
+    ${!RECURSOS.maisNumeros ? "" : `<section class="bloco"><h2>Mais números</h2>
       <details><summary>Volume e constância</summary><div class="pilha">
         <div class="grade">
           <div class="num"><b>${num(ind.questoesFeitas.semana.atual.total)}</b><span>questões nesta semana, e ${num(ind.questoesFeitas.semana.anterior.total)} na anterior.</span></div>
@@ -178,7 +178,7 @@ function desenharLeitura(raiz, app, ind, leitura) {
           : `<p class="vazio">Nenhum simulado registrado.</p>`}
         <div class="linha"><a class="botao" href="#simulado">Registrar simulado</a></div>
       </div></details>
-    </section>`;
+    </section>`}`;
 
   // O botão do cartão de foco guarda a decisão da semana sem passar pelo formulário.
   raiz.addEventListener("click", async (ev) => {
@@ -188,10 +188,11 @@ function desenharLeitura(raiz, app, ind, leitura) {
     await app.salvarDecisao({ semana: s.inicio, assuntoId, em: app.hoje });
     b.disabled = true;
     b.textContent = "No foco da semana";
-    $("#f-decisao", raiz).value = assuntoId;
-    $("#msg-decisao", raiz).textContent = "Guardado. O foco aparece na tela de hoje.";
+    if ($("#f-decisao", raiz)) $("#f-decisao", raiz).value = assuntoId;
+    if ($("#msg-decisao", raiz)) $("#msg-decisao", raiz).textContent = "Guardado. O foco aparece na tela de hoje.";
+    else app.dizer("Foco guardado. Ele aparece na tela de hoje.");
   });
-  $("#form-decisao", raiz).addEventListener("submit", async (ev) => {
+  if ($("#form-decisao", raiz)) $("#form-decisao", raiz).addEventListener("submit", async (ev) => {
     ev.preventDefault();
     const assuntoId = $("#f-decisao", raiz).value;
     if (!assuntoId) {
