@@ -525,6 +525,66 @@ async function registrarSessao(p, { total, acertos, data, disciplina = 1 }) {
     await ctx2.close();
   });
 
+  await caso("o caderno convida para a instalação: botão no Chrome, passo a passo no iPhone, e nada depois de instalado", async () => {
+    // Chrome: o pedido de instalação chega depois da abertura, e o convite aparece na hora.
+    const ctx = await navegador.newContext({ ...CELULAR, serviceWorkers: "block" });
+    const p = await novaPagina(ctx, base);
+    await escolherProva(p);
+    assert.equal(await p.locator("#aviso-instalar").count(), 0);
+    const oferecer = (resposta) => p.evaluate((r) => {
+      const ev = new Event("beforeinstallprompt", { cancelable: true });
+      ev.prompt = () => { window.__pediu = (window.__pediu || 0) + 1; return Promise.resolve(); };
+      ev.userChoice = Promise.resolve({ outcome: r });
+      window.dispatchEvent(ev);
+    }, resposta);
+    await oferecer("dismissed");
+    await p.waitForSelector("#aviso-instalar");
+    assert.match(await p.innerText("#aviso-instalar"), /Instale o caderno/);
+    // Recusado na janela do navegador, o convite sai da tela de hoje, e a instalação continua em Mais.
+    await p.click('#aviso-instalar [data-acao="instalar"]');
+    await p.waitForFunction(() => window.__pediu === 1 && !document.querySelector("#aviso-instalar"));
+    await oferecer("accepted");
+    await ir(p, "#hoje");
+    assert.equal(await p.locator("#aviso-instalar").count(), 0, "depois de recusar, o convite espera 30 dias");
+    await ir(p, "#mais");
+    await p.click("#instalar");
+    await p.waitForFunction(() => /Caderno instalado/.test(document.querySelector("#vivo").textContent));
+    await p.evaluate(() => window.dispatchEvent(new Event("appinstalled")));
+    await p.waitForFunction(() => /já está instalado/.test(document.querySelector("#s-instalar").innerText));
+    assert.deepEqual(p.erros, []);
+    await ctx.close();
+
+    // iPhone: sem botão, com o passo a passo. Com registros no Safari, o cartão manda guardar a cópia antes.
+    const ctx2 = await navegador.newContext({ ...devices["iPhone 13"], serviceWorkers: "block" });
+    const q = await novaPagina(ctx2, base);
+    await escolherProva(q);
+    assert.match(await q.innerText("#aviso-instalar"), /Adicionar à Tela de Início/);
+    assert.equal(await q.locator('#aviso-instalar a[href="#mais/copia"]').count(), 0);
+    await semear(q, [{ nome: "Ponto do Safari", tentativas: [{ dias: -2, l: "ad" }] }]);
+    assert.equal(await q.locator('#aviso-instalar a[href="#mais/copia"]').count(), 1);
+    await q.click('#aviso-instalar [data-acao="dispensar-dica"]');
+    await ir(q, "#mais");
+    await ir(q, "#hoje");
+    assert.equal(await q.locator("#aviso-instalar").count(), 0);
+    await ir(q, "#mais");
+    assert.match(await q.innerText("#s-instalar"), /Compartilhar/);
+    assert.deepEqual(q.erros, []);
+    await ctx2.close();
+
+    // Aberto pelo ícone, não há convite nem seção de instalar.
+    const ctx3 = await navegador.newContext({ ...CELULAR, serviceWorkers: "block" });
+    await ctx3.addInitScript(() => {
+      const original = window.matchMedia.bind(window);
+      window.matchMedia = (m) => (m === "(display-mode: standalone)" ? { matches: true, media: m, addEventListener() {}, removeEventListener() {} } : original(m));
+    });
+    const r = await novaPagina(ctx3, base);
+    await escolherProva(r);
+    assert.equal(await r.locator("#aviso-instalar").count(), 0);
+    await ir(r, "#mais");
+    assert.equal(await r.locator("#s-instalar").count(), 0);
+    await ctx3.close();
+  });
+
   await caso("no celular, os alvos de toque têm pelo menos 44 px, a tela não rola de lado e o foco vai para o título", async () => {
     const { ctx, p } = await abrirComProva(navegador, base);
     await semear(p, [{ nome: "Ponto de teste", tentativas: [{ dias: -2, l: "ec" }] }]);

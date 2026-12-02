@@ -3,8 +3,28 @@
 
 import { $, esc, brCurta, plural, link, pill, SITUACOES, RECURSOS } from "./base.js";
 
-const iPhone = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-const naTelaInicial = () => navigator.standalone === true || (globalThis.matchMedia && matchMedia("(display-mode: standalone)").matches);
+const DIA_MS = 86400000;
+
+// O convite para instalar o caderno. No Chrome e no Edge, o botão chama a instalação. No iPhone, o cartão mostra o
+// passo a passo do Safari e volta depois de sete dias, porque lá o diário pode ser apagado sem a instalação. Nos outros
+// casos, "Agora não" guarda o convite por 30 dias. Com o caderno instalado, ele não aparece.
+export function cartaoDeInstalar(app) {
+  if (app.abertoInstalado() || app.prefs.instalouEm) return "";
+  const d = app.caderno.diario;
+  const registrou = d.tentativas.some((t) => !t.apagadoEm && !t.exemplo) || d.sessoes.some((x) => !x.apagadoEm && !x.exemplo);
+  if (app.podeInstalarDireto()) {
+    if (app.prefs.instalarDispensado > Date.now() - 30 * DIA_MS) return "";
+    return `<div class="aviso" id="aviso-instalar"><p><b>Instale o caderno neste aparelho.</b> Ele ganha um ícone na tela inicial, abre sem a barra do navegador e o diário fica mais protegido.</p>
+      <div class="linha"><button type="button" class="pri" data-acao="instalar">Instalar</button><button type="button" data-acao="dispensar-instalar">Agora não</button></div></div>`;
+  }
+  if (app.ehIphone()) {
+    if (app.prefs.dicaTelaInicial > Date.now() - 7 * DIA_MS) return "";
+    return `<div class="aviso" id="aviso-instalar"><p><b>Adicione o caderno à Tela de Início.</b> Sem isso, o iPhone pode apagar o diário depois de sete dias sem uso. No Safari, toque em Compartilhar e depois em Adicionar à Tela de Início.</p>
+      ${registrou ? `<p>O caderno da Tela de Início não vê o que ficou aqui no Safari. Antes de adicionar, <a href="#mais/copia">guarde uma cópia</a>, e depois traga essa cópia no caderno novo.</p>` : ""}
+      <div class="linha"><button type="button" data-acao="dispensar-dica">Entendi</button></div></div>`;
+  }
+  return "";
+}
 
 // O convite para o lembrete do dia. Aparece com o caderno instalado, depois do primeiro registro do aluno,
 // enquanto ele não respondeu ao pedido de autorização e não tocou em "Agora não".
@@ -28,8 +48,9 @@ export function avisos(app) {
     saida.push(`<div class="aviso alerta" id="aviso-armazenamento"><p><b>Este navegador não deixou guardar o diário.</b> Ele vale só com esta página aberta.</p><p><a href="#mais/copia">Guardar cópia</a></p></div>`);
   } else if (app.semBanco) {
     saida.push(`<div class="aviso alerta" id="aviso-armazenamento"><p><b>Este navegador guarda só uma parte do diário.</b> Sessões, simulados e a prova escolhida se perdem ao fechar a página.</p></div>`);
-  } else if (c.armazenamento === "comum" && iPhone() && !naTelaInicial() && !(app.prefs.dicaTelaInicial > Date.now() - 7 * 86400000)) {
-    saida.push(`<div class="aviso" id="aviso-armazenamento"><p><b>Adicione o caderno à tela inicial.</b> O iPhone pode apagar o diário depois de sete dias sem uso. Toque em Compartilhar e em Adicionar à Tela de Início.</p><div class="linha"><button type="button" data-acao="dispensar-dica">Entendi</button></div></div>`);
+  } else {
+    const instalar = cartaoDeInstalar(app);
+    if (instalar) saida.push(instalar);
   }
   const lembrete = cartaoDoLembrete(app);
   if (lembrete) saida.push(lembrete);
@@ -169,9 +190,18 @@ function desenharHoje(raiz, app) {
       app.salvarPref("lembreteDispensado", true);
       app.dizer("Tudo bem. O lembrete fica em Mais, se mudar de ideia.");
       $("#aviso-lembrete", raiz).remove();
+    } else if (b.dataset.acao === "instalar") {
+      const r = await app.instalar();
+      if (r === "recusado") app.salvarPref("instalarDispensado", Date.now());
+      app.dizer(r === "instalado" ? "Caderno instalado. Abra pelo ícone na tela inicial." : "Tudo bem. A instalação fica em Mais.");
+      app.redesenhar();
+    } else if (b.dataset.acao === "dispensar-instalar") {
+      app.salvarPref("instalarDispensado", Date.now());
+      app.dizer("Tudo bem. A instalação fica em Mais.");
+      $("#aviso-instalar", raiz).remove();
     } else if (b.dataset.acao === "dispensar-dica") {
       app.salvarPref("dicaTelaInicial", Date.now());
-      $("#aviso-armazenamento", raiz).remove();
+      $("#aviso-instalar", raiz).remove();
     }
   });
 }

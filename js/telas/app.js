@@ -35,6 +35,15 @@ function lerPrefs() {
   }
 }
 
+// O Chrome e o Edge oferecem a instalação por um evento, que chega a qualquer momento depois da abertura.
+// Ele é guardado para o botão "Instalar" usar, e a tela de hoje ou a tela Mais se redesenham para mostrar o convite.
+let pedidoDeInstalar = null;
+window.addEventListener("beforeinstallprompt", (ev) => {
+  ev.preventDefault();
+  pedidoDeInstalar = ev;
+  if (app.caderno && ["hoje", "mais"].includes(telaAtual)) desenhar({ foco: false });
+});
+
 let memoCalc = null;
 let memoCat = null;
 let telaAtual = "";
@@ -108,6 +117,22 @@ export const app = {
     estado.ultimaCopia = new Date().toISOString();
     await app.caderno.gravar(estado);
     atualizarMoldura();
+  },
+  // Instalação. No iPhone não há botão: o caderno mostra o passo a passo do Safari.
+  ehIphone: () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1),
+  podeInstalarDireto: () => Boolean(pedidoDeInstalar),
+  // Devolve "instalado", "recusado" ou "indisponivel".
+  async instalar() {
+    if (!pedidoDeInstalar) return "indisponivel";
+    const pedido = pedidoDeInstalar;
+    pedidoDeInstalar = null;
+    try {
+      await pedido.prompt();
+      const escolha = await pedido.userChoice;
+      return escolha && escolha.outcome === "accepted" ? "instalado" : "recusado";
+    } catch (e) {
+      return "indisponivel";
+    }
   },
   // Lembrete do dia (e, no iPhone, o número no ícone, que lá depende da mesma autorização).
   abertoInstalado: () => abertoInstalado(),
@@ -327,7 +352,12 @@ async function abrir() {
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
   // Aberto como app instalado, o caderno anota isso no banco. É o sinal para o service worker cuidar do número no ícone.
   if (abertoInstalado()) app.caderno.guardarMeta("instalado", true).then(pedirDespertar).catch(() => {});
-  window.addEventListener("appinstalled", () => { app.caderno.guardarMeta("instalado", true).then(pedirDespertar).catch(() => {}); });
+  window.addEventListener("appinstalled", () => {
+    pedidoDeInstalar = null;
+    app.salvarPref("instalouEm", Date.now());
+    app.caderno.guardarMeta("instalado", true).then(pedirDespertar).catch(() => {});
+    if (["hoje", "mais"].includes(telaAtual)) desenhar({ foco: false });
+  });
   anotarAbertura();
 }
 

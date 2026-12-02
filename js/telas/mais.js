@@ -29,6 +29,7 @@ function telaMenu(raiz, rota, app) {
       <a href="#hoje" id="ver-tour"><b>Ver o tour</b></a>
       <a href="#mais/ajuda"><b>Como usar</b></a>
     </nav>
+    ${app.abertoInstalado() ? "" : `<section class="bloco" id="s-instalar"><h2>Instalar o caderno</h2>${blocoDeInstalar(app)}</section>`}
     <section class="bloco" id="s-lembrete"><h2>${app.temDespertar() ? "Lembrete do dia" : "Número no ícone"}</h2>${blocoDoLembrete(app)}</section>
     <section class="bloco"><h2>Armazenamento</h2>
       <div class="linha" id="estado-armazenamento">${app.semBanco && app.caderno.armazenamento !== "indisponivel" ? pill("acomp", "Guardado só em parte") : pill(...ARMAZENAMENTO[app.caderno.armazenamento])}<a href="#mais/copia">Guardar cópia</a></div>
@@ -37,6 +38,25 @@ function telaMenu(raiz, rota, app) {
 
   $("#ver-tour", raiz).addEventListener("click", () => app.salvarPref("tourVisto", false));
   ligarLembrete(raiz, app);
+  const instalar = $("#instalar", raiz);
+  if (instalar) instalar.addEventListener("click", async () => {
+    const r = await app.instalar();
+    app.dizer(r === "instalado" ? "Caderno instalado. Abra pelo ícone na tela inicial." : r === "recusado" ? "Instalação cancelada." : "O navegador não ofereceu a instalação agora.");
+    app.ir("#mais");
+  });
+}
+
+function blocoDeInstalar(app) {
+  if (app.prefs.instalouEm) return `<p>O caderno já está instalado neste aparelho. Abra pelo ícone na tela inicial.</p>`;
+  if (app.podeInstalarDireto()) {
+    return `<p>Com o caderno instalado, ele ganha um ícone na tela inicial, abre sem a barra do navegador, mostra no ícone os itens de hoje e o diário fica mais protegido.</p>
+      <div class="linha"><button type="button" class="pri" id="instalar">Instalar</button></div>`;
+  }
+  if (app.ehIphone()) {
+    return `<p>No Safari, toque em Compartilhar e depois em Adicionar à Tela de Início. Sem isso, o iPhone pode apagar o diário depois de sete dias sem uso.</p>
+      <p>O caderno da Tela de Início não vê o que ficou no Safari. Antes de adicionar, <a href="#mais/copia">guarde uma cópia</a>, e depois traga essa cópia no caderno novo.</p>`;
+  }
+  return `<p>Para instalar, use a opção Instalar app, ou Adicionar à tela inicial, no menu do navegador. Se ela não aparecer, o caderno talvez já esteja instalado, ou este navegador não oferece a instalação. O Chrome e o Edge oferecem.</p>`;
 }
 
 // O lembrete na tela Mais: um botão para pedir a autorização, ou um interruptor depois dela.

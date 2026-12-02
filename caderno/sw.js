@@ -5,13 +5,17 @@
 // sinal, e o aluno sem sinal (biblioteca, transporte) abre o que já tinha. Se a rede demora, vale a cópia.
 // Todo arquivo novo da pasta js, da pasta editais ou da marca precisa entrar na lista abaixo (há um teste que confere).
 
-const CACHE = "qr-caderno-v5";
+const CACHE = "qr-caderno-v6";
 const ESPERA_DA_REDE_MS = 3000;
 
 const ARQUIVOS = [
   "./",
   "index.html",
   "../assets/marca/icone.png",
+  "../assets/marca/icone-180.png",
+  "../assets/marca/icone-192.png",
+  "../assets/marca/icone-notificacao.png",
+  "manifest.webmanifest",
   "../editais/indice.json",
   "../editais/pmdf-cfp-2023.json",
   "../js/armazenamento/banco.js",
@@ -251,7 +255,7 @@ async function aoDespertar(agora = new Date()) {
   if (!texto) return null;
   try {
     await self.registration.showNotification("Caderno do Estudo Cirúrgico", {
-      body: texto, tag: ETIQUETA_DO_LEMBRETE, icon: "../assets/marca/icone.png", badge: "../assets/marca/icone.png", lang: "pt-BR",
+      body: texto, tag: ETIQUETA_DO_LEMBRETE, icon: "../assets/marca/icone-192.png", badge: "../assets/marca/icone-notificacao.png", lang: "pt-BR",
       data: { destino: "./#hoje" },
     });
   } catch (e) {
