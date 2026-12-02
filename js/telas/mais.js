@@ -29,12 +29,54 @@ function telaMenu(raiz, rota, app) {
       <a href="#hoje" id="ver-tour"><b>Ver o tour</b></a>
       <a href="#mais/ajuda"><b>Como usar</b></a>
     </nav>
+    <section class="bloco" id="s-lembrete"><h2>${app.temDespertar() ? "Lembrete do dia" : "Número no ícone"}</h2>${blocoDoLembrete(app)}</section>
     <section class="bloco"><h2>Armazenamento</h2>
       <div class="linha" id="estado-armazenamento">${app.semBanco && app.caderno.armazenamento !== "indisponivel" ? pill("acomp", "Guardado só em parte") : pill(...ARMAZENAMENTO[app.caderno.armazenamento])}<a href="#mais/copia">Guardar cópia</a></div>
       <p><a href="../">Página do curso</a></p>
     </section>`;
 
   $("#ver-tour", raiz).addEventListener("click", () => app.salvarPref("tourVisto", false));
+  ligarLembrete(raiz, app);
+}
+
+// O lembrete na tela Mais: um botão para pedir a autorização, ou um interruptor depois dela.
+function blocoDoLembrete(app) {
+  const permissao = app.permissaoDeNotificar();
+  if (!app.abertoInstalado() || permissao === "indisponivel") {
+    return `<p>Funciona com o caderno instalado como app, aberto pelo ícone na tela inicial.</p>`;
+  }
+  if (permissao === "denied") {
+    return `<p>As notificações do caderno estão bloqueadas. Para ativar, libere nas configurações do aparelho e volte aqui.</p>`;
+  }
+  if (permissao === "default") {
+    return `<p>${app.temDespertar() ? "O caderno avisa nos dias com revisão, no máximo uma vez por dia, entre 8h e 22h, e só se você ainda não o abriu naquele dia." : "O ícone mostra quantos itens há para hoje. Para isso, o aparelho pede a sua autorização de notificações."}</p>
+      <div class="linha"><button type="button" class="pri" id="ativar-lembrete">${app.temDespertar() ? "Ativar lembrete" : "Mostrar o número"}</button></div>`;
+  }
+  if (!app.temDespertar()) return `<p>O ícone mostra quantos itens há para hoje.</p>`;
+  return `<label class="caixa-marcar"><input type="checkbox" id="f-lembrete" disabled><span>Avisar nos dias com revisão, entre 8h e 22h, se eu ainda não tiver aberto o caderno.</span></label>
+    <p class="apoio">O horário exato é escolhido pelo navegador.</p>`;
+}
+
+function ligarLembrete(raiz, app) {
+  const botao = $("#ativar-lembrete", raiz);
+  if (botao) botao.addEventListener("click", async () => {
+    botao.disabled = true;
+    const ligado = await app.ativarLembrete();
+    app.dizer(ligado ? (app.temDespertar() ? "Lembrete ativado." : "Pronto. O ícone vai mostrar os itens de hoje.")
+      : "O aparelho não autorizou as notificações. Dá para mudar isso nas configurações dele.");
+    app.ir("#mais");
+  });
+  const caixa = $("#f-lembrete", raiz);
+  if (!caixa) return;
+  app.lembreteLigado().then((ligado) => {
+    caixa.checked = ligado;
+    caixa.disabled = false;
+  });
+  caixa.addEventListener("change", async () => {
+    if (caixa.checked) await app.ativarLembrete();
+    else await app.desligarLembrete();
+    app.dizer(caixa.checked ? "Lembrete ligado." : "Lembrete desligado.");
+  });
 }
 
 function telaConcurso(raiz, rota, app) {

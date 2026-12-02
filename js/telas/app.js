@@ -109,6 +109,40 @@ export const app = {
     await app.caderno.gravar(estado);
     atualizarMoldura();
   },
+  // Lembrete do dia (e, no iPhone, o número no ícone, que lá depende da mesma autorização).
+  abertoInstalado: () => abertoInstalado(),
+  temDespertar: () => typeof ServiceWorkerRegistration !== "undefined" && "periodicSync" in ServiceWorkerRegistration.prototype,
+  permissaoDeNotificar() {
+    try {
+      return globalThis.Notification ? Notification.permission : "indisponivel";
+    } catch (e) {
+      return "indisponivel";
+    }
+  },
+  // Chamado pelo toque do aluno, porque o navegador só mostra o pedido de autorização depois de um toque.
+  // Devolve true quando o lembrete ficou ligado.
+  async ativarLembrete() {
+    let resposta = app.permissaoDeNotificar();
+    if (resposta === "default") {
+      try {
+        resposta = await Notification.requestPermission();
+      } catch (e) {
+        resposta = "denied";
+      }
+    }
+    if (resposta !== "granted") return false;
+    await app.caderno.guardarMeta("lembrete", true);
+    pedirDespertar();
+    atualizarMoldura();
+    return true;
+  },
+  async desligarLembrete() {
+    await app.caderno.guardarMeta("lembrete", false);
+  },
+  async lembreteLigado() {
+    if (app.permissaoDeNotificar() !== "granted") return false;
+    return (await app.caderno.lerMeta("lembrete")) !== false;
+  },
   async salvarDecisao(decisao) {
     app.decisao = decisao;
     await app.caderno.guardarMeta("decisaoDaSemana", decisao);

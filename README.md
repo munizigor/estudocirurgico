@@ -39,6 +39,8 @@ Quando o caderno está instalado como app, o ícone mostra quantos itens há na 
 
 No Chrome e no Edge, o caderno instalado pede ao navegador que o acorde mais ou menos uma vez por dia. Nesse momento, o service worker refaz o número do ícone e mostra o lembrete do dia ("Você tem 6 itens no caderno hoje") quando o aluno autorizou as notificações, há pendências, ele ainda não abriu o caderno naquele dia, ainda não houve lembrete no dia e a hora está entre 8h e 21h59. Tocar no lembrete abre a tela de hoje, e abrir o caderno fecha o lembrete que estiver na tela. O horário é escolhido pelo navegador. No iPhone e nos navegadores sem esse recurso, o número só muda quando o caderno é aberto, e não há lembrete.
 
+O caderno só pede a autorização de notificações quando está instalado e o aluno já fez o primeiro registro. O pedido vem num cartão na tela de hoje, com "Ativar lembrete" e "Agora não", e depois de "Agora não" o cartão não volta. Na tela Mais, o aluno ativa o lembrete ou o liga e desliga por um interruptor, e a escolha fica no banco (chave `lembrete`), onde o service worker lê. No iPhone, o mesmo cartão oferece o número no ícone, que lá depende dessa autorização.
+
 Se o caderno estiver aberto em duas abas, cada gravação avisa a outra, que se atualiza sozinha. O cálculo pesado pode rodar num Web Worker (`js/armazenamento/calculo.worker.js`), que lê o banco por conta própria.
 
 ## Como o projeto está organizado

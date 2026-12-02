@@ -6,6 +6,20 @@ import { $, esc, brCurta, plural, link, pill, SITUACOES, RECURSOS } from "./base
 const iPhone = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 const naTelaInicial = () => navigator.standalone === true || (globalThis.matchMedia && matchMedia("(display-mode: standalone)").matches);
 
+// O convite para o lembrete do dia. Aparece com o caderno instalado, depois do primeiro registro do aluno,
+// enquanto ele não respondeu ao pedido de autorização e não tocou em "Agora não".
+// No iPhone não há lembrete sem servidor, mas o número no ícone depende da mesma autorização, e é isso que o cartão oferece.
+function cartaoDoLembrete(app) {
+  if (!app.abertoInstalado() || app.permissaoDeNotificar() !== "default" || app.prefs.lembreteDispensado) return "";
+  const d = app.caderno.diario;
+  const registrou = d.tentativas.some((t) => !t.apagadoEm && !t.exemplo) || d.sessoes.some((x) => !x.apagadoEm && !x.exemplo);
+  if (!registrou) return "";
+  const texto = app.temDespertar()
+    ? "<b>Quer um lembrete nos dias com revisão?</b> O caderno avisa no máximo uma vez por dia, entre 8h e 22h, e só se você ainda não o abriu naquele dia."
+    : "<b>Quer ver no ícone quantos itens há para hoje?</b> Para mostrar esse número, o aparelho pede a sua autorização de notificações.";
+  return `<div class="aviso" id="aviso-lembrete"><p>${texto}</p><div class="linha"><button type="button" class="pri" data-acao="ativar-lembrete">${app.temDespertar() ? "Ativar lembrete" : "Mostrar o número"}</button><button type="button" data-acao="dispensar-lembrete">Agora não</button></div></div>`;
+}
+
 // Avisos sobre a guarda do diário. Aparecem no alto da tela do dia.
 export function avisos(app) {
   const c = app.caderno;
@@ -17,6 +31,8 @@ export function avisos(app) {
   } else if (c.armazenamento === "comum" && iPhone() && !naTelaInicial() && !(app.prefs.dicaTelaInicial > Date.now() - 7 * 86400000)) {
     saida.push(`<div class="aviso" id="aviso-armazenamento"><p><b>Adicione o caderno à tela inicial.</b> O iPhone pode apagar o diário depois de sete dias sem uso. Toque em Compartilhar e em Adicionar à Tela de Início.</p><div class="linha"><button type="button" data-acao="dispensar-dica">Entendi</button></div></div>`);
   }
+  const lembrete = cartaoDoLembrete(app);
+  if (lembrete) saida.push(lembrete);
   const l = c.lembreteDeCopia();
   if (l.atrasada) {
     const motivo = l.motivo === "nunca" ? "O diário ainda não tem cópia."
@@ -143,6 +159,16 @@ function desenharHoje(raiz, app) {
       await app.removerExemplo();
       app.dizer("Exemplo apagado.");
       app.redesenhar();
+    } else if (b.dataset.acao === "ativar-lembrete") {
+      b.disabled = true;
+      const ligado = await app.ativarLembrete();
+      app.dizer(ligado ? (app.temDespertar() ? "Lembrete ativado. Dá para desligar em Mais." : "Pronto. O ícone vai mostrar os itens de hoje.")
+        : "O aparelho não autorizou as notificações. Dá para mudar isso nas configurações dele.");
+      app.redesenhar();
+    } else if (b.dataset.acao === "dispensar-lembrete") {
+      app.salvarPref("lembreteDispensado", true);
+      app.dizer("Tudo bem. O lembrete fica em Mais, se mudar de ideia.");
+      $("#aviso-lembrete", raiz).remove();
     } else if (b.dataset.acao === "dispensar-dica") {
       app.salvarPref("dicaTelaInicial", Date.now());
       $("#aviso-armazenamento", raiz).remove();

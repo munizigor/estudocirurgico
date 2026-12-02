@@ -462,6 +462,69 @@ async function registrarSessao(p, { total, acertos, data, disciplina = 1 }) {
     await ctx.close();
   });
 
+  await caso("depois do primeiro registro, o caderno instalado convida para o lembrete, e a tela Mais liga e desliga", async () => {
+    // O service worker fica de fora: com o caderno "instalado", ele mexeria no ícone, e o Chromium sem tela cai com isso.
+    const ctx = await navegador.newContext({ ...CELULAR, serviceWorkers: "block" });
+    // O caderno aberto pelo ícone, com o pedido de autorização respondido pelo teste.
+    await ctx.addInitScript(() => {
+      const original = window.matchMedia.bind(window);
+      window.matchMedia = (q) => (q === "(display-mode: standalone)" ? { matches: true, media: q, addEventListener() {}, removeEventListener() {} } : original(q));
+      const estado = { permission: sessionStorage.getItem("permissao") || "default" };
+      window.Notification = {
+        get permission() { return estado.permission; },
+        requestPermission: async () => { estado.permission = window.__resposta || "granted"; sessionStorage.setItem("permissao", estado.permission); return estado.permission; },
+      };
+      navigator.setAppBadge = () => Promise.resolve();
+      navigator.clearAppBadge = () => Promise.resolve();
+    });
+    const p = await novaPagina(ctx, base);
+    await escolherProva(p);
+    assert.equal(await p.locator("#aviso-lembrete").count(), 0, "antes do primeiro registro não há convite");
+    await semear(p, [{ nome: "Ponto do convite", tentativas: [{ dias: -3, l: "ad" }] }]);
+    assert.equal(await p.locator("#aviso-lembrete").count(), 1);
+    // "Agora não" some com o convite, e ele não volta.
+    await p.click('#aviso-lembrete [data-acao="dispensar-lembrete"]');
+    assert.equal(await p.locator("#aviso-lembrete").count(), 0);
+    await ir(p, "#mais");
+    await ir(p, "#hoje");
+    assert.equal(await p.locator("#aviso-lembrete").count(), 0);
+    // Em Mais, o aluno ativa, desliga e liga de novo. A escolha fica no banco, onde o service worker lê.
+    await ir(p, "#mais");
+    await p.click("#ativar-lembrete");
+    await p.waitForSelector("#f-lembrete:not([disabled])");
+    assert.equal(await p.isChecked("#f-lembrete"), true);
+    assert.equal(await p.evaluate(() => window.cadernoApp.caderno.lerMeta("lembrete")), true);
+    await p.click("#f-lembrete");
+    await p.waitForFunction(async () => (await window.cadernoApp.caderno.lerMeta("lembrete")) === false);
+    await p.click("#f-lembrete");
+    await p.waitForFunction(async () => (await window.cadernoApp.caderno.lerMeta("lembrete")) === true);
+    assert.deepEqual(p.erros, []);
+    await ctx.close();
+
+    // Com a autorização negada, o convite sai, e Mais explica onde liberar.
+    const ctx2 = await navegador.newContext({ ...CELULAR, serviceWorkers: "block" });
+    await ctx2.addInitScript(() => { window.__resposta = "denied"; });
+    await ctx2.addInitScript(() => {
+      const original = window.matchMedia.bind(window);
+      window.matchMedia = (q) => (q === "(display-mode: standalone)" ? { matches: true, media: q, addEventListener() {}, removeEventListener() {} } : original(q));
+      const estado = { permission: sessionStorage.getItem("permissao") || "default" };
+      window.Notification = {
+        get permission() { return estado.permission; },
+        requestPermission: async () => { estado.permission = window.__resposta || "granted"; sessionStorage.setItem("permissao", estado.permission); return estado.permission; },
+      };
+    });
+    const q = await novaPagina(ctx2, base);
+    await escolherProva(q);
+    await semear(q, [{ nome: "Ponto negado", tentativas: [{ dias: -3, l: "ad" }] }]);
+    await q.click('#aviso-lembrete [data-acao="ativar-lembrete"]');
+    await q.waitForFunction(() => /não autorizou/.test(document.querySelector("#vivo").textContent));
+    assert.equal(await q.locator("#aviso-lembrete").count(), 0);
+    await ir(q, "#mais");
+    assert.match(await q.innerText("#s-lembrete"), /bloqueadas/);
+    assert.deepEqual(q.erros, []);
+    await ctx2.close();
+  });
+
   await caso("no celular, os alvos de toque têm pelo menos 44 px, a tela não rola de lado e o foco vai para o título", async () => {
     const { ctx, p } = await abrirComProva(navegador, base);
     await semear(p, [{ nome: "Ponto de teste", tentativas: [{ dias: -2, l: "ec" }] }]);
