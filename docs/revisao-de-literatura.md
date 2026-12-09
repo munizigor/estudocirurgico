@@ -8,6 +8,8 @@ A busca foi feita em dezembro de 2026, no SciSpace e no Google Scholar, com uma 
 
 A ferramenta de busca também gerou um relatório automático em inglês. Ele não foi usado como fonte, porque em vários trechos atribui um resultado a um artigo que trata de outro assunto. Os artigos citados aqui foram conferidos um a um.
 
+Os estudos sobre as alternativas erradas das questões de múltipla escolha não vieram nessas buscas. Eles foram buscados depois no Consensus, e a seção sobre eles foi conferida contra os resumos que o Consensus devolveu.
+
 ## Como ler os níveis
 
 Cada regra recebe um de três níveis.
@@ -25,6 +27,8 @@ Cada regra recebe um de três níveis.
 | Marcar a certeza e tratar o acerto na dúvida como pendência | Apoiado | Butler, Karpicke e Roediger (2008) |
 | Corrigir todo erro, com explicação | Comprovado | Pashler et al. (2005); Butler, Godbole e Marsh (2013); Metcalfe (2017) |
 | Dar atenção especial ao erro cometido com certeza | Apoiado | Butterfield e Metcalfe (2001); Butler, Fazio e Marsh (2011) |
+| Registrar o gabarito de toda questão, inclusive a que acertou | Comprovado | Butler e Roediger (2008); Roediger e Marsh (2005) |
+| "Pegadinha": entender por que a alternativa errada enganou | Apoiado | Little et al. (2012, 2014); Marsh et al. (2007) |
 | Seis causas de erro, cada uma com seu tratamento | Escolha de desenho | Metcalfe et al. (2024); Zhang e Fiorella (2022) |
 | "Confundi": anotar os dois conceitos lado a lado | Apoiado | Kang e Pashler (2012); Birnbaum et al. (2013) |
 | Novo exame com uma questão diferente | Comprovado | Pan e Rickard (2018); Butler et al. (2017) |
@@ -85,7 +89,20 @@ Para cada causa, o apoio é este:
 - **Não sabia (voltar à fonte):** coerente com Kornell, Hays e Bjork (2009). A questão que o aluno não soube já preparou o terreno para o estudo que vem depois.
 - **Esqueci (cartão de memória):** é prática de recuperação, a parte mais bem comprovada do método (seção 1).
 - **Confundi (dois conceitos lado a lado):** é a regra com melhor apoio específico, explicada a seguir.
-- **Interpretei mal, pegadinha e desatenção:** não há estudo no acervo sobre anotar a palavra ou a armadilha do enunciado. São escolhas de desenho.
+- **Pegadinha (a palavra e a operação da banca):** tem apoio indireto nos estudos sobre alternativas erradas, explicados a seguir.
+- **Interpretei mal e desatenção:** não há estudo sobre anotar a palavra ou a armadilha do enunciado. São escolhas de desenho.
+
+### As alternativas erradas e a pegadinha
+
+A questão de múltipla escolha ensina, mas também pode ensinar errado. Num experimento com perguntas de conhecimentos gerais, fazer a prova de múltipla escolha melhorou bastante as respostas num teste posterior. Ao mesmo tempo, quanto mais alternativas erradas o aluno tinha lido, menor foi o ganho e mais vezes ele repetiu uma alternativa errada como se fosse a resposta certa. Os autores alertam que a múltipla escolha pode criar conhecimento falso (Roediger e Marsh, 2005). Esse efeito negativo diminui com o tempo, mas ainda aparecia uma semana depois (Fazio et al., 2010).
+
+O balanço continua favorável. Numa revisão dos mesmos autores, o ganho de fazer a prova superou o custo, e a persistência da alternativa errada pareceu vir de um raciocínio equivocado, e não de a alternativa ter ficado familiar (Marsh et al., 2007). O risco é maior para quem acerta pouco. Com questões reais do SAT II, os alunos que foram bem na primeira prova se beneficiaram, enquanto os de desempenho mais baixo ganharam menos ou até perderam (Marsh et al., 2009). Mais alternativas ajudaram quando o desempenho inicial era alto e atrapalharam quando era baixo (Butler et al., 2006).
+
+O remédio é o feedback. Mostrar a resposta certa, logo depois ou mais tarde, aumentou os acertos e reduziu as respostas com alternativas erradas num teste posterior (Butler e Roediger, 2008). Com crianças, o feedback imediato eliminou o efeito negativo nas questões difíceis (Marsh, Fazio e Goswick, 2012). No caderno, o aluno registra o gabarito de toda questão, então nenhuma alternativa errada fica sem correção.
+
+Há também um lado bom nas alternativas erradas. Quando elas são plausíveis, o aluno precisa lembrar por que a certa está certa e por que as erradas estão erradas, e isso melhorou a lembrança das informações ligadas às alternativas erradas, o que a questão aberta não fez (Little et al., 2012). Alternativas competitivas melhoraram o desempenho em questões relacionadas, sem aumentar a chance de o aluno repetir a alternativa errada depois (Little et al., 2014). Isso apoia o tratamento da pegadinha: entender a operação que a banca fez é justamente lembrar por que aquela alternativa parecia certa e não era.
+
+Um ponto merece atenção especial em concursos com questões de certo ou errado. Num estudo com estudantes universitários, ler afirmações falsas numa prova fez com que elas parecessem verdadeiras uma semana depois, mesmo quando reapareciam com outras palavras, tanto no formato de verdadeiro ou falso quanto no de múltipla escolha (Toppino et al., 1993). Ler uma informação falsa depois da verdadeira também prejudicou a lembrança da verdadeira (Brown et al., 2006). Na questão de certo ou errado, a afirmação errada é o próprio enunciado, então corrigir cada uma é ainda mais importante.
 
 ### Confundi: os dois conceitos lado a lado
 
@@ -149,16 +166,17 @@ A regra de recaída, em que qualquer erro num ponto com alta recomeça a série,
 
 ## O que ajustar no material
 
-1. Não dizer que a ciência comprovou os intervalos crescentes. Dizer que o espaçamento está comprovado e que os intervalos crescem para acompanhar a distância até a prova e manter o assunto vivo (seção 5).
-2. Apresentar as seis causas e os tratamentos como uma ferramenta do método, apoiada no princípio de aprender com o erro, e não como uma classificação validada por pesquisa (seção 3).
-3. Dizer que a anotação prepara o novo exame e não o substitui (seção 6).
-4. Apresentar o teto diário e a volta à teoria depois de dois erros como regras práticas do método (seção 5).
-5. Avisar que, em matemática e raciocínio lógico, a evidência é mais fraca e pode ser preciso mais prática (seções 1 e 7).
-6. Avisar o candidato mais velho de que o erro cometido com certeza pode pedir mais revisões (seção 3).
+1. Explicar que a questão de múltipla escolha também pode ensinar errado, e que por isso o gabarito de toda questão precisa ser conferido e registrado, sobretudo nas de certo ou errado (seção 3).
+2. Não dizer que a ciência comprovou os intervalos crescentes. Dizer que o espaçamento está comprovado e que os intervalos crescem para acompanhar a distância até a prova e manter o assunto vivo (seção 5).
+3. Apresentar as seis causas e os tratamentos como uma ferramenta do método, apoiada no princípio de aprender com o erro, e não como uma classificação validada por pesquisa (seção 3).
+4. Dizer que a anotação prepara o novo exame e não o substitui (seção 6).
+5. Apresentar o teto diário e a volta à teoria depois de dois erros como regras práticas do método (seção 5).
+6. Avisar que, em matemática e raciocínio lógico, a evidência é mais fraca e pode ser preciso mais prática (seções 1 e 7).
+7. Avisar o candidato mais velho de que o erro cometido com certeza pode pedir mais revisões (seção 3).
 
 ## O que ainda falta pesquisar
 
-O acervo não trouxe os estudos sobre o risco das alternativas erradas nas questões de múltipla escolha, que é central para concurso. Os dois estudos clássicos são Roediger e Marsh (2005), sobre o aluno que passa a acreditar numa alternativa errada que leu, e Butler e Roediger (2008), sobre como o feedback reduz esse risco. Vale uma busca específica antes de escrever a parte sobre pegadinhas.
+Nenhum estudo encontrado testou o formato do Cebraspe, de certo ou errado com desconto por erro. O que se sabe sobre ele vem de estudos com verdadeiro ou falso (seção 3).
 
 Também faltam as metanálises de Adesope, Trevisan e Sundararajan (2017) e de Rowland (2014) sobre o efeito do teste, e uma metanálise sobre intercalação. Elas não mudam as conclusões, porque Yang et al. (2021) e Dunlosky et al. (2013) já cobrem o tema, mas reforçariam a seção 1 e a parte sobre "Confundi".
 
@@ -168,9 +186,15 @@ Bahrick, H. P., Bahrick, L. E., Bahrick, A. S. e Bahrick, P. E. (1993). Maintena
 
 Birnbaum, M. S., Kornell, N., Bjork, E. L. e Bjork, R. A. (2013). Why interleaving enhances inductive learning: The roles of discrimination and retrieval. *Memory & Cognition*. https://doi.org/10.3758/s13421-012-0272-7
 
+Brown, A. S. et al. (2006). Proactive and retroactive effects of negative suggestion. *Journal of Experimental Psychology: Learning, Memory, and Cognition*. https://consensus.app/papers/details/w:51cd87e0-961f-436c-bd97-52025d505df3/?utm_source=claude_desktop
+
+Butler, A. C., Marsh, E. J. et al. (2006). When additional multiple-choice lures aid versus hinder later memory. *Applied Cognitive Psychology*. https://consensus.app/papers/details/w:58669ae3-0d77-42d6-8eea-24d64474114e/?utm_source=claude_desktop
+
 Butler, A. C. (2010). Repeated testing produces superior transfer of learning relative to repeated studying. *Journal of Experimental Psychology: Learning, Memory, and Cognition*. https://doi.org/10.1037/a0019902
 
 Butler, A. C., Black-Maier, A. C., Raley, N. D. e Marsh, E. J. (2017). Retrieving and applying knowledge to different examples promotes transfer of learning. *Journal of Experimental Psychology: Applied*. https://doi.org/10.1037/xap0000142
+
+Butler, A. C. e Roediger, H. L. (2008). Feedback enhances the positive effects and reduces the negative effects of multiple-choice testing. *Memory & Cognition*. https://consensus.app/papers/details/w:f2c011a4-e8cd-48e3-8634-526a17632415/?utm_source=claude_desktop
 
 Butler, A. C., Fazio, L. K. e Marsh, E. J. (2011). The hypercorrection effect persists over a week, but high-confidence errors return. *Psychonomic Bulletin & Review*. https://doi.org/10.3758/s13423-011-0173-y
 
@@ -187,6 +211,8 @@ Cepeda, N. J., Vul, E., Rohrer, D., Wixted, J. T. e Pashler, H. (2008). Spacing 
 Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J. e Willingham, D. T. (2013). Improving students' learning with effective learning techniques: Promising directions from cognitive and educational psychology. *Psychological Science in the Public Interest*. https://doi.org/10.1177/1529100612453266
 
 Eich, T. S., Stern, Y. e Metcalfe, J. (2013). The hypercorrection effect in younger and older adults. *Aging, Neuropsychology, and Cognition*. https://doi.org/10.1080/13825585.2012.754399
+
+Fazio, L. K. et al. (2010). Memorial consequences of multiple-choice testing on immediate and delayed tests. *Memory & Cognition*. https://consensus.app/papers/details/w:dd973cfd-8bd7-4b03-bc64-b2ebfeecf90d/?utm_source=claude_desktop
 
 Janes, J. L., Dunlosky, J., Rawson, K. A. e Jasnow, A. (2020). Successive relearning improves performance on a high-stakes exam in a difficult biopsychology course. *Applied Cognitive Psychology*. https://doi.org/10.1002/acp.3699
 
@@ -216,7 +242,17 @@ Larsen, D. P., Butler, A. C. e Roediger, H. L. (2009). Repeated testing improves
 
 Larsen, D. P., Butler, A. C. e Roediger, H. L. (2013). Comparative effects of test-enhanced learning and self-explanation on long-term retention. *Medical Education*. https://doi.org/10.1111/medu.12141
 
+Little, J. L. et al. (2012). Multiple-choice tests exonerated, at least of some charges: Fostering test-induced learning and avoiding test-induced forgetting. *Psychological Science*. https://consensus.app/papers/details/w:7606f6fa-7228-4f3f-9a7b-c994198b4fc1/?utm_source=claude_desktop
+
+Little, J. L. et al. (2014). Optimizing multiple-choice tests as tools for learning. *Memory & Cognition*. https://consensus.app/papers/details/w:491aacd8-f5a0-4678-9ac5-10824ca82bd8/?utm_source=claude_desktop
+
 Latimier, A., Peyre, H. e Ramus, F. (2021). A meta-analytic review of the benefit of spacing out retrieval practice episodes on retention. *Educational Psychology Review*. https://doi.org/10.1007/s10648-020-09572-8
+
+Marsh, E. J. et al. (2007). The memorial consequences of multiple-choice testing. *Psychonomic Bulletin & Review*. https://consensus.app/papers/details/w:5768780c-4b70-4994-af63-c85fda5e4086/?utm_source=claude_desktop
+
+Marsh, E. J. et al. (2009). Memorial consequences of answering SAT II questions. *Journal of Experimental Psychology: Applied*. https://consensus.app/papers/details/w:49732649-1e03-4912-85db-58721b9adbbc/?utm_source=claude_desktop
+
+Marsh, E. J., Fazio, L. K. e Goswick, A. E. (2012). Memorial consequences of testing school-aged children. *Memory*. https://consensus.app/papers/details/w:c060cdf3-9304-40cd-b634-5d72150a1c82/?utm_source=claude_desktop
 
 McDermott, K. B., Agarwal, P. K., D'Antonio, L., Roediger, H. L. e McDaniel, M. A. (2014). Both multiple-choice and short-answer quizzes enhance later exam performance in middle and high school classes. *Journal of Experimental Psychology: Applied*. https://doi.org/10.1037/xap0000004
 
@@ -240,9 +276,13 @@ Rawson, K. A. e Dunlosky, J. (2013). Retrieval-monitoring-feedback (RMF) techniq
 
 Rawson, K. A., Dunlosky, J. e Janes, J. L. (2020). All good things must come to an end: A potential boundary condition on the potency of successive relearning. *Educational Psychology Review*. https://doi.org/10.1007/s10648-020-09528-y
 
+Roediger, H. L. e Marsh, E. J. (2005). The positive and negative consequences of multiple-choice testing. *Journal of Experimental Psychology: Learning, Memory, and Cognition*. https://consensus.app/papers/details/w:f71892d0-8031-4984-be2b-4669ab54c053/?utm_source=claude_desktop
+
 Roediger, H. L. e Karpicke, J. D. (2006). Test-enhanced learning: Taking memory tests improves long-term retention. *Psychological Science*. https://doi.org/10.1111/j.1467-9280.2006.01693.x
 
 Taylor, K. e Rohrer, D. (2010). The effects of interleaved practice. *Applied Cognitive Psychology*. https://doi.org/10.1002/acp.1598
+
+Toppino, T. C. et al. (1993). Generality of the negative suggestion effect in objective tests. *The Journal of Educational Research*. https://consensus.app/papers/details/w:3b4a11f2-c246-4e9d-8f7b-46b87bad891a/?utm_source=claude_desktop
 
 Vaughn, K. E., Dunlosky, J. e Rawson, K. A. (2016). Effects of successive relearning on recall: Does relearning override the effects of initial learning criterion? *Memory & Cognition*. https://doi.org/10.3758/s13421-016-0606-y
 
