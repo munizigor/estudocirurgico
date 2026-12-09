@@ -38,4 +38,6 @@ Se resolver questões ensina mais do que reler, você pode estar se perguntando 
 
 É desse ponto que o método parte. Ele trata cada erro como um paciente que chega para ser atendido, e o atendimento começa pelo exame, que é a própria questão. Por isso o primeiro passo é olhar de outro jeito para as questões que você já resolve. Tudo parte da ideia deste capítulo: reler dá a sensação de que você aprendeu, mas é resolvendo questões que você aprende de fato.
 
+Para você ver como isso fica na prática, o livro acompanha um caso de exemplo até o último capítulo. A Ana estuda sozinha para concurso e, numa bateria de questões de Direito Constitucional sobre o art. 5º, errou duas: uma sobre os direitos que o caput do artigo assegura e outra sobre o direito de reunião. Quando separou os erros da semana, ela marcou que os dois assuntos eram do art. 5º, que ela já tinha relido duas vezes no resumo. É o sintoma deste capítulo: o assunto estava relido e parecia familiar, e mesmo assim as duas questões vieram erradas.
+
 Antes de passar ao próximo capítulo, separe as questões que você errou nesta semana e marque, em cada uma, se o assunto dela é um que você já tinha relido. Com essa lista na mão, o capítulo 2 começa o atendimento pelo exame e mostra o que registrar de cada questão que você resolve, inclusive das que acertou.
