@@ -51,4 +51,16 @@ Todas são de certo ou errado, sobre o art. 5º da Constituição.
 - Questão 2, a palavra e a operação, ao lado do inciso XVI no resumo: "Reunião: basta o prévio aviso, independentemente de autorização. A banca troca 'aviso' por 'autorização'."
 - Questão 3, um cartão de memória: na frente, "O que a Constituição exige para dissolver compulsoriamente uma associação? E para suspender as atividades dela?"; no verso, "Para dissolver, decisão judicial com trânsito em julgado. Para suspender, decisão judicial."
 
-**Capítulos 5 a 7.** A preencher quando os capítulos forem escritos, com o novo exame, as datas de revisão e a alta das mesmas três questões.
+**Capítulo 5 (Novo exame).** No dia seguinte ao tratamento, os três pontos voltam. Os dois primeiros com questões diferentes, redigidas para o livro, e o terceiro de memória, com o cartão do capítulo 4.
+
+- Ponto do caput do art. 5º: "A saúde, direito social previsto no art. 6º da Constituição, não integra a enumeração de direitos cuja inviolabilidade o caput do art. 5º assegura." Gabarito: certo.
+- Ponto do direito de reunião: "Um grupo pretende fazer uma manifestação pacífica, sem armas, numa praça aberta ao público. Segundo a Constituição, o grupo não precisa de autorização da autoridade competente, mas deve avisá-la previamente." Gabarito: certo (art. 5º, XVI).
+- Ponto da dissolução de associações: de memória, pela frente do cartão.
+
+| Ponto | Novo exame | Marcou | Certeza | Gabarito | Resultado |
+| --- | --- | --- | --- | --- | --- |
+| Art. 5º, caput: os cinco direitos | Questão diferente | Certo | Com certeza | Certo | Acerto com certeza |
+| Art. 5º, XVI: direito de reunião | Questão diferente | Certo | Na dúvida | Certo | Acerto na dúvida, continua pendente |
+| Art. 5º, XIX: dissolução e suspensão de associações | De memória | Respondeu "trânsito em julgado para dissolver, decisão judicial para suspender" | Com certeza | Confere com o verso do cartão | Acerto com certeza |
+
+**Capítulos 6 e 7.** A preencher quando os capítulos forem escritos, com as datas de revisão e a alta dos mesmos três pontos. Pela regra do caderno (`js/nucleo/agenda.js`), o primeiro acerto com certeza depois de uma pendência marca o próximo retorno para sete dias depois, e o acerto na dúvida mantém o retorno no dia seguinte.
