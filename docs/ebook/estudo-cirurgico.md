@@ -72,6 +72,12 @@ A voz é a do Igor, na skill `voz` do plugin `metodo`, no palco "E-book". Aqui f
 - **A direção:** imagens de livro guia, que mostram o passo a passo do método, com a temática médica do livro (a consulta, a ficha de atendimento, o prontuário). Elas não seguem o estilo dos desenhos das aulas de RLM.
 - **Como são feitas:** no passo da forma, e podem ser geradas pela API da OpenAI. Nos capítulos, o lugar de cada ilustração fica marcado com o que ela mostra.
 
+## O caso de exemplo
+
+- **Se o livro tem um caso de exemplo:** sim. No fim de cada capítulo, antes do pedido ao leitor, o livro mostra o passo que o próprio leitor, em segunda pessoa, dá com as mesmas três questões.
+- **O caso:** três questões de certo ou errado de Direito Constitucional sobre o art. 5º, redigidas para o livro a partir da aula 8 do Prof. Rodrigo (Direitos e deveres individuais e coletivos). O caso inteiro, capítulo por capítulo, está em `docs/ebook/estudo-cirurgico-caso.md`.
+- **Quem confere:** o Rodrigo confere o conteúdo jurídico das questões e das anotações antes do merge de cada capítulo.
+
 ## O tamanho
 
 - **Capítulos:** uma Introdução e sete capítulos, do sumário aprovado em 09/12/2026 (`docs/ebook/estudo-cirurgico-sumario.md`): sintomas, exame, diagnóstico, tratamento, novo exame, acompanhamento e alta.

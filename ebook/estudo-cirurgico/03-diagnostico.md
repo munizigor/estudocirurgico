@@ -68,6 +68,18 @@ Quando você confunde dois conceitos, o problema não é falta de conteúdo. Voc
 
 [ilustração: duas fichas clínicas lado a lado, cada uma com um conceito que costuma ser confundido, e uma faixa entre elas destacando a diferença. A imagem mostra ao leitor como fica a anotação do "confundi" no próprio material.]
 
+## O diagnóstico do exemplo
+
+Volte às três questões que você registrou no exemplo do capítulo 2 e dê uma causa a cada uma. No exemplo, o diagnóstico fica assim:
+
+| Questão | Causa | O que aconteceu |
+| --- | --- | --- |
+| 1. Os cinco direitos do caput | Confundi | Você misturou a lista do caput do art. 5º com a dos direitos sociais do art. 6º, onde está a saúde |
+| 2. Direito de reunião | Pegadinha | A palavra que enganou foi "autorização", e a operação da banca foi trocar o "prévio aviso" do texto por "prévia autorização" |
+| 3. Dissolução de associações | Esqueci | Você lembrava que era preciso decisão judicial, mas não lembrava qual dos dois casos exige o trânsito em julgado |
+
+Nas questões 1 e 2, a banca mudou uma palavra do texto da Constituição, e mesmo assim as causas são diferentes. Na questão 1, você não sabia separar as duas listas de direitos, então o problema estava na memória. Na questão 2, você conhecia o direito de reunião, mas a troca de "aviso" por "autorização" passou sem que você notasse, então o problema estava na leitura.
+
 ## O que fazer a partir de hoje
 
 Tudo neste capítulo parte da mesma ideia, que é a do médico que pergunta antes de receitar: antes de tratar um erro, você precisa descobrir por que errou, porque cada causa pede um tratamento diferente.

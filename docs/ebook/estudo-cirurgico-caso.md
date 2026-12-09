@@ -1,0 +1,54 @@
+# O caso de exemplo do e-book
+
+Este documento guarda o caso que atravessa o livro. Cada capítulo mostra, antes do pedido ao leitor, o passo que o próprio leitor dá com as mesmas três questões, e o texto de cada capítulo copia daqui o que o caso diz, para o exemplo ficar igual em todo o livro. O Igor decidiu, em 09/12/2026, que o caso é de Direito Constitucional e parte da aula 8 do Prof. Rodrigo (Direitos e deveres individuais e coletivos, no repositório `plataforma-aprove`, em `aprobatum/direito-constitucional/aulas/aula-08/`).
+
+As três questões foram redigidas para o livro, a partir de itens do banco da aula 8, e aparecem no texto como exemplo, e não como questões de prova. O Rodrigo confere o conteúdo jurídico antes do merge de cada capítulo.
+
+## Quem estuda no exemplo
+
+É o próprio leitor, em segunda pessoa, e não uma personagem. O Igor decidiu assim em 09/12/2026, para o leitor se ver no lugar de quem estuda. O texto apresenta o caso como uma suposição ("imagine que você...") e avisa no capítulo 2 que as respostas do leitor podem ter sido outras e que o livro segue com as do exemplo. No caso, o leitor já tinha relido duas vezes o resumo do art. 5º antes da bateria.
+
+## As três questões
+
+Todas são de certo ou errado, sobre o art. 5º da Constituição.
+
+**Questão 1.** O caput do art. 5º da Constituição assegura aos brasileiros e aos estrangeiros residentes no País a inviolabilidade do direito à vida, à liberdade, à igualdade, à segurança e à saúde.
+
+- Gabarito: errado. O caput do art. 5º traz vida, liberdade, igualdade, segurança e propriedade. A saúde é direito social, no art. 6º.
+- Item da aula 8 em que se apoia: o da UNO Chapecó (Câmara Municipal de Chapecó-SC, 2025), cujas alternativas erradas misturam os cinco direitos do caput com saúde, educação, moradia e lazer.
+
+**Questão 2.** Todos podem reunir-se pacificamente, sem armas, em locais abertos ao público, desde que haja prévia autorização da autoridade competente e não se frustre outra reunião anteriormente convocada para o mesmo local.
+
+- Gabarito: errado. O art. 5º, XVI, diz "independentemente de autorização" e exige apenas prévio aviso à autoridade competente.
+- Itens da aula 8 em que se apoia: os da FGV (TJMT, 2024) e da FCC (PGE-AM, 2022), com o comentário "não se exige autorização prévia, apenas aviso à autoridade competente".
+
+**Questão 3.** As associações só poderão ser compulsoriamente dissolvidas ou ter suas atividades suspensas por decisão judicial, exigindo-se, no primeiro caso, o trânsito em julgado.
+
+- Gabarito: certo. É o texto do art. 5º, XIX: a suspensão das atividades pede decisão judicial, e a dissolução pede decisão judicial com trânsito em julgado.
+- Itens da aula 8 em que se apoia: os da Quadrix (CFO, 2025) e da FGV (TJRR, 2024).
+
+## O caso, capítulo por capítulo
+
+**Capítulo 1 (Sintomas).** Na lista dos erros da semana, o leitor separa as questões 1 e 2 e marca que os dois assuntos são do art. 5º, que ele já tinha relido duas vezes.
+
+**Capítulo 2 (Exame).** O registro das três questões:
+
+| Questão | Ponto | Marcou | Certeza | Gabarito | Resultado |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Art. 5º, caput: os cinco direitos | Certo | Com certeza | Errado | Erro com certeza |
+| 2 | Art. 5º, XVI: direito de reunião | Certo | Na dúvida | Errado | Erro |
+| 3 | Art. 5º, XIX: dissolução e suspensão de associações | Certo | Na dúvida | Certo | Acerto na dúvida, fica pendente |
+
+**Capítulo 3 (Diagnóstico).**
+
+- Questão 1, confundi: o leitor misturou a lista do caput do art. 5º com a dos direitos sociais do art. 6º, onde está a saúde.
+- Questão 2, pegadinha: a palavra que enganou foi "autorização", e a operação da banca foi trocar o "prévio aviso" do texto por "prévia autorização".
+- Questão 3, esqueci: o leitor lembrava que era preciso decisão judicial, mas não lembrava qual dos dois casos exige o trânsito em julgado, e acertou escolhendo entre as duas versões.
+
+**Capítulo 4 (Tratamento).**
+
+- Questão 1, os dois conceitos lado a lado, no resumo do art. 5º: "Caput do art. 5º: vida, liberdade, igualdade, segurança e propriedade. Art. 6º (direitos sociais): educação, saúde, alimentação, trabalho, moradia, transporte, lazer, segurança, previdência social, proteção à maternidade e à infância e assistência aos desamparados. A saúde está só no art. 6º, e a segurança está nos dois." A questão ganha o destaque de erro cometido com certeza.
+- Questão 2, a palavra e a operação, ao lado do inciso XVI no resumo: "Reunião: basta o prévio aviso, independentemente de autorização. A banca troca 'aviso' por 'autorização'."
+- Questão 3, um cartão de memória: na frente, "O que a Constituição exige para dissolver compulsoriamente uma associação? E para suspender as atividades dela?"; no verso, "Para dissolver, decisão judicial com trânsito em julgado. Para suspender, decisão judicial."
+
+**Capítulos 5 a 7.** A preencher quando os capítulos forem escritos, com o novo exame, as datas de revisão e a alta das mesmas três questões.
