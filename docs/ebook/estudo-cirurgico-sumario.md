@@ -1,6 +1,6 @@
 # Sumário proposto: Estudo Cirúrgico
 
-Proposta de sumário do e-book, à espera do ok do Igor. Nenhum capítulo é escrito antes disso.
+Sumário do e-book, aprovado pelo Igor em 09/12/2026. Os capítulos seguem esta ordem.
 
 O sumário parte da ficha (`docs/ebook/estudo-cirurgico.md`) e da revisão de literatura (`docs/revisao-de-literatura.md`). O livro segue a ordem de uma consulta médica: primeiro os sintomas, que o leitor sente, e depois o exame, o diagnóstico, o tratamento, o novo exame, o acompanhamento e a alta, que são as etapas do método. O livro é curto, com cerca de 30 páginas, então cada capítulo tem quatro ou cinco páginas, e o exame, que reúne mais regras, se divide em subcapítulos.
 
