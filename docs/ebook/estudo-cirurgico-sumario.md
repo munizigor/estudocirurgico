@@ -1,14 +1,18 @@
 # Sumário proposto: Estudo Cirúrgico
 
-Sumário do e-book, aprovado pelo Igor em 09/12/2026. Os capítulos seguem esta ordem.
+Sumário do e-book, aprovado pelo Igor em 09/12/2026. A Introdução entrou no mesmo dia, também com o ok dele. Os capítulos seguem esta ordem.
 
 O sumário parte da ficha (`docs/ebook/estudo-cirurgico.md`) e da revisão de literatura (`docs/revisao-de-literatura.md`). O livro segue a ordem de uma consulta médica: primeiro os sintomas, que o leitor sente, e depois o exame, o diagnóstico, o tratamento, o novo exame, o acompanhamento e a alta, que são as etapas do método. O livro é curto, com cerca de 30 páginas, então cada capítulo tem quatro ou cinco páginas, e o exame, que reúne mais regras, se divide em subcapítulos.
 
 Cada capítulo diz as afirmações no nível que a revisão dá, e o que é escolha do método aparece como escolha do método. As 17 afirmações da ficha estão distribuídas entre os capítulos, e cada uma aparece uma vez só.
 
+## Introdução
+
+**Objetivo:** dizer em uma ou duas páginas para quem é o livro, qual é a tese e como ele está organizado, com o mapa do atendimento (sintomas, exame, diagnóstico, tratamento, novo exame, acompanhamento e alta) e o capítulo de cada etapa. Ela também explica como o livro trata a pesquisa: o que é comprovado, o que é apoiado com ressalva e o que é escolha do método. A Introdução não faz afirmação da ficha, porque cada uma fica no capítulo que este sumário dá a ela.
+
 ## 1. Sintomas
 
-**Objetivo:** abrir o livro pela queixa do leitor, que resolve muitas questões e erra as mesmas coisas sem saber por quê, e mostrar por que reler dá a sensação de que aprendeu sem fixar. O capítulo termina apresentando o método como um atendimento ao próprio erro, com as etapas que os próximos capítulos seguem, e diz a tese do livro.
+**Objetivo:** abrir o livro pela queixa do leitor, que resolve muitas questões e erra as mesmas coisas sem saber por quê, e mostrar por que reler dá a sensação de que aprendeu sem fixar. O capítulo termina mostrando que o problema está no que acontece depois do erro e passa para o exame, onde o atendimento começa.
 
 | Afirmação | Nível | Fonte na revisão |
 | --- | --- | --- |
