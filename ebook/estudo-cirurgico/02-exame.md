@@ -1,7 +1,5 @@
 # 2. Exame: toda questão que você resolve conta como um exame
 
-[história do Igor: uma vez em que ele acertou uma questão no chute, ou na dúvida, seguiu adiante sem olhar o comentário e depois errou o mesmo ponto numa prova ou num simulado. Ela se liga ao ponto do capítulo, que é registrar toda questão, com o gabarito e com a certeza, inclusive a que você acertou.]
-
 Num consultório, o atendimento começa pelo exame, e o médico anota o resultado no prontuário, porque é com ele que vai decidir o resto. No seu estudo, o exame é a questão que você resolve, e o prontuário é o registro que você faz dela.
 
 Pense na última bateria de questões que você fez. Das que você acertou, quantas você acertou sabendo, e quantas acertou meio no chute, entre duas alternativas? Se você não sabe responder, não se preocupe, porque é o caso da maioria das pessoas que estudam sozinhas, e é exatamente o que este capítulo resolve.

@@ -1,7 +1,5 @@
 # 3. Diagnóstico: descubra por que você errou
 
-[história do Igor: uma vez em que ele achou que tinha errado uma questão por não saber o conteúdo, voltou a estudar o assunto inteiro e depois percebeu que o erro tinha sido de leitura, uma palavra do enunciado que ele não viu. Ela se liga ao ponto do capítulo, que é descobrir a causa do erro antes de escolher o que fazer com ele.]
-
 Imagine que você vai ao médico com dor de cabeça e ele, sem perguntar nada, receita o mesmo remédio que dá a todo mundo que chega ao consultório. Às vezes vai funcionar, mas, se a dor vem da vista cansada ou de uma noite mal dormida, você sai de lá com o remédio errado e com a mesma dor. Com o erro na questão acontece algo parecido. Quando a resposta para todo erro é voltar ao resumo e reler o assunto, você trata do mesmo jeito um erro que veio de não saber o conteúdo e outro que veio de uma palavra que você leu depressa.
 
 A ideia do capítulo cabe numa frase: antes de tratar um erro, você precisa descobrir por que errou, porque cada causa pede um tratamento diferente.

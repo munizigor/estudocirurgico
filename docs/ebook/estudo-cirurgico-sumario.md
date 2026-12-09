@@ -105,5 +105,5 @@ Ajuste da revisão que vale aqui: apresentar a alta como critério do método, i
 ## O que fica a decidir
 
 - **O fecho.** O livro pode fechar com a rotina da semana do caderno (os três números). Ele não traz afirmação nova, mas aumenta o livro além das 30 páginas.
-- **As histórias do Igor.** A ficha ainda não lista nenhuma. Cada capítulo vai ter o lugar marcado para uma história, e quem escreve é o Igor.
+- **A história do Igor.** O livro tem uma só, no capítulo 1, e o Igor a escreve no lugar marcado. Os outros capítulos não têm história.
 - **A assinatura.** O guia de voz ainda não decidiu se o e-book termina com "Tire suas próprias conclusões e até a próxima." só no fim do livro ou também em cada capítulo.
