@@ -57,15 +57,15 @@ Escrever a correção com as suas palavras ajuda. Num ensaio com estudantes de m
 
 Isso define o papel da anotação no método, e é por isso que essa regra é apoiada, e não comprovada. A anotação ajuda, mas não substitui o novo exame. Ela prepara o novo exame, que é onde está o efeito maior, e garante que, quando o ponto voltar, você estude a versão corrigida do seu material, e não a que levou ao erro.
 
-## O tratamento da Ana
+## O tratamento do exemplo
 
-Com o diagnóstico do capítulo 3, a Ana fez uma anotação para cada questão, sempre no próprio resumo do art. 5º, ao lado do trecho a que ela se refere:
+Com o diagnóstico do exemplo do capítulo 3, você faz uma anotação para cada questão, sempre no seu próprio resumo do art. 5º, ao lado do trecho a que ela se refere:
 
-- Questão 1, confundi (os dois conceitos lado a lado): "Caput do art. 5º: vida, liberdade, igualdade, segurança e propriedade. Art. 6º (direitos sociais): educação, saúde, alimentação, trabalho, moradia, transporte, lazer, segurança, previdência social, proteção à maternidade e à infância e assistência aos desamparados. A saúde está só no art. 6º, e a segurança está nos dois." Como ela errou essa questão com certeza, a anotação ganhou um destaque.
+- Questão 1, confundi (os dois conceitos lado a lado): "Caput do art. 5º: vida, liberdade, igualdade, segurança e propriedade. Art. 6º (direitos sociais): educação, saúde, alimentação, trabalho, moradia, transporte, lazer, segurança, previdência social, proteção à maternidade e à infância e assistência aos desamparados. A saúde está só no art. 6º, e a segurança está nos dois." Como você errou essa questão com certeza, a anotação ganha um destaque.
 - Questão 2, pegadinha (a palavra e a operação): "Reunião: basta o prévio aviso, independentemente de autorização. A banca troca 'aviso' por 'autorização'."
 - Questão 3, esqueci (o cartão de memória): na frente, "O que a Constituição exige para dissolver compulsoriamente uma associação? E para suspender as atividades dela?"; no verso, "Para dissolver, decisão judicial com trânsito em julgado. Para suspender, decisão judicial."
 
-Antes de escrever cada anotação, ela leu o comentário da questão até conseguir explicar com as próprias palavras por que o gabarito era aquele.
+Antes de escrever cada anotação, leia o comentário da questão até conseguir explicar com as suas palavras por que o gabarito é aquele.
 
 ## O que fazer a partir de hoje
 

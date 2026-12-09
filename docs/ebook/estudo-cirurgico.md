@@ -74,7 +74,7 @@ A voz é a do Igor, na skill `voz` do plugin `metodo`, no palco "E-book". Aqui f
 
 ## O caso de exemplo
 
-- **Se o livro tem um caso de exemplo:** sim. No fim de cada capítulo, antes do pedido ao leitor, o livro mostra o passo que a Ana, uma personagem de exemplo, dá com as mesmas três questões.
+- **Se o livro tem um caso de exemplo:** sim. No fim de cada capítulo, antes do pedido ao leitor, o livro mostra o passo que o próprio leitor, em segunda pessoa, dá com as mesmas três questões.
 - **O caso:** três questões de certo ou errado de Direito Constitucional sobre o art. 5º, redigidas para o livro a partir da aula 8 do Prof. Rodrigo (Direitos e deveres individuais e coletivos). O caso inteiro, capítulo por capítulo, está em `docs/ebook/estudo-cirurgico-caso.md`.
 - **Quem confere:** o Rodrigo confere o conteúdo jurídico das questões e das anotações antes do merge de cada capítulo.
 

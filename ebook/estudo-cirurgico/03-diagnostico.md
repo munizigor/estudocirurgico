@@ -68,17 +68,17 @@ Quando você confunde dois conceitos, o problema não é falta de conteúdo. Voc
 
 [ilustração: duas fichas clínicas lado a lado, cada uma com um conceito que costuma ser confundido, e uma faixa entre elas destacando a diferença. A imagem mostra ao leitor como fica a anotação do "confundi" no próprio material.]
 
-## O diagnóstico da Ana
+## O diagnóstico do exemplo
 
-A Ana voltou às três questões que registrou no capítulo 2 e deu uma causa a cada uma:
+Volte às três questões que você registrou no exemplo do capítulo 2 e dê uma causa a cada uma. No exemplo, o diagnóstico fica assim:
 
 | Questão | Causa | O que aconteceu |
 | --- | --- | --- |
-| 1. Os cinco direitos do caput | Confundi | Ela misturou a lista do caput do art. 5º com a dos direitos sociais do art. 6º, onde está a saúde |
+| 1. Os cinco direitos do caput | Confundi | Você misturou a lista do caput do art. 5º com a dos direitos sociais do art. 6º, onde está a saúde |
 | 2. Direito de reunião | Pegadinha | A palavra que enganou foi "autorização", e a operação da banca foi trocar o "prévio aviso" do texto por "prévia autorização" |
-| 3. Dissolução de associações | Esqueci | Ela lembrava que era preciso decisão judicial, mas não lembrava qual dos dois casos exige o trânsito em julgado |
+| 3. Dissolução de associações | Esqueci | Você lembrava que era preciso decisão judicial, mas não lembrava qual dos dois casos exige o trânsito em julgado |
 
-Nas questões 1 e 2, a banca mudou uma palavra do texto da Constituição, e mesmo assim as causas são diferentes. Na questão 1, a Ana não sabia separar as duas listas de direitos, então o problema estava na memória dela. Na questão 2, ela conhecia o direito de reunião, mas a troca de "aviso" por "autorização" passou sem que ela notasse, então o problema estava na leitura.
+Nas questões 1 e 2, a banca mudou uma palavra do texto da Constituição, e mesmo assim as causas são diferentes. Na questão 1, você não sabia separar as duas listas de direitos, então o problema estava na memória. Na questão 2, você conhecia o direito de reunião, mas a troca de "aviso" por "autorização" passou sem que você notasse, então o problema estava na leitura.
 
 ## O que fazer a partir de hoje
 

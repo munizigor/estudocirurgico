@@ -61,19 +61,19 @@ A pesquisa apoia essa regra, com uma ressalva. Num experimento com questões de 
 
 Marcar a certeza também muda a forma como você olha para o seu próprio desempenho. Um índice de acerto alto, cheio de acertos na dúvida, diz menos do que parece. Quando você separa os dois, passa a ver quais pontos já estão firmes e quais ainda precisam de atendimento.
 
-## O exemplo da Ana
+## O exemplo
 
-Na mesma bateria em que errou as duas questões do capítulo 1, a Ana resolveu uma terceira, e desta vez registrou as três. São questões de certo ou errado, escritas para este livro a partir da aula de direitos e deveres individuais e coletivos do Prof. Rodrigo Augusto:
+Volte ao exemplo do capítulo 1. Na mesma bateria em que você errou as duas questões do art. 5º, havia uma terceira, e agora você vai registrar as três. São questões de certo ou errado, escritas para este livro a partir da aula de direitos e deveres individuais e coletivos do Prof. Rodrigo Augusto:
 
 1. O caput do art. 5º da Constituição assegura aos brasileiros e aos estrangeiros residentes no País a inviolabilidade do direito à vida, à liberdade, à igualdade, à segurança e à saúde.
 2. Todos podem reunir-se pacificamente, sem armas, em locais abertos ao público, desde que haja prévia autorização da autoridade competente e não se frustre outra reunião anteriormente convocada para o mesmo local.
 3. As associações só poderão ser compulsoriamente dissolvidas ou ter suas atividades suspensas por decisão judicial, exigindo-se, no primeiro caso, o trânsito em julgado.
 
-Antes de ver o registro dela, julgue as três e anote a sua certeza em cada uma.
+Antes de ver o registro do exemplo, julgue as três e anote a sua certeza em cada uma.
 
 ---
 
-Este é o registro que a Ana fez:
+No exemplo, o registro ficou assim (as suas respostas podem ter sido outras, e o livro segue com estas):
 
 | Questão | Ponto | Marcou | Certeza | Gabarito | Resultado |
 | --- | --- | --- | --- | --- | --- |
@@ -81,7 +81,7 @@ Este é o registro que a Ana fez:
 | 2 | Art. 5º, XVI: direito de reunião | Certo | Na dúvida | Errado | Erro |
 | 3 | Art. 5º, XIX: dissolução e suspensão de associações | Certo | Na dúvida | Certo | Acerto na dúvida, fica pendente |
 
-A questão 3 é a que muita gente deixaria de lado, porque foi um acerto. A Ana a registrou como acerto na dúvida, e por isso ela continua pendente, com data para voltar, como as outras duas.
+A questão 3 é a que muita gente deixaria de lado, porque foi um acerto. No registro, ela entrou como acerto na dúvida, e por isso continua pendente, com data para voltar, como as outras duas.
 
 ## O que fazer a partir de hoje
 

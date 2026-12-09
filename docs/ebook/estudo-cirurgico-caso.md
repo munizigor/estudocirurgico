@@ -1,12 +1,12 @@
 # O caso de exemplo do e-book
 
-Este documento guarda o caso que atravessa o livro. Cada capítulo mostra, antes do pedido ao leitor, o passo que a Ana dá com as mesmas três questões, e o texto de cada capítulo copia daqui o que o caso diz, para o exemplo ficar igual em todo o livro. O Igor decidiu, em 09/12/2026, que o caso é de Direito Constitucional e parte da aula 8 do Prof. Rodrigo (Direitos e deveres individuais e coletivos, no repositório `plataforma-aprove`, em `aprobatum/direito-constitucional/aulas/aula-08/`).
+Este documento guarda o caso que atravessa o livro. Cada capítulo mostra, antes do pedido ao leitor, o passo que o próprio leitor dá com as mesmas três questões, e o texto de cada capítulo copia daqui o que o caso diz, para o exemplo ficar igual em todo o livro. O Igor decidiu, em 09/12/2026, que o caso é de Direito Constitucional e parte da aula 8 do Prof. Rodrigo (Direitos e deveres individuais e coletivos, no repositório `plataforma-aprove`, em `aprobatum/direito-constitucional/aulas/aula-08/`).
 
 As três questões foram redigidas para o livro, a partir de itens do banco da aula 8, e aparecem no texto como exemplo, e não como questões de prova. O Rodrigo confere o conteúdo jurídico antes do merge de cada capítulo.
 
-## A Ana
+## Quem estuda no exemplo
 
-A Ana é uma personagem de exemplo. Ela estuda sozinha para concurso, resolve muitas questões e relê o resumo quando erra. No caso, ela já tinha relido duas vezes o resumo do art. 5º antes da bateria.
+É o próprio leitor, em segunda pessoa, e não uma personagem. O Igor decidiu assim em 09/12/2026, para o leitor se ver no lugar de quem estuda. O texto apresenta o caso como uma suposição ("imagine que você...") e avisa no capítulo 2 que as respostas do leitor podem ter sido outras e que o livro segue com as do exemplo. No caso, o leitor já tinha relido duas vezes o resumo do art. 5º antes da bateria.
 
 ## As três questões
 
@@ -29,7 +29,7 @@ Todas são de certo ou errado, sobre o art. 5º da Constituição.
 
 ## O caso, capítulo por capítulo
 
-**Capítulo 1 (Sintomas).** Na lista dos erros da semana, a Ana separa as questões 1 e 2 e marca que os dois assuntos são do art. 5º, que ela já tinha relido duas vezes.
+**Capítulo 1 (Sintomas).** Na lista dos erros da semana, o leitor separa as questões 1 e 2 e marca que os dois assuntos são do art. 5º, que ele já tinha relido duas vezes.
 
 **Capítulo 2 (Exame).** O registro das três questões:
 
@@ -41,9 +41,9 @@ Todas são de certo ou errado, sobre o art. 5º da Constituição.
 
 **Capítulo 3 (Diagnóstico).**
 
-- Questão 1, confundi: ela misturou a lista do caput do art. 5º com a dos direitos sociais do art. 6º, onde está a saúde.
+- Questão 1, confundi: o leitor misturou a lista do caput do art. 5º com a dos direitos sociais do art. 6º, onde está a saúde.
 - Questão 2, pegadinha: a palavra que enganou foi "autorização", e a operação da banca foi trocar o "prévio aviso" do texto por "prévia autorização".
-- Questão 3, esqueci: ela lembrava que era preciso decisão judicial, mas não lembrava qual dos dois casos exige o trânsito em julgado, e acertou escolhendo entre as duas versões.
+- Questão 3, esqueci: o leitor lembrava que era preciso decisão judicial, mas não lembrava qual dos dois casos exige o trânsito em julgado, e acertou escolhendo entre as duas versões.
 
 **Capítulo 4 (Tratamento).**
 
