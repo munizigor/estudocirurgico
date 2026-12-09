@@ -31,10 +31,10 @@ Cada regra recebe um de três níveis.
 | "Pegadinha": entender por que a alternativa errada enganou | Apoiado | Little et al. (2012, 2014); Marsh et al. (2007) |
 | Seis causas de erro, cada uma com seu tratamento | Escolha de desenho | Metcalfe et al. (2024); Zhang e Fiorella (2022) |
 | "Confundi": anotar os dois conceitos lado a lado | Apoiado | Kang e Pashler (2012); Birnbaum et al. (2013) |
-| Novo exame com uma questão diferente | Comprovado | Pan e Rickard (2018); Butler et al. (2017) |
+| Novo exame com uma questão diferente | Apoiado | Pan e Rickard (2018); Butler et al. (2017) |
 | Novo exame em outro dia | Comprovado | Cepeda et al. (2006); Latimier, Peyre e Ramus (2021) |
 | Intervalos crescentes (1 dia, 7 dias, 30, 60, 120) | Escolha de desenho | Latimier, Peyre e Ramus (2021); Kang et al. (2014) |
-| Alta com dois acertos com certeza e uma semana entre eles | Apoiado | Rawson e Dunlosky (2011, 2012); Vaughn, Dunlosky e Rawson (2016) |
+| Alta com dois acertos com certeza e uma semana entre eles | Escolha de desenho | Rawson e Dunlosky (2011, 2012); Vaughn, Dunlosky e Rawson (2016) |
 | Revisões depois da alta e recaída que recomeça a série | Comprovado | Rawson e Dunlosky (2011); Janes et al. (2020); Butler, Fazio e Marsh (2011) |
 | Dois erros seguidos mandam de volta à teoria | Escolha de desenho | Pyc e Rawson (2012); Kornell, Klein e Rawson (2015) |
 | Teto de 15 revisões por dia | Escolha de desenho | Nenhum estudo testou um teto diário |
@@ -114,7 +114,7 @@ A anotação "os dois conceitos lado a lado e a diferença entre eles" é, porta
 
 ### Uma questão diferente
 
-O método pede uma questão diferente sobre o mesmo ponto, e não a mesma questão de novo. Em quatro experimentos, responder três questões diferentes sobre um conceito levou a melhor desempenho em questões novas do que responder a mesma questão três vezes (Butler et al., 2017). Antes disso, outro estudo já tinha mostrado que fazer testes repetidos, em vez de reler, melhorava o desempenho uma semana depois em questões novas de inferência, inclusive sobre outros assuntos (Butler, 2010). A metanálise sobre transferência reuniu 192 efeitos de 122 experimentos (10.382 participantes) e encontrou que o aprendizado com testes se transfere para outras questões (d = 0,40), sobretudo entre formatos diferentes e para questões de aplicação e de inferência (Pan e Rickard, 2018). Os autores alertam que, sem as condições que favorecem a transferência, o efeito pode ser pequeno. Uma delas é a recuperação elaborada, que é o que a questão diferente exige.
+O método pede uma questão diferente sobre o mesmo ponto, e não a mesma questão de novo. Em quatro experimentos, responder três questões diferentes sobre um conceito levou a melhor desempenho em questões novas do que responder a mesma questão três vezes (Butler et al., 2017). Antes disso, outro estudo já tinha mostrado que fazer testes repetidos, em vez de reler, melhorava o desempenho uma semana depois em questões novas de inferência, inclusive sobre outros assuntos (Butler, 2010). A metanálise sobre transferência reuniu 192 efeitos de 122 experimentos (10.382 participantes) e encontrou que o aprendizado com testes se transfere para outras questões (d = 0,40), sobretudo entre formatos diferentes e para questões de aplicação e de inferência (Pan e Rickard, 2018). Os autores alertam que, sem as condições que favorecem a transferência, o efeito pode ser pequeno. Uma delas é a recuperação elaborada, que é o que a questão diferente exige. Quando corrigiram o viés de publicação, o efeito dessas condições quase não mudou, mas a transferência prevista sem nenhuma delas caiu bastante e muitas vezes chegou a zero. Por isso a regra fica como apoiada: a direção é clara, mas o ganho depende de a questão nova pedir uma recuperação elaborada e de como ela se liga à primeira.
 
 ### Em outro dia
 
@@ -158,7 +158,7 @@ O ponto recebe alta com dois acertos com certeza, com pelo menos uma semana entr
 
 O estudo de referência reuniu mais de 100 mil respostas de 533 estudantes. O critério de acertos na primeira sessão perdeu importância à medida que as sessões de reaprendizado se somaram, e as sessões espaçadas tiveram grande efeito na retenção de um a quatro meses, com pouco custo de tempo. A recomendação foi acertar três vezes na primeira sessão e depois reaprender três vezes, com intervalos amplos (Rawson e Dunlosky, 2011). Numa revisão posterior, os mesmos autores apontam um esquema ainda mais econômico: um acerto na primeira sessão e um acerto em cada uma de três ou quatro sessões seguintes (Rawson e Dunlosky, 2012). Outro estudo confirmou que exigir mais acertos na primeira sessão não compensa quando haverá sessões de reaprendizado, e que o tempo deve ir para as sessões espaçadas (Vaughn, Dunlosky e Rawson, 2016).
 
-O caderno está alinhado com isso. Ele pede um acerto por sessão, em dias diferentes, e soma cinco sessões até a revisão de 120 dias. A exigência de certeza acrescenta um critério de monitoramento, parecido com a técnica em que o próprio aluno julga a qualidade da resposta e esse julgamento define a próxima revisão (Rawson e Dunlosky, 2013).
+O caderno segue esse princípio, mas o critério de alta é uma escolha do método. Nenhum estudo do acervo testou dois acertos com certeza e uma semana entre eles como sinal de que o ponto pode sair da revisão, e os estudos usam três sessões de reaprendizado ou mais. O caderno compensa isso com as revisões depois da alta: ele pede um acerto por sessão, em dias diferentes, e soma cinco sessões até a revisão de 120 dias. A exigência de certeza acrescenta um critério de monitoramento, parecido com a técnica em que o próprio aluno julga a qualidade da resposta e esse julgamento define a próxima revisão (Rawson e Dunlosky, 2013).
 
 Fora do laboratório, o reaprendizado sucessivo melhorou em pelo menos 10% o desempenho numa prova difícil que valia nota (d de 0,54 a 1,10) (Janes et al., 2020). Há um limite conhecido: com procedimentos de matemática, o ganho foi pequeno (d = 0,28) (Rawson, Dunlosky e Janes, 2020).
 
@@ -173,6 +173,8 @@ A regra de recaída, em que qualquer erro num ponto com alta recomeça a série,
 5. Apresentar o teto diário e a volta à teoria depois de dois erros como regras práticas do método (seção 5).
 6. Avisar que, em matemática e raciocínio lógico, a evidência é mais fraca e pode ser preciso mais prática (seções 1 e 7).
 7. Avisar o candidato mais velho de que o erro cometido com certeza pode pedir mais revisões (seção 3).
+8. Dizer que a pesquisa apoia treinar com uma questão diferente, sem dizer que isso está comprovado, porque o ganho depende de como a questão nova se liga à primeira (seção 4).
+9. Apresentar a alta com dois acertos e uma semana entre eles como critério do método, inspirado no reaprendizado sucessivo, e explicar que as revisões de 30, 60 e 120 dias completam as sessões que os estudos usam (seção 7).
 
 ## O que ainda falta pesquisar
 
