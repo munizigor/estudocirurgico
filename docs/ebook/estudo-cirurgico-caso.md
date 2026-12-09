@@ -63,4 +63,14 @@ Todas são de certo ou errado, sobre o art. 5º da Constituição.
 | Art. 5º, XVI: direito de reunião | Questão diferente | Certo | Na dúvida | Certo | Acerto na dúvida, continua pendente |
 | Art. 5º, XIX: dissolução e suspensão de associações | De memória | Respondeu "trânsito em julgado para dissolver, decisão judicial para suspender" | Com certeza | Confere com o verso do cartão | Acerto com certeza |
 
-**Capítulos 6 e 7.** A preencher quando os capítulos forem escritos, com as datas de revisão e a alta dos mesmos três pontos. Pela regra do caderno (`js/nucleo/agenda.js`), o primeiro acerto com certeza depois de uma pendência marca o próximo retorno para sete dias depois, e o acerto na dúvida mantém o retorno no dia seguinte.
+**Capítulo 6 (Acompanhamento).** O dia 1 é o da bateria, do diagnóstico e do tratamento, e o dia 2 é o do novo exame do capítulo 5. A agenda segue a regra do caderno (`js/nucleo/agenda.js`): erro ou acerto na dúvida, retorno no dia seguinte; primeiro acerto com certeza depois de uma pendência, retorno sete dias depois.
+
+| Ponto | Resultado no dia 2 | Próximo retorno |
+| --- | --- | --- |
+| Art. 5º, caput: os cinco direitos | Acerto com certeza | Dia 9 |
+| Art. 5º, XVI: direito de reunião | Acerto na dúvida | Dia 3 |
+| Art. 5º, XIX: dissolução e suspensão de associações | Acerto com certeza, de memória | Dia 9 |
+
+No dia 3, o ponto do direito de reunião volta com outra questão redigida para o livro: "O exercício do direito de reunião em local aberto ao público depende de prévia autorização da autoridade competente, que pode negá-la quando houver outra reunião marcada para o mesmo local." Gabarito: errado (art. 5º, XVI, dispensa a autorização e exige só o aviso prévio). O leitor marca errado, com certeza, e acerta; o próximo retorno fica para o dia 10. O capítulo também mostra, como hipótese, que um erro no dia 3 e outro no dia 4 mandariam o leitor de volta à teoria.
+
+**Capítulo 7 (Alta).** A preencher quando o capítulo for escrito. Pela regra do caderno, o segundo acerto com certeza, com pelo menos sete dias desde o primeiro, dá alta ao ponto: os pontos do caput e das associações podem receber alta no dia 9, e o do direito de reunião no dia 10.
