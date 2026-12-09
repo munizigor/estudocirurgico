@@ -2,42 +2,45 @@
 
 Proposta de sumário do e-book, à espera do ok do Igor. Nenhum capítulo é escrito antes disso.
 
-O sumário parte da ficha (`docs/ebook/estudo-cirurgico.md`) e da revisão de literatura (`docs/revisao-de-literatura.md`). O livro segue a abordagem médica do método: cada capítulo é uma etapa do atendimento (exame, diagnóstico, tratamento, novo exame, acompanhamento e alta), na ordem em que o leitor vive cada uma. Uma abertura curta apresenta essa ideia antes do primeiro capítulo. O livro é curto, com cerca de 30 páginas, então cada capítulo tem quatro ou cinco páginas, e o exame, que reúne mais regras, se divide em subcapítulos.
+O sumário parte da ficha (`docs/ebook/estudo-cirurgico.md`) e da revisão de literatura (`docs/revisao-de-literatura.md`). O livro segue a ordem de uma consulta médica: primeiro os sintomas, que o leitor sente, e depois o exame, o diagnóstico, o tratamento, o novo exame, o acompanhamento e a alta, que são as etapas do método. O livro é curto, com cerca de 30 páginas, então cada capítulo tem quatro ou cinco páginas, e o exame, que reúne mais regras, se divide em subcapítulos.
 
 Cada capítulo diz as afirmações no nível que a revisão dá, e o que é escolha do método aparece como escolha do método. As 17 afirmações da ficha estão distribuídas entre os capítulos, e cada uma aparece uma vez só.
 
-## Abertura: o estudo como um atendimento
+## 1. Sintomas
 
-**Objetivo:** apresentar o método como um atendimento médico ao próprio erro, com as seis etapas que os capítulos vão seguir, e dizer a tese do livro.
-
-A abertura não traz afirmação nova. Ela só anuncia o que os capítulos provam.
-
-## 1. Exame
-
-**Objetivo:** mostrar que o atendimento começa pela questão, e não pela releitura, e que cada questão resolvida é registrada com o gabarito e com a certeza.
-
-### 1.1 Resolver questões ensina mais do que reler
+**Objetivo:** abrir o livro pela queixa do leitor, que resolve muitas questões e erra as mesmas coisas sem saber por quê, e mostrar por que reler dá a sensação de que aprendeu sem fixar. O capítulo termina apresentando o método como um atendimento ao próprio erro, com as etapas que os próximos capítulos seguem, e diz a tese do livro.
 
 | Afirmação | Nível | Fonte na revisão |
 | --- | --- | --- |
 | Aprender resolvendo questões, e não relendo | comprovado | seção 1 |
+
+Ajuste da revisão que vale aqui: em matemática e raciocínio lógico, a evidência é mais fraca.
+
+## 2. Exame
+
+**Objetivo:** mostrar que o atendimento começa pela questão e que cada questão resolvida é registrada com o gabarito e com a certeza.
+
+### 2.1 A questão como exame
+
+| Afirmação | Nível | Fonte na revisão |
+| --- | --- | --- |
 | Questão de múltipla escolha serve como treino | comprovado | seção 1 |
 
-### 1.2 Registrar o gabarito de toda questão
+### 2.2 Registrar o gabarito de toda questão
 
 | Afirmação | Nível | Fonte na revisão |
 | --- | --- | --- |
 | Registrar o gabarito de toda questão, inclusive a que acertou | comprovado | seção 3 |
 
-### 1.3 Marcar a certeza
+### 2.3 Marcar a certeza
 
 | Afirmação | Nível | Fonte na revisão |
 | --- | --- | --- |
 | Marcar a certeza e tratar o acerto na dúvida como pendência | apoiado | seção 2 |
 
-Ajustes da revisão que valem aqui: avisar que a questão de múltipla escolha também pode ensinar errado, e por isso o gabarito precisa ser registrado, e que em matemática e raciocínio lógico a evidência é mais fraca.
+Ajuste da revisão que vale aqui: avisar que a questão de múltipla escolha também pode ensinar errado, e por isso o gabarito precisa ser registrado.
 
-## 2. Diagnóstico: por que você errou
+## 3. Diagnóstico: por que você errou
 
 **Objetivo:** apresentar as seis causas de erro e as duas que pedem mais cuidado, a pegadinha e o "confundi".
 
@@ -49,7 +52,7 @@ Ajustes da revisão que valem aqui: avisar que a questão de múltipla escolha t
 
 Ajuste da revisão que vale aqui: as seis causas são uma ferramenta do método, apoiada no princípio de aprender com o erro, e não uma classificação validada por pesquisa.
 
-## 3. Tratamento: corrigir o erro no próprio material
+## 4. Tratamento: corrigir o erro no próprio material
 
 **Objetivo:** mostrar que todo erro pede a resposta certa com explicação, que o erro cometido com certeza merece atenção especial e que a correção vai para o material do próprio leitor.
 
@@ -61,7 +64,7 @@ Ajuste da revisão que vale aqui: as seis causas são uma ferramenta do método,
 
 Ajustes da revisão que valem aqui: a anotação prepara o novo exame e não o substitui, e o candidato mais velho pode precisar de mais revisões para o erro cometido com certeza.
 
-## 4. Novo exame: outra questão, em outro dia
+## 5. Novo exame: outra questão, em outro dia
 
 **Objetivo:** explicar por que o ponto volta em outro dia e com uma questão diferente.
 
@@ -72,7 +75,7 @@ Ajustes da revisão que valem aqui: a anotação prepara o novo exame e não o s
 
 Ajuste da revisão que vale aqui: dizer que a pesquisa apoia treinar com uma questão diferente, sem dizer que isso está comprovado.
 
-## 5. Acompanhamento: quando revisar e quando voltar à teoria
+## 6. Acompanhamento: quando revisar e quando voltar à teoria
 
 **Objetivo:** apresentar a agenda de revisões, a volta à teoria depois de dois erros e o teto diário como regras práticas do método.
 
@@ -82,9 +85,9 @@ Ajuste da revisão que vale aqui: dizer que a pesquisa apoia treinar com uma que
 | Dois erros seguidos mandam de volta à teoria | escolha de desenho | seção 5 |
 | Teto de 15 revisões por dia | escolha de desenho | seção 5 |
 
-Ajuste da revisão que vale aqui: o espaçamento está comprovado (capítulo 4), mas os intervalos crescentes, o teto e a volta à teoria são escolhas do método, e o capítulo diz isso com essas palavras.
+Ajuste da revisão que vale aqui: o espaçamento está comprovado (capítulo 5), mas os intervalos crescentes, o teto e a volta à teoria são escolhas do método, e o capítulo diz isso com essas palavras.
 
-## 6. Alta: quando o ponto está resolvido
+## 7. Alta: quando o ponto está resolvido
 
 **Objetivo:** mostrar quando o ponto sai da lista, por que ele ainda volta depois da alta e o que acontece quando o leitor erra de novo.
 
