@@ -56,6 +56,7 @@ A raiz (`index.html`) é a página de apresentação do curso, com o botão que 
 - `editais/`: os editais modelo em JSON, com disciplinas, assuntos e número de questões.
 - `docs/contrato-de-dados.md`: o contrato de dados da lógica (entidades, vocabulário, o que cada cálculo devolve e o que fica para a interface). É o documento de quem vai fazer as telas.
 - `docs/pedidos-ao-back-end.md`: o que faltou na lógica e na fachada durante a construção das telas.
+- `docs/revisao-de-literatura.md`: a pesquisa que sustenta cada regra do método, com o nível de evidência de cada uma e o que ajustar no material do curso.
 - `caderno/sw.js`: o service worker, que só controla o caderno. Todo arquivo novo de `js/`, de `editais/` ou da marca precisa entrar na lista dele, e um teste confere isso.
 - `testes/`: os testes, descritos abaixo.
 
