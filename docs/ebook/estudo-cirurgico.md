@@ -7,7 +7,7 @@ Atualizada em 09/12/2026.
 ## O livro
 
 - **Título provisório:** Estudo Cirúrgico.
-- **Autor:** Igor Muniz.
+- **Autor:** Igor Muniz e Rodrigo Augusto, em coautoria. Os dois nomes vão na capa e nos créditos.
 - **Produto:** o curso Estudo Cirúrgico e o caderno digital deste repositório (README).
 
 ## O leitor
@@ -61,6 +61,8 @@ As regras do método, com o nível da revisão de literatura (`docs/revisao-de-l
 
 A voz é a do Igor, na skill `voz` do plugin `metodo`, no palco "E-book". Aqui fica só o que muda neste livro.
 
+- **Quem narra:** o Igor, em primeira pessoa quando o texto fala do autor. O Rodrigo aparece na capa e nos créditos, e não como narrador.
+- **A revisão do coautor:** o texto segue a voz do Igor, e o Rodrigo lê cada capítulo e pode pedir ajustes antes do ok do Igor.
 - **O tom dentro da voz:** leve, com a ciência por trás. O livro conversa com o concurseiro, explica cada etapa com um exemplo de questão e cita a pesquisa em uma frase, sem virar artigo.
 - **As histórias do Igor que o livro pode usar:** a preencher. Nos capítulos, o lugar de cada história fica marcado para o Igor escrever.
 
