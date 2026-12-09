@@ -20,6 +20,8 @@ Na prova feita 5 minutos depois do estudo, quem tinha relido o texto lembrava ma
 
 Esse é o sintoma que você sente. A releitura deixa o assunto familiar, você reconhece cada frase do resumo e sai da sessão de estudo com a impressão de que sabe, mas reconhecer o texto não é o mesmo que conseguir responder a questão quando ela chega sem o texto ao lado.
 
+[ilustração: dois estudantes na sala de espera de um consultório, um com o resumo aberto e cara de confiante, o outro resolvendo questões. Ao lado, uma ficha mostra quanto cada um lembrava minutos depois do estudo e uma semana depois, sem números, só a inversão entre os dois. A imagem ajuda o leitor a ver que a confiança de quem relê não acompanha o que ele lembra.]
+
 A grande revisão das técnicas de estudo chegou à mesma conclusão por outro caminho. Ela classificou os testes práticos e a prática espaçada como as duas técnicas de maior utilidade e deixou a releitura e o grifo entre as de baixa utilidade (Dunlosky et al., 2013). Mesmo assim, quando estudam sozinhos, a maioria dos estudantes relê as anotações e poucos se testam (Karpicke, Butler e Roediger, 2009). Se você tem o hábito de reler, então, está fazendo o que a maioria faz.
 
 ## O que a pesquisa mostra sobre resolver questões
@@ -34,8 +36,6 @@ Há uma ressalva que vale para quem estuda matemática e raciocínio lógico. Nu
 
 Se resolver questões ensina mais do que reler, você pode estar se perguntando por que continua errando as mesmas coisas, já que resolve muitas. A resposta está no que acontece depois do erro. Quando a questão errada vira só um número no seu desempenho, e o assunto dela volta para a pilha da releitura, o erro não foi tratado, e nada no seu estudo garante que ele não volte na prova.
 
-A tese deste livro é que quem aprende com cada erro, no tempo certo, rende mais do que quem resolve mais questões. O método que os próximos capítulos ensinam trata cada erro como um paciente que chega para ser atendido. O atendimento começa pelo exame, que é a própria questão, registrada com o gabarito e com a certeza que você tinha ao responder. Depois vem o diagnóstico, em que você descobre por que errou, e o tratamento, em que corrige o erro no seu próprio material. O ponto volta num novo exame, com outra questão e em outro dia, segue em acompanhamento com data marcada para voltar e só sai da sua lista quando recebe alta.
-
-Cada etapa tem um capítulo, e em cada um você vai ver o que a pesquisa mostra, o que ela apoia com ressalva e o que é escolha do método. Tudo parte da ideia deste capítulo: reler dá a sensação de que você aprendeu, mas é resolvendo questões que você aprende de fato.
+É desse ponto que o método parte. Ele trata cada erro como um paciente que chega para ser atendido, e o atendimento começa pelo exame, que é a própria questão. Por isso o primeiro passo é olhar de outro jeito para as questões que você já resolve. Tudo parte da ideia deste capítulo: reler dá a sensação de que você aprendeu, mas é resolvendo questões que você aprende de fato.
 
 Antes de passar ao próximo capítulo, separe as questões que você errou nesta semana e marque, em cada uma, se o assunto dela é um que você já tinha relido. Com essa lista na mão, o capítulo 2 começa o atendimento pelo exame e mostra o que registrar de cada questão que você resolve, inclusive das que acertou.

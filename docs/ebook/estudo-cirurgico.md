@@ -64,9 +64,15 @@ A voz é a do Igor, na skill `voz` do plugin `metodo`, no palco "E-book". Aqui f
 - **O tom dentro da voz:** leve, com a ciência por trás. O livro conversa com o concurseiro, explica cada etapa com um exemplo de questão e cita a pesquisa em uma frase, sem virar artigo.
 - **As histórias do Igor que o livro pode usar:** a preencher. Nos capítulos, o lugar de cada história fica marcado para o Igor escrever.
 
+## As ilustrações
+
+- **Se o livro tem ilustrações:** sim, e elas são parte importante do livro.
+- **A direção:** imagens de livro guia, que mostram o passo a passo do método, com a temática médica do livro (a consulta, a ficha de atendimento, o prontuário). Elas não seguem o estilo dos desenhos das aulas de RLM.
+- **Como são feitas:** no passo da forma, e podem ser geradas pela API da OpenAI. Nos capítulos, o lugar de cada ilustração fica marcado com o que ela mostra.
+
 ## O tamanho
 
-- **Capítulos:** sete, do sumário aprovado em 09/12/2026 (`docs/ebook/estudo-cirurgico-sumario.md`): sintomas, exame, diagnóstico, tratamento, novo exame, acompanhamento e alta.
+- **Capítulos:** uma Introdução e sete capítulos, do sumário aprovado em 09/12/2026 (`docs/ebook/estudo-cirurgico-sumario.md`): sintomas, exame, diagnóstico, tratamento, novo exame, acompanhamento e alta.
 - **Páginas:** cerca de 30, um guia curto do método.
 
 ## Onde fica o texto
