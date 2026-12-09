@@ -242,11 +242,11 @@ Larsen, D. P., Butler, A. C. e Roediger, H. L. (2009). Repeated testing improves
 
 Larsen, D. P., Butler, A. C. e Roediger, H. L. (2013). Comparative effects of test-enhanced learning and self-explanation on long-term retention. *Medical Education*. https://doi.org/10.1111/medu.12141
 
+Latimier, A., Peyre, H. e Ramus, F. (2021). A meta-analytic review of the benefit of spacing out retrieval practice episodes on retention. *Educational Psychology Review*. https://doi.org/10.1007/s10648-020-09572-8
+
 Little, J. L. et al. (2012). Multiple-choice tests exonerated, at least of some charges: Fostering test-induced learning and avoiding test-induced forgetting. *Psychological Science*. https://consensus.app/papers/details/w:7606f6fa-7228-4f3f-9a7b-c994198b4fc1/?utm_source=claude_desktop
 
 Little, J. L. et al. (2014). Optimizing multiple-choice tests as tools for learning. *Memory & Cognition*. https://consensus.app/papers/details/w:491aacd8-f5a0-4678-9ac5-10824ca82bd8/?utm_source=claude_desktop
-
-Latimier, A., Peyre, H. e Ramus, F. (2021). A meta-analytic review of the benefit of spacing out retrieval practice episodes on retention. *Educational Psychology Review*. https://doi.org/10.1007/s10648-020-09572-8
 
 Marsh, E. J. et al. (2007). The memorial consequences of multiple-choice testing. *Psychonomic Bulletin & Review*. https://consensus.app/papers/details/w:5768780c-4b70-4994-af63-c85fda5e4086/?utm_source=claude_desktop
 
