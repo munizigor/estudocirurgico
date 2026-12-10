@@ -2,7 +2,7 @@
 
 No domingo seguinte, Lia mostrou a lista com as três fragilidades. "Pronto, tio. Agora é só estudar de novo esses três pontos."
 
-"Antes, deixa eu te dizer uma coisa boa sobre essa lista. A questão não serve só para testar. Ela revela as suas fragilidades, e é muito melhor descobrir agora, no treino, do que no dia da prova. Eu prefiro achar a pressão alta num check-up do que no pronto-socorro. O treino é a sua chance de corrigir antes."
+"Antes, deixa eu te dizer uma coisa boa sobre essa lista. A questão não serve só para testar. Ela revela as suas fragilidades, e é muito melhor descobrir agora, no treino, do que no dia da prova. Eu prefiro achar a rachadura na vistoria do que no dia em que a parede cai. O treino é a sua chance de corrigir antes."
 
 ## Os seis passos depois do erro
 
@@ -31,13 +31,13 @@ Lia passou a fazer cinco perguntas depois de cada fragilidade:
 
 As perguntas 1 e 4 são o diagnóstico, que vem logo abaixo. As perguntas 2, 3 e 5 já preparam o tratamento, que é o assunto do próximo domingo.
 
-## Antes do remédio, a causa
+## Antes do reparo, a causa
 
-"Quando alguém chega com febre, eu não dou o mesmo remédio para todo mundo", disse Wilson. "A febre é só um sinal. Ela pode vir de uma gripe, de uma infecção na garganta ou de outra coisa. Se eu não descobrir a causa, posso passar o remédio errado."
+"Quando aparece uma rachadura, eu não conserto todas do mesmo jeito", disse Wilson. "A rachadura é só um sinal. Ela pode vir da fundação que afundou, de uma infiltração ou do calor que dilata o concreto. Se eu só passar massa por cima, sem descobrir a causa, a rachadura volta."
 
 Com os erros é igual. Errar é o sinal. Antes de tratar, você precisa descobrir por que errou, porque cada causa pede um tratamento diferente.
 
-[ilustração g-cena-05: a Lia e o tio Wilson, lado a lado à mesa, olham a ficha das questões. Ao lado, três frascos de remédio de cores diferentes.]
+[ilustração g-cena-05: a Lia e o tio Wilson, lado a lado à mesa, olham a folha das questões. Ao lado, três ferramentas diferentes: um nível, uma colher de pedreiro e um martelo.]
 
 ## As seis causas
 
@@ -58,7 +58,7 @@ Wilson ajudou a Lia a montar uma lista com as seis causas de erro. Elas se divid
 - **Pegadinha.** A banca trocou de propósito uma palavra da lei para a frase parecer certa, e você não viu a troca.
 - **Desatenção.** Você sabia a matéria e entendeu a frase, mas errou por distração, como não ver que a questão pedia a alternativa incorreta.
 
-[ilustração 03-quadro-de-diagnostico: o quadro com os três grupos de causas, as seis causas e um frasco de remédio para cada uma.]
+[ilustração g-quadro-de-diagnostico: o quadro com os três grupos de causas, as seis causas e uma etiqueta com o reparo de cada uma.]
 
 As três causas de leitura são as que mais se misturam. Para separar, Lia aprendeu a fazer três perguntas, nesta ordem:
 
@@ -66,11 +66,11 @@ As três causas de leitura são as que mais se misturam. Para separar, Lia apren
 2. A frase era difícil e você entendeu outra coisa? Então foi interpretei mal.
 3. Você sabia, entendeu e mesmo assim errou ao ler ou ao marcar? Então foi desatenção.
 
-## Sem mentir para o médico
+## Sem esconder a causa
 
-Wilson deu um aviso. "Tem paciente que mente para o médico, porque tem vergonha. Aí o tratamento não funciona."
+Wilson deu um aviso. "Tem morador que esconde do engenheiro o vazamento que ele mesmo causou, porque tem vergonha. Aí o reparo não resolve."
 
-No estudo, a vergonha aparece de outro jeito. Quando você erra um assunto que já estudou, dá vontade de escrever "desatenção", que parece mais leve do que "não sabia". Só que a causa errada leva ao remédio errado. Escolha a causa que explica o que aconteceu de verdade.
+No estudo, a vergonha aparece de outro jeito. Quando você erra um assunto que já estudou, dá vontade de escrever "desatenção", que parece mais leve do que "não sabia". Só que a causa errada leva ao reparo errado. Escolha a causa que explica o que aconteceu de verdade.
 
 ## O diagnóstico da Lia
 
@@ -82,7 +82,7 @@ Lia olhou cada questão e escreveu a causa:
 | 2. Direito de reunião | Pegadinha | A banca trocou "aviso" por "autorização" |
 | 3. Associações | Esqueci | Ela não lembrava em qual caso a lei exige o trânsito em julgado |
 
-[ilustração 03-confundi-lado-a-lado: as duas listas lado a lado, a do caput do art. 5º e a do art. 6º, com a diferença no meio: a saúde só está no art. 6º, e a segurança está nas duas.]
+[ilustração g-confundi-lado-a-lado: as duas listas lado a lado, a do caput do art. 5º e a do art. 6º, com a diferença no meio: a saúde só está no art. 6º, e a segurança está nas duas.]
 
 ## Faça agora
 

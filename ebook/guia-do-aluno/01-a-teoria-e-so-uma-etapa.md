@@ -8,15 +8,15 @@ Wilson perguntou o que ela fazia quando errava uma questão.
 
 "Eu leio o comentário e depois releio o resumo", respondeu Lia.
 
-"Então você faz como um paciente que lê a bula do remédio toda semana, mas nunca toma o remédio. Ele conhece a bula de cor e continua doente."
+"Então você faz como alguém que lê o manual da furadeira toda semana e nunca fura a parede. Conhece o manual de cor, e o quadro continua no chão."
 
-[ilustração g-cena-01: à mesa do almoço, a Lia apoia o rosto na mão, desanimada, ao lado do resumo todo grifado. O tio Wilson segura a caixa de um remédio e a bula.]
+[ilustração g-cena-01: à mesa do almoço, a Lia apoia o rosto na mão, desanimada, ao lado do resumo todo grifado. O tio Wilson mostra o manual de uma furadeira numa mão e a furadeira na outra.]
 
 ## Da teoria ao domínio
 
 Wilson pegou um guardanapo e desenhou três caixas. Na primeira, escreveu "teoria". Na última, "domínio". No meio, "processo de construção".
 
-"A teoria é só a primeira etapa. É a aula, o livro, o resumo. Ela apresenta o assunto, e isso é importante. Mas quem sai da aula ainda não domina nada. O domínio é construído no meio do caminho, e quem faz essa construção são as questões."
+"A teoria é como o projeto de uma casa. Ele é importante, porque mostra como a casa vai ser. Mas ninguém mora num projeto. A casa é levantada tijolo por tijolo, e no estudo quem levanta a casa são as questões. A teoria é só a primeira etapa."
 
 [ilustração g-teoria-ao-dominio: três etapas lado a lado: a teoria, que apresenta o assunto; o processo de construção, com as questões; e o domínio.]
 
@@ -30,7 +30,7 @@ O maior obstáculo de quem estuda é o esquecimento. O que você estudou hoje co
 
 Wilson contou para a Lia sobre um estudo famoso. Dois grupos de estudantes leram o mesmo texto. O primeiro grupo releu o texto. O segundo grupo fechou o texto e fez testes sobre ele. Cinco minutos depois do estudo, quem releu lembrou um pouco mais. Dois dias depois, a situação virou, e quem fez testes passou a lembrar mais. Uma semana depois, quem fez testes continuava na frente.
 
-[ilustração 01-sala-de-espera: um estudante releu o resumo e diz "já sei!", e outro resolveu questões. O gráfico ao lado mostra quanto cada um lembrou do texto cinco minutos, dois dias e uma semana depois.]
+[ilustração g-reler-ou-testar: um estudante releu o resumo e diz "já sei!", e outro resolveu questões. O gráfico ao lado mostra quanto cada um lembrou do texto cinco minutos, dois dias e uma semana depois.]
 
 "Por que reler engana tanto?", perguntou Lia.
 

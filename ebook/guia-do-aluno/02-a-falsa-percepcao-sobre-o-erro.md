@@ -4,9 +4,9 @@ Lia passou a semana trocando a releitura por questões. No domingo seguinte, che
 
 Wilson deixou a Lia terminar. "Você disse três frases. Vamos olhar uma de cada vez, porque nenhuma delas é verdade."
 
-Ele pegou um exame de sangue que estava sobre a mesa. "Quando alguém faz um check-up e o exame mostra o colesterol alto, o exame não piorou a saúde da pessoa. O colesterol já estava alto antes. O exame só mostrou. Com as questões é a mesma coisa. Os erros que apareceram nesta semana já estavam aí. A releitura escondia, e as questões mostraram."
+Ele pegou o laudo de uma vistoria que estava sobre a mesa. "Quando eu faço a vistoria de um prédio e encontro uma rachadura, não fui eu que rachei a parede. A rachadura já estava lá. A vistoria só mostrou. Com as questões é a mesma coisa. Os erros que apareceram nesta semana já estavam aí. A releitura escondia, e as questões mostraram."
 
-[ilustração g-cena-02: a Lia, desanimada, olha uma pilha de folhas de questões cheias de marcas. O tio Wilson, calmo, mostra a ela o resultado de um exame de sangue e aponta uma linha destacada.]
+[ilustração g-cena-02: a Lia, desanimada, olha uma pilha de folhas de questões cheias de marcas. O tio Wilson, calmo, mostra a ela o laudo de uma vistoria, com o desenho de uma parede rachada, e aponta a rachadura.]
 
 ## "Estou estudando errado"
 
@@ -14,7 +14,7 @@ Quando a gente troca a leitura pelas questões, é normal errar mais no começo.
 
 ## "Não estou evoluindo"
 
-Lia mediu a evolução pela porcentagem de acerto do dia. Wilson explicou que esse número engana. "Ele sobe e desce com o assunto do dia. Num dia você faz questões de um assunto novo, no outro faz questões mais difíceis. A porcentagem muda, e você não aprendeu nem esqueceu nada por causa disso."
+Lia media a evolução pela porcentagem de acerto do dia. Wilson explicou que esse número engana. "Ele sobe e desce com o assunto do dia. Num dia você faz questões de um assunto novo, no outro faz questões mais difíceis. A porcentagem muda, e você não aprendeu nem esqueceu nada por causa disso."
 
 A evolução aparece de outro jeito. Ela aparece quando um ponto que você errava para de dar erro e continua firme semanas depois. É isso que o método vai acompanhar.
 
@@ -26,7 +26,7 @@ A evolução aparece de outro jeito. Ela aparece quando um ponto que você errav
 
 "Então você sabe muita coisa. Agora olhe as quinze que você errou e veja de que assunto elas são."
 
-Lia separou as questões erradas e percebeu que elas se repetiam em poucos assuntos. Várias eram do art. 5º, o mesmo artigo das questões da semana anterior. "Nenhum médico diz para o paciente que está tudo doente", disse Wilson. "O exame mostra onde está o problema, e é ali que a gente trata."
+Lia separou as questões erradas e percebeu que elas se repetiam em poucos assuntos. Várias eram do art. 5º, o mesmo artigo das questões da semana anterior. "Nenhum engenheiro condena um prédio inteiro por causa de três rachaduras", disse Wilson. "A vistoria mostra onde está o problema, e é ali que a gente conserta."
 
 ## Faça agora
 

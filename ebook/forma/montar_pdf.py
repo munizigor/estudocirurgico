@@ -22,7 +22,7 @@ FORMA = RAIZ / "ebook" / "forma"
 ARGS = [a for a in sys.argv[1:] if a != "--guia"]
 GUIA = "--guia" in sys.argv[1:]
 
-AUTORES = "Igor Muniz e Rodrigo Augusto"
+AUTORES = "Rodrigo Augusto e Igor Muniz" if "--guia" in sys.argv[1:] else "Igor Muniz e Rodrigo Augusto"
 DATA = "Dezembro de 2026"
 
 if GUIA:
@@ -53,48 +53,64 @@ ICONE_ILUSTRACAO = """<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" 
 LINHA_ABERTURA = """<svg viewBox="0 0 400 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14 H250 L258 6 L266 24 L276 1 L284 14 H392" fill="none" stroke="#c8553d" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/><circle cx="396" cy="14" r="3" fill="#0f4f4a"/></svg>"""
 
 
-ESTILO_EXTRA = ('<style>@page { @top-left { content: "O ciclo de domínio do erro"; } }</style>' if GUIA else "")
+COTA = """<svg viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 10 H398 M2 3 V17 M398 3 V17" fill="none" stroke="#3b6b9a" stroke-width="1.1" vector-effect="non-scaling-stroke"/><path d="M-2 14 L6 6 M394 14 L402 6" fill="none" stroke="#d9691c" stroke-width="1.8" vector-effect="non-scaling-stroke"/></svg>"""
+if GUIA:
+    LINHA_ABERTURA = COTA
+
+ESQUADRO = ("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'>"
+            "<path d='M3 17 V3 L17 17 Z' fill='none' stroke='%23d9691c' stroke-width='1.7' stroke-linejoin='round'/>"
+            "<path d='M6.6 13.6 V10 L10.2 13.6 Z' fill='none' stroke='%23d9691c' stroke-width='1.2'/></svg>")
+
+ESTILO_GUIA = f"""<style>
+:root {{ --verde: #1d3a5f; --verde-medio: #3b6b9a; --verde-claro: #e4ecf4; --papel: #f4f1ea; --tinta: #1e2630;
+  --cinza: #5b6573; --coral: #d9691c; --coral-claro: #fbe8d6; }}
+@page {{ @top-left {{ content: "O ciclo de domínio do erro"; }} }}
+.guia section.receita h2::before {{ content: ""; width: 5mm; height: 5mm; background: url("{ESQUADRO}") center/contain no-repeat; }}
+</style>"""
+
+ESTILO_EXTRA = (ESTILO_GUIA if GUIA else "")
 
 
 def capa_guia():
+    """Capa do guia: o ciclo em traço de desenho técnico, sobre o papel de planta."""
     import math
+    azul, medio, laranja, laranja_claro, cinza = "#1d3a5f", "#3b6b9a", "#d9691c", "#fbe8d6", "#5b6573"
     grade = []
     for i in range(0, 149, 5):
-        grade.append(f'<line x1="{i}" y1="0" x2="{i}" y2="210" stroke="#2f7d73" stroke-opacity=".08" stroke-width=".15"/>')
+        forte = i % 25 == 0
+        grade.append(f'<line x1="{i}" y1="0" x2="{i}" y2="210" stroke="{medio}" stroke-opacity="{.2 if forte else .1}" stroke-width="{.3 if forte else .15}"/>')
     for j in range(0, 211, 5):
-        grade.append(f'<line x1="0" y1="{j}" x2="148" y2="{j}" stroke="#2f7d73" stroke-opacity=".08" stroke-width=".15"/>')
+        forte = j % 25 == 0
+        grade.append(f'<line x1="0" y1="{j}" x2="148" y2="{j}" stroke="{medio}" stroke-opacity="{.2 if forte else .1}" stroke-width="{.3 if forte else .15}"/>')
     cx, cy, r = 92, 143, 26
-    partes = []
-    partes.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#2f7d73" stroke-width=".9" stroke-opacity=".55"/>')
-    for k in range(6):
-        a = math.radians(-90 + 60 * k + 30)
-        x, y = cx + r * math.cos(a), cy + r * math.sin(a)
-        dx, dy = -math.sin(a), math.cos(a)
-        partes.append(f'<path d="M{x - 2.2*dx - 1.6*math.cos(a):.2f} {y - 2.2*dy - 1.6*math.sin(a):.2f} L{x:.2f} {y:.2f} L{x - 2.2*dx + 1.6*math.cos(a):.2f} {y - 2.2*dy + 1.6*math.sin(a):.2f}" fill="none" stroke="#2f7d73" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round"/>')
+    p = [f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{medio}" stroke-width=".8" stroke-dasharray="1.6 1.2"/>',
+         f'<line x1="{cx - r - 6}" y1="{cy}" x2="{cx + r + 6}" y2="{cy}" stroke="{medio}" stroke-width=".25" stroke-dasharray="4 1 .6 1"/>',
+         f'<line x1="{cx}" y1="{cy - r - 6}" x2="{cx}" y2="{cy + r + 6}" stroke="{medio}" stroke-width=".25" stroke-dasharray="4 1 .6 1"/>']
     for k, etapa in enumerate(ETAPAS):
         a = math.radians(-90 + 60 * k)
         x, y = cx + r * math.cos(a), cy + r * math.sin(a)
         fim = k == len(ETAPAS) - 1
-        cor = "#c8553d" if fim else "#0f4f4a"
-        partes.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="5.2" fill="{"#f6e3dd" if fim else "#ffffff"}" stroke="{cor}" stroke-width=".8"/>')
-        partes.append(f'<text x="{x:.2f}" y="{y + 1.5:.2f}" text-anchor="middle" font-family="Inter" font-size="4.2" font-weight="700" fill="{cor}">{k + 1}</text>')
-        lx, ly = cx + (r + 9.5) * math.cos(a), cy + (r + 9.5) * math.sin(a)
+        cor = laranja if fim else azul
+        p.append(f'<rect x="{x - 5:.2f}" y="{y - 5:.2f}" width="10" height="10" fill="{laranja_claro if fim else "#ffffff"}" stroke="{cor}" stroke-width=".8"/>')
+        p.append(f'<text x="{x:.2f}" y="{y + 1.5:.2f}" text-anchor="middle" font-family="Inter" font-size="4.2" font-weight="700" fill="{cor}">{k + 1}</text>')
         ancora = "middle" if abs(math.cos(a)) < .2 else ("start" if math.cos(a) > 0 else "end")
-        if ancora != "middle":
-            lx = cx + (r + 7.5) * math.cos(a)
-        partes.append(f'<text x="{lx:.2f}" y="{ly + 1.3:.2f}" text-anchor="{ancora}" font-family="Inter" font-size="3.6" font-weight="{700 if fim else 600}" fill="{cor}">{etapa}</text>')
-    partes.append(f'<text x="{cx}" y="{cy - 1.5}" text-anchor="middle" font-family="Source Serif" font-style="italic" font-size="3.4" fill="#5d6a6b">cada erro</text>')
-    partes.append(f'<text x="{cx}" y="{cy + 3.4}" text-anchor="middle" font-family="Source Serif" font-style="italic" font-size="3.4" fill="#5d6a6b">passa pelo ciclo</text>')
+        lx = cx + (r + (11 if ancora == "middle" else 8)) * math.cos(a)
+        ly = cy + (r + 11) * math.sin(a)
+        p.append(f'<text x="{lx:.2f}" y="{ly + 1.3:.2f}" text-anchor="{ancora}" font-family="Inter" font-size="3.6" font-weight="{700 if fim else 600}" fill="{cor}">{etapa}</text>')
+    p.append(f'<g fill="none" stroke="{medio}" stroke-width=".35"><rect x="112" y="184" width="24" height="10"/><line x1="112" y1="189" x2="136" y2="189"/><line x1="124" y1="189" x2="124" y2="194"/></g>'
+             f'<text x="124" y="187.8" text-anchor="middle" font-family="Inter" font-size="2.2" font-weight="600" fill="{medio}" letter-spacing=".3">FOLHA 01</text>'
+             f'<text x="118" y="192.6" text-anchor="middle" font-family="Inter" font-size="1.8" fill="{cinza}">ESC. 1:1</text>'
+             f'<text x="130" y="192.6" text-anchor="middle" font-family="Inter" font-size="1.8" fill="{cinza}">REV. 0</text>')
     return f"""
 <section class="capa capa-guia">
 <svg class="fundo" viewBox="0 0 148 210" preserveAspectRatio="none" aria-hidden="true">
   <g>{''.join(grade)}</g>
-  {''.join(partes)}
+  {''.join(p)}
 </svg>
 <div class="topo"><span>{TOPO}</span><span>Concursos</span></div>
 <h1>O ciclo<br><em>de domínio<br>do erro</em></h1>
 <p class="subtitulo">{html.escape(SUBTITULO)}</p>
-<div class="autores">Igor Muniz<br>Rodrigo Augusto</div>
+<div class="autores">Rodrigo Augusto<br>Igor Muniz</div>
 <div class="faixa"><span><b>Versão preliminar</b> para revisão</span><span>{DATA}</span></div>
 </section>"""
 

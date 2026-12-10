@@ -2,7 +2,7 @@
 
 No domingo seguinte, Lia chegou com uma dúvida. "Tio, se a teoria é só uma etapa, eu largo os livros e fico só nas questões?"
 
-"Não. Teoria e questões andam juntas. No consultório é assim também. Eu passo o remédio, peço um exame, e o exame me diz se o remédio está funcionando ou se preciso ajustar. Um sem o outro não cura ninguém."
+"Não. Teoria e questões andam juntas. Numa obra é assim também. A equipe constrói seguindo o projeto, e a vistoria mostra o que ficou bom e o que precisa ser refeito. Aí a equipe volta ao projeto naquele ponto. Sem projeto, ninguém sabe o que construir. Sem vistoria, ninguém sabe o que deu errado."
 
 Wilson desenhou um círculo com três paradas. Primeiro vem a teoria, que apresenta o assunto. Depois vêm as questões, que obrigam você a buscar o assunto na memória e mostram o que ficou firme. Por fim vem a volta ao material, no ponto exato que a questão mostrou. E o círculo recomeça, até o ponto ficar firme e sair para o domínio.
 
@@ -18,20 +18,20 @@ Wilson desenhou um círculo com três paradas. Primeiro vem a teoria, que aprese
 
 Cada questão dá um retorno sobre o seu estudo. Ela mostra onde você acertou, onde errou e o que precisa reforçar. Só que esse retorno some se você não anotar nada.
 
-"Quando um paciente chega ao consultório, eu examino e escrevo o que vi numa ficha, que se chama prontuário", disse Wilson. "Na consulta seguinte, eu leio a ficha e sei o que aconteceu antes. Se eu não anotasse, cada consulta começaria do zero."
+"Toda obra tem um caderno chamado diário de obra", disse Wilson. "Cada dia, o engenheiro anota o que foi feito e o que deu problema. Quando alguém pergunta o que aconteceu naquela parede, a resposta está ali. Se ninguém anotasse, cada vistoria começaria do zero."
 
-Naquela tarde, Lia montou a primeira ficha. Para cada questão, ela passou a anotar quatro coisas:
+Naquela tarde, Lia começou a sua folha de questões, que funciona como um diário de obra do estudo. Para cada questão, ela passou a anotar quatro coisas:
 
 1. o ponto, que é o assunto exato que a questão cobra;
 2. a resposta que ela marcou;
 3. se marcou com certeza ou na dúvida;
 4. o gabarito, que é a resposta certa.
 
-[ilustração 02-prontuario-da-questao: a ficha de uma questão, com o ponto, a alternativa marcada, a certeza e o gabarito.]
+[ilustração g-ficha-da-questao: a ficha de uma questão, com o ponto, a alternativa marcada, a certeza e o gabarito.]
 
 ## O tamanho do ponto
 
-No campo do ponto, Lia escreveu "Direito constitucional". Wilson riu. "Isso é como eu escrever 'corpo' no prontuário. Onde é que dói?"
+No campo do ponto, Lia escreveu "Direito constitucional". Wilson riu. "Isso é como eu escrever 'prédio' no laudo. Em qual parede está a rachadura?"
 
 Lia apagou e escreveu "Art. 5º: direito de reunião". Esse sim era um ponto, porque cabia numa pergunta curta: "o direito de reunião precisa de autorização?".
 
@@ -43,13 +43,13 @@ Com as alternativas erradas acontece a mesma coisa. Algumas são escritas de pro
 
 ## Onde você acertou de verdade
 
-"Agora vem a parte mais importante", disse Wilson. "Imagine dois pacientes que melhoraram. Um tomou o remédio certo. O outro melhorou por sorte. Hoje os dois parecem iguais, mas só um está curado."
+"Agora vem a parte mais importante", disse Wilson. "Imagine duas pontes que aguentaram a passagem de um caminhão. Uma foi bem calculada. A outra aguentou por sorte. Hoje as duas parecem iguais, mas só uma é segura."
 
 Com os acertos é igual. O acerto com certeza mostra um ponto que a Lia sabe. O acerto no chute, na insegurança ou sem fundamento pode ter sido sorte. Por isso o professor Rodrigo chama de **fragilidade** tudo o que a questão mostra que ainda não está firme: o erro, o chute, a insegurança e o acerto sem fundamento.
 
 Daquele dia em diante, só o acerto com certeza contou como acerto. O acerto na dúvida virou uma fragilidade, como o erro, e passou a voltar no dia seguinte.
 
-[ilustração 02-termometro-de-certeza: dois acertos na mesma questão. O acerto com certeza conta, e o acerto na dúvida fica pendente e volta no dia seguinte.]
+[ilustração g-regua-de-certeza: dois acertos na mesma questão. O acerto com certeza conta, e o acerto na dúvida fica pendente e volta no dia seguinte.]
 
 "E quando eu erro uma questão que marquei com certeza?", perguntou Lia.
 
@@ -57,4 +57,4 @@ Daquele dia em diante, só o acerto com certeza contou como acerto. O acerto na 
 
 ## Faça agora
 
-Na sua próxima bateria de questões, anote as quatro coisas de cada uma: o ponto, a resposta que você marcou, a certeza e o gabarito. Se preferir, use o caderno digital, que pede as quatro numa tela só. Confira o gabarito de todas as questões, inclusive das que você acertou.
+Na sua próxima bateria de questões, anote as quatro coisas de cada uma: o ponto, a resposta que você marcou, a certeza e o gabarito. Use a folha de questões do caderno modelo, no fim do guia. Confira o gabarito de todas as questões, inclusive das que você acertou.

@@ -1,6 +1,6 @@
 # 6. O material como organismo vivo
 
-No domingo seguinte, Lia contou que já sabia a causa de cada erro. "E agora, tio? Qual é o remédio?"
+No domingo seguinte, Lia contou que já sabia a causa de cada erro. "E agora, tio? Como eu conserto?"
 
 "Agora vêm os passos 2 a 5 da sua lista. Primeiro, volte à teoria. Depois de errar, você precisa ver a resposta certa e entender por que ela é a certa. Só saber que errou não adianta."
 
@@ -10,7 +10,7 @@ A regra ficou assim: Lia lê o comentário da questão até conseguir dizer, com
 
 ## O material muda com as questões
 
-Depois, cada causa recebe o seu remédio, e o remédio vai escrito no material onde a Lia estuda, seja a lei, o resumo, o PDF ou a apostila. Wilson comparou o material a um organismo vivo. "Ele não fica igual do começo ao fim da preparação. Ele cresce e se ajusta, e quem diz onde ajustar são as questões."
+Depois, cada causa recebe o seu reparo, e o reparo vai escrito no material onde a Lia estuda, seja a lei, o resumo, o PDF ou a apostila. O professor Rodrigo chama o material de organismo vivo, porque ele não fica igual do começo ao fim da preparação. Wilson deu um exemplo da obra. "O projeto também muda durante a construção. Cada problema que aparece vira uma correção no desenho. No fim, o projeto mostra o prédio do jeito que ele foi construído de verdade. E quem diz onde corrigir o seu material são as questões."
 
 As questões mostram cinco coisas sobre o seu material:
 
@@ -24,9 +24,9 @@ Para cada fragilidade, Lia passou a perguntar se o conteúdo estava no material 
 
 "Por que no meu material?", perguntou Lia.
 
-"Porque remédio que fica na farmácia não cura ninguém. A receita tem que estar no lugar onde você vai olhar de novo."
+"Porque correção anotada num papel solto se perde. Ela tem que ir para o projeto, que é o lugar onde você vai olhar de novo."
 
-[ilustração g-cena-06: a Lia, na escrivaninha do quarto, escreve no próprio resumo, que tem notas coloridas coladas nas páginas como pequenas receitas.]
+[ilustração g-cena-06: a Lia, na escrivaninha do quarto, escreve no próprio resumo, que tem notas coloridas coladas nas páginas.]
 
 ## Do erro à ação concreta
 
@@ -37,9 +37,9 @@ Lapidar o material quer dizer fazer uma destas quatro coisas, conforme o erro:
 3. criar um flashcard, com a pergunta na frente e a resposta no verso;
 4. registrar o erro no caderno de erros.
 
-Cada causa pede um tipo de remédio:
+Cada causa pede um tipo de reparo:
 
-| Causa | O remédio que vai para o seu material |
+| Causa | O reparo que vai para o seu material |
 | --- | --- |
 | Não sabia | Estudar o ponto na fonte e acrescentar ao resumo o que faltava |
 | Esqueci | Um flashcard, com a pergunta na frente e a resposta no verso |
@@ -50,11 +50,11 @@ Cada causa pede um tipo de remédio:
 
 A pegadinha merece um cuidado a mais, porque é o passo 4 da lista. Entender a pegadinha é descobrir qual palavra a banca trocou e por quê. A mesma troca costuma aparecer em outras provas, e quem já marcou a palavra na lei reconhece a troca na hora.
 
-[ilustração 04-resumo-com-receitas: uma página de resumo com três receitas presas nos trechos certos, uma para confundi, uma para pegadinha e uma para esqueci.]
+[ilustração g-resumo-com-reparos: uma página de resumo com três etiquetas de reparo presas nos trechos certos, uma para confundi, uma para pegadinha e uma para esqueci.]
 
-## Os remédios da Lia
+## Os reparos da Lia
 
-Lia lapidou o próprio resumo com três receitas e marcou na lei a palavra "aviso", do direito de reunião:
+Lia lapidou o próprio resumo com três reparos e marcou na lei a palavra "aviso", do direito de reunião:
 
 - **Questão 1, confundi.** As duas listas lado a lado: "Caput do art. 5º: vida, liberdade, igualdade, segurança e propriedade. Art. 6º: educação, saúde, alimentação, trabalho, moradia, transporte, lazer, segurança e outros. A saúde só está no art. 6º."
 - **Questão 2, pegadinha.** "Reunião: basta avisar antes. Não precisa de autorização. A banca troca 'aviso' por 'autorização'."
@@ -66,16 +66,16 @@ Lia lembrou do mapa errado. "E a questão 1, que eu errei com certeza?"
 
 "Esse erro tem uma coisa curiosa. Os pesquisadores descobriram que ele é corrigido com mais facilidade do que o erro na dúvida. Uma explicação é o susto: quando você descobre que estava errada sobre algo de que tinha certeza, você presta mais atenção na resposta certa. Só que, se um dia você esquecer a resposta certa, a ideia errada antiga é a que mais volta."
 
-Por isso, no passo 5, o erro com certeza é registrado com um destaque na ficha, e o ponto precisa voltar num confronto para conferir se a correção ficou.
+Por isso, no passo 5, o erro com certeza é registrado com um destaque na ficha do ponto, e o ponto precisa voltar num confronto para conferir se a correção ficou.
 
-[ilustração 04-prontuario-com-dois-erros: a ficha com dois erros. O erro com certeza aparece destacado em vermelho, com o aviso "atenção especial e novo exame".]
+[ilustração g-ficha-com-dois-erros: a ficha com dois erros. O erro com certeza aparece destacado em laranja, com o aviso "atenção especial e confronto".]
 
 ## Faça agora
 
 Para cada fragilidade do dia:
 
 1. leia a explicação até conseguir dizer por que o gabarito é aquele;
-2. lapide o seu material com o remédio que a causa pede, seja na marcação da lei, no resumo, num flashcard ou no caderno de erros;
+2. lapide o seu material com o reparo que a causa pede, seja na marcação da lei, no resumo, num flashcard ou no caderno de erros;
 3. registre com um destaque os erros que você cometeu com certeza.
 
-No caderno digital, o ponto fica na lista "falta tratar" até você contar o que mudou no seu material.
+Para cada fragilidade, abra uma ficha do ponto do caderno modelo e escreva a causa e o que mudou no seu material.

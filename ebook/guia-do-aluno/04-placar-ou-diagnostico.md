@@ -6,13 +6,13 @@ Wilson olhou o número e fez uma pergunta. "E o que você fez com as questões q
 
 "Vi o gabarito e passei para a próxima."
 
-[ilustração g-cena-04: a Lia mostra o celular com o seu índice de acerto, e o tio Wilson mostra a prancheta com uma ficha de prontuário.]
+[ilustração g-cena-04: a Lia mostra o celular com o seu índice de acerto, e o tio Wilson mostra a prancheta com uma ficha de vistoria.]
 
 ## A questão não é um placar
 
 "Você está usando a questão como placar", disse Wilson. "Você conta quantas acertou e quantas errou, e para por aí. Um placar de sessenta a quarenta diz quem ganhou o jogo, mas não diz o que o time tem que treinar."
 
-Ele mostrou a prancheta. "Se eu só anotasse quantos pacientes melhoraram e quantos pioraram, eu não curava ninguém. Eu preciso saber o que cada um tem. A questão serve para isso. Ela é um diagnóstico, porque mostra onde você acertou, onde errou e o que precisa reforçar."
+Ele mostrou a prancheta. "Se eu só contasse quantas paredes passaram na vistoria e quantas não passaram, eu não consertava nenhuma. Eu preciso saber o que cada uma tem. A questão serve para isso. Ela é um diagnóstico, porque mostra onde você acertou, onde errou e o que precisa reforçar."
 
 [ilustração g-placar-ou-diagnostico: de um lado, um placar com acertos e erros. Do outro, uma ficha de diagnóstico que mostra onde você acertou, onde errou e o que reforçar.]
 
@@ -22,11 +22,11 @@ Enquanto você ainda está aprendendo a matéria, a porcentagem de acerto não �
 
 "E os 82%? Não valem nada?", perguntou Lia.
 
-"Valem como termômetro. Mas lembra do que a gente viu no domingo passado. Quantos desses acertos foram com certeza?"
+"Valem como uma primeira impressão, mas não dizem onde agir. E lembra do que a gente viu no domingo passado. Quantos desses acertos foram com certeza?"
 
 ## A ficha da Lia
 
-Lia abriu a ficha da semana e separou as fragilidades. Três delas eram do art. 5º:
+Lia abriu a folha de questões da semana e separou as fragilidades. Três delas eram do art. 5º:
 
 | Questão | Ponto | Certeza | Resultado |
 | --- | --- | --- | --- |
