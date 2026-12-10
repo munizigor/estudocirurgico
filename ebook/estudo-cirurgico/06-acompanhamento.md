@@ -24,7 +24,7 @@ Depois da alta, os intervalos continuam crescendo. Cada revisão em que você ac
 
 Qualquer erro ou acerto na dúvida, em qualquer momento, faz o ponto recomeçar pelo retorno no dia seguinte. E todo erro que aparece numa revisão passa pelo mesmo atendimento de um erro novo: diagnóstico, como no capítulo 3, e tratamento, como no capítulo 4.
 
-[ilustração: um calendário de consultório com três pontos, cada um de uma cor, e os retornos marcados como consultas: um logo no dia seguinte, outro uma semana depois e, mais adiante no calendário, retornos cada vez mais espaçados. A imagem mostra ao leitor que os retornos se afastam à medida que o ponto melhora.]
+[ilustração 06-calendario-de-retornos: um calendário de consultório com três pontos, cada um de uma cor, e os retornos marcados como consultas: um logo no dia seguinte, outro uma semana depois e, mais adiante no calendário, retornos cada vez mais espaçados. A imagem mostra ao leitor que os retornos se afastam à medida que o ponto melhora.]
 
 ## Por que os intervalos crescem
 

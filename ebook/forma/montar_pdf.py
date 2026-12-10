@@ -83,7 +83,7 @@ def rosto():
 </div>
 <div class="aviso">
   <p>Versão preliminar para a revisão do coautor, gerada em {DATA.lower()}. O texto ainda pode mudar e não deve circular fora da revisão.</p>
-  <p>As ilustrações ainda não foram feitas. No lugar de cada uma, um quadro verde descreve o que ela vai mostrar.</p>
+  <p>As ilustrações são uma primeira versão, para dar uma ideia do livro pronto.</p>
   <p>As questões do caso de exemplo foram escritas para este livro e ainda passam pela conferência do conteúdo jurídico.</p>
 </div>
 </section>"""
@@ -105,6 +105,20 @@ def cabecalho(linha, arquivo):
     return {"rotulo": rotulo, "numero": numero, "titulo": principal.strip(), "complemento": complemento, "arquivo": arquivo}
 
 
+def ilustracao(m):
+    """Põe a imagem no lugar da marca quando o arquivo existe; senão, mantém o quadro com a descrição."""
+    nome, descricao = m.group(1), m.group(2)
+    pasta = FORMA / "ilustracoes"
+    if nome and (pasta / f"{nome}.svg").exists():
+        desenho = (pasta / f"{nome}.svg").read_text(encoding="utf-8")
+        return f'<figure class="figura">{desenho}</figure>'
+    if nome and (pasta / f"{nome}.webp").exists():
+        alt = html.escape(re.sub(r"<[^>]+>", "", descricao), quote=True)
+        return f'<figure class="figura cena"><img src="ilustracoes/{nome}.webp" alt="{alt}"></figure>'
+    return (f'<div class="ilustracao">{ICONE_ILUSTRACAO}<div><div class="rotulo">Ilustração prevista</div>'
+            f'<p>{descricao}</p></div></div>')
+
+
 def corpo(md, prefixo=""):
     """Converte um capítulo e devolve o HTML e a lista de notas dele, que vão para o fim do livro."""
     saida = subprocess.run(["pandoc", "-f", "markdown-implicit_figures", "-t", "html", "--wrap=none", "--section-divs",
@@ -116,10 +130,7 @@ def corpo(md, prefixo=""):
         notas = re.sub(r"<hr\s*/?>", "", m.group(1))
         notas = re.sub(r'\s*<a href="#[^"]+" class="footnote-back"[^>]*>.*?</a>', "", notas, flags=re.S)
         saida = saida[:m.start()] + saida[m.end():]
-    saida = re.sub(
-        r"<p>\[ilustração: (.*?)\]</p>",
-        lambda m: f'<div class="ilustracao">{ICONE_ILUSTRACAO}<div><div class="rotulo">Ilustração prevista</div><p>{m.group(1)}</p></div></div>',
-        saida, flags=re.S)
+    saida = re.sub(r"<p>\[ilustração(?: ([\w-]+))?: (.*?)\]</p>", ilustracao, saida, flags=re.S)
 
     def classe(m):
         titulo = m.group(2).lower()

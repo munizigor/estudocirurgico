@@ -32,7 +32,7 @@ Fazer o novo exame logo depois do tratamento, com a anotação ainda fresca, par
 
 Refazer o ponto logo depois do tratamento dá a mesma sensação que a releitura do capítulo 1. Tudo parece fácil, porque a resposta acabou de passar pelos seus olhos. Em outro dia, você precisa buscar o ponto na memória, e é esse esforço que faz a correção ficar.
 
-[ilustração: uma agenda de consultório aberta, com o dia do tratamento marcado e uma seta para o dia seguinte, onde está anotado "retorno: novo exame com outra questão". Ao lado, a ficha do ponto com a questão original riscada e uma questão nova presa por um clipe. A imagem mostra ao leitor que o novo exame tem data marcada e usa outra questão.]
+[ilustração 05-agenda-do-novo-exame: uma agenda de consultório aberta, com o dia do tratamento marcado e uma seta para o dia seguinte, onde está anotado "retorno: novo exame com outra questão". Ao lado, a ficha do ponto com a questão original riscada e uma questão nova presa por um clipe. A imagem mostra ao leitor que o novo exame tem data marcada e usa outra questão.]
 
 ## O novo exame do exemplo
 

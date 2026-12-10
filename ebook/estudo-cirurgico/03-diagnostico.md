@@ -33,7 +33,7 @@ O método organiza o diagnóstico em seis causas, agrupadas em três famílias. 
 | A leitura falhou | Pegadinha | A banca trocou "em regra" por "sempre" no texto da lei, e você não percebeu a troca |
 | A leitura falhou | Desatenção | Você sabia o conteúdo e entendeu o enunciado, mas não viu que ele pedia a alternativa incorreta |
 
-[ilustração: um quadro de diagnóstico de consultório, com três colunas para as três famílias (faltou conteúdo, a memória falhou, a leitura falhou), as seis causas distribuídas nelas e, ao lado de cada causa, um pequeno frasco de remédio. A imagem dá ao leitor uma referência para consultar sempre que for diagnosticar um erro.]
+[ilustração 03-quadro-de-diagnostico: um quadro de diagnóstico de consultório, com três colunas para as três famílias (faltou conteúdo, a memória falhou, a leitura falhou), as seis causas distribuídas nelas e, ao lado de cada causa, um pequeno frasco de remédio. A imagem dá ao leitor uma referência para consultar sempre que for diagnosticar um erro.]
 
 As três causas de leitura são as que mais se confundem. Três perguntas ajudam a separá-las, e vale fazê-las nesta ordem:
 
@@ -61,7 +61,7 @@ A pesquisa sobre categorias ajuda a entender o que fazer. Num estudo, as pessoas
 
 Por isso o tratamento do "confundi" é anotar os dois conceitos lado a lado e escrever a diferença entre eles, que é a forma mais direta do contraste que esses estudos testaram. Os estudos trabalharam com pintores, categorias e problemas de matemática, e não com conceitos de concurso. [Apoiado pela pesquisa]{.selo .apoiado}
 
-[ilustração: duas fichas clínicas lado a lado, cada uma com um conceito que costuma ser confundido, e uma faixa entre elas destacando a diferença. A imagem mostra ao leitor como fica a anotação do "confundi" no próprio material.]
+[ilustração 03-confundi-lado-a-lado: duas fichas clínicas lado a lado, cada uma com um conceito que costuma ser confundido, e uma faixa entre elas destacando a diferença. A imagem mostra ao leitor como fica a anotação do "confundi" no próprio material.]
 
 ## O diagnóstico do exemplo
 

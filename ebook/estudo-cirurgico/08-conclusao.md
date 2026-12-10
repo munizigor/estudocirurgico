@@ -22,7 +22,7 @@ As revisões vêm primeiro por um motivo prático. Quando elas ficam para o fim 
 
 O que pesa é a constância. Cada etapa da rotina prepara a do dia seguinte, e uma revisão que não acontece no dia certo deixa o ponto mais tempo sem acompanhamento.
 
-[ilustração: uma receita médica presa na porta de uma geladeira, com os cinco passos da rotina escritos como posologia ("revisões do dia, até 15, primeiro", "bateria nova, todos os dias", "diagnóstico e tratamento no mesmo dia") e um calendário ao lado com os dias marcados com um visto. A imagem mostra que o método é um tratamento contínuo, e não uma leitura.]
+[ilustração 08-receita-na-geladeira: uma receita médica presa na porta de uma geladeira, com os cinco passos da rotina escritos como posologia (revisões do dia, até 15, primeiro; bateria nova de questões; diagnóstico de cada erro; tratamento no seu material; dois erros seguidos, voltar à teoria) e um calendário ao lado com os dias marcados com um visto. A imagem mostra que o método é um tratamento contínuo, e não uma leitura.]
 
 ## Quando a prova está perto
 
@@ -58,7 +58,7 @@ Dos três pontos, só o do caput do art. 5º entra na revisão geral. No dia 1, 
 | Associações | Dia 39 | Dia 43 | Não entra |
 | Direito de reunião | Dia 40 | Dia 44 | Não entra |
 
-[ilustração: uma linha do tempo do dia 1 ao dia 60, com a prova marcada no fim, os dias 9 e 10 com o carimbo "alta", os dias 39 e 40 com as revisões de controle, os dias 43 e 44 com as revisões antes da prova e uma faixa destacada do dia 39 ao dia 60 com o nome "revisão geral". Só o ponto do caput do art. 5º aparece dentro da faixa. A imagem mostra ao leitor como o método cabe nos dois meses antes da prova.]
+[ilustração 08-linha-do-tempo-ate-a-prova: uma linha do tempo do dia 1 ao dia 60, com a prova marcada no fim, os dias 9 e 10 com o carimbo "alta", os dias 39 e 40 com as revisões de controle, os dias 43 e 44 com as revisões antes da prova e uma faixa destacada do dia 39 ao dia 60 com o nome "revisão geral". Só o ponto do caput do art. 5º aparece dentro da faixa. A imagem mostra ao leitor como o método cabe nos dois meses antes da prova.]
 
 ## O que fazer a partir de hoje
 
