@@ -1,0 +1,247 @@
+"""Monta o PDF preliminar do e-book a partir dos capítulos em Markdown.
+
+Uso: python3 -I ebook/forma/montar_pdf.py [saida.pdf]
+
+Precisa do pandoc, do pdftotext (poppler) e do Playwright com o Chromium.
+O PDF é gerado duas vezes: a primeira descobre a página de cada capítulo,
+e a segunda escreve essas páginas no sumário.
+"""
+
+import html
+import pathlib
+import re
+import subprocess
+import sys
+import tempfile
+
+RAIZ = pathlib.Path(__file__).resolve().parents[2]
+FORMA = RAIZ / "ebook" / "forma"
+CAPITULOS = RAIZ / "ebook" / "estudo-cirurgico"
+SAIDA = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else RAIZ / "ebook" / "estudo-cirurgico-preliminar.pdf"
+
+TITULO = "Estudo Cirúrgico"
+SUBTITULO = "Como transformar cada questão errada num ponto que você não erra mais"
+AUTORES = "Igor Muniz e Rodrigo Augusto"
+DATA = "Dezembro de 2026"
+
+ETAPAS = ["Sintomas", "Exame", "Diagnóstico", "Tratamento", "Novo exame", "Acompanhamento", "Alta"]
+
+ICONE_ILUSTRACAO = """<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="2" fill="#fff" stroke="#2f7d73" stroke-width="1.3"/><circle cx="8.5" cy="9.5" r="1.8" fill="none" stroke="#c8553d" stroke-width="1.3"/><path d="M3.5 18 L9.5 12.5 L13 15.5 L16 13 L20.5 17" fill="none" stroke="#2f7d73" stroke-width="1.3" stroke-linejoin="round"/></svg>"""
+
+LINHA_ABERTURA = """<svg viewBox="0 0 400 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14 H250 L258 6 L266 24 L276 1 L284 14 H392" fill="none" stroke="#c8553d" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/><circle cx="396" cy="14" r="3" fill="#0f4f4a"/></svg>"""
+
+
+def capa():
+    grade = []
+    for i in range(0, 149, 5):
+        peso = 0.35 if i % 25 == 0 else 0.15
+        grade.append(f'<line x1="{i}" y1="0" x2="{i}" y2="210" stroke="#2f7d73" stroke-opacity=".{1 if peso < .2 else 2}" stroke-width="{peso}"/>')
+    for j in range(0, 211, 5):
+        peso = 0.35 if j % 25 == 0 else 0.15
+        grade.append(f'<line x1="0" y1="{j}" x2="148" y2="{j}" stroke="#2f7d73" stroke-opacity=".{1 if peso < .2 else 2}" stroke-width="{peso}"/>')
+    itens = []
+    for k, etapa in enumerate(ETAPAS):
+        y = 140 + k * 6.3
+        cor = "#c8553d" if etapa == "Alta" else "#2f7d73"
+        itens.append(
+            f'<text x="72" y="{y + 1.4}" font-family="Inter" font-size="2.6" font-weight="600" fill="#9aa5a5">{k + 1:02d}</text>'
+            f'<text x="79" y="{y + 1.4}" font-family="Inter" font-size="3.4" font-weight="{600 if etapa == "Alta" else 500}" fill="#1f2a2b">{etapa}</text>'
+            f'<rect x="122" y="{y - 2.4}" width="4.4" height="4.4" rx=".8" fill="none" stroke="{cor}" stroke-width=".45"/>'
+            f'<path d="M122.9 {y} L124.1 {y + 1.3} L126.2 {y - 1.3}" fill="none" stroke="{cor}" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round"/>'
+            f'<line x1="72" y1="{y + 3.3}" x2="127" y2="{y + 3.3}" stroke="#dde5e3" stroke-width=".25"/>'
+        )
+    return f"""
+<section class="capa">
+<svg class="fundo" viewBox="0 0 148 210" preserveAspectRatio="none" aria-hidden="true">
+  <g>{''.join(grade)}</g>
+  <path d="M0 113 H38 L42 106 L47 122 L53 96 L58 113 H76 L79 109 L82 115 L85 113 H103 L109 119 L128 99" fill="none" stroke="#c8553d" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(0 3) rotate(-2.2 99 158)">
+    <rect x="66.5" y="123.5" width="66" height="68" rx="2.2" fill="#0f4f4a" fill-opacity=".10"/>
+    <rect x="65" y="122" width="66" height="68" rx="2.2" fill="#ffffff"/>
+    <rect x="88" y="118.6" width="20" height="6.4" rx="1.6" fill="#0f4f4a"/>
+    <circle cx="98" cy="121.8" r="1.1" fill="#f5f0e6"/>
+    <text x="72" y="131.5" font-family="Inter" font-size="2.5" font-weight="700" letter-spacing=".5" fill="#2f7d73">FICHA DE ATENDIMENTO</text>
+    <text x="72" y="135.6" font-family="Source Serif" font-style="italic" font-size="3" fill="#5d6a6b">Paciente: a questão que você errou</text>
+    {''.join(itens)}
+  </g>
+</svg>
+<div class="topo"><span>Um guia passo a passo</span><span>Concursos</span></div>
+<h1>Estudo<br><em>Cirúrgico</em></h1>
+<p class="subtitulo">{html.escape(SUBTITULO)}</p>
+<div class="autores">Igor Muniz<br>Rodrigo Augusto</div>
+<div class="faixa"><span><b>Versão preliminar</b> para revisão</span><span>{DATA}</span></div>
+</section>"""
+
+
+def rosto():
+    return f"""
+<section class="rosto">
+<div>
+  <div class="titulo">{TITULO}</div>
+  <div class="sub">{html.escape(SUBTITULO)}</div>
+  <div class="aut">{AUTORES}</div>
+</div>
+<div class="aviso">
+  <p>Versão preliminar para a revisão do coautor, gerada em {DATA.lower()}. O texto ainda pode mudar e não deve circular fora da revisão.</p>
+  <p>As ilustrações ainda não foram feitas. No lugar de cada uma, um quadro verde descreve o que ela vai mostrar.</p>
+  <p>As questões do caso de exemplo foram escritas para este livro e ainda passam pela conferência do conteúdo jurídico.</p>
+</div>
+</section>"""
+
+
+def cabecalho(linha, arquivo):
+    titulo = linha.lstrip("# ").strip()
+    m = re.match(r"(\d+)\.\s+(.*)", titulo)
+    numero = m.group(1) if m else None
+    resto = m.group(2) if m else titulo
+    principal, _, complemento = resto.partition(":")
+    complemento = complemento.strip()
+    if complemento:
+        complemento = complemento[0].upper() + complemento[1:]
+    if numero:
+        rotulo = f"CAPÍTULO {numero}"
+    else:
+        rotulo = principal.strip().upper()
+    return {"rotulo": rotulo, "numero": numero, "titulo": principal.strip(), "complemento": complemento, "arquivo": arquivo}
+
+
+def corpo(md, prefixo=""):
+    """Converte um capítulo e devolve o HTML e a lista de notas dele, que vão para o fim do livro."""
+    saida = subprocess.run(["pandoc", "-f", "markdown-implicit_figures", "-t", "html", "--wrap=none", "--section-divs",
+                            f"--id-prefix={prefixo}"],
+                           input=md, capture_output=True, text=True, check=True).stdout
+    notas = ""
+    m = re.search(r'<aside id="[^"]*footnotes"[^>]*>(.*?)</aside>', saida, flags=re.S)
+    if m:
+        notas = re.sub(r"<hr\s*/?>", "", m.group(1))
+        notas = re.sub(r'\s*<a href="#[^"]+" class="footnote-back"[^>]*>.*?</a>', "", notas, flags=re.S)
+        saida = saida[:m.start()] + saida[m.end():]
+    saida = re.sub(
+        r"<p>\[ilustração: (.*?)\]</p>",
+        lambda m: f'<div class="ilustracao">{ICONE_ILUSTRACAO}<div><div class="rotulo">Ilustração prevista</div><p>{m.group(1)}</p></div></div>',
+        saida, flags=re.S)
+
+    def classe(m):
+        titulo = m.group(2).lower()
+        extra = ""
+        if "exemplo" in titulo:
+            extra = " exemplo"
+        elif titulo.startswith(("o que fazer a partir de hoje", "antes de virar a página")):
+            extra = " receita"
+        return f'<section id="{m.group(1)}" class="level2{extra}">\n<h2>{m.group(2)}</h2>'
+
+    saida = re.sub(r'<section id="([^"]+)" class="level2">\s*<h2>(.*?)</h2>', classe, saida)
+
+    def foto(m):
+        arquivo = FORMA / "autores" / f"{m.group(1)}.webp"
+        if not arquivo.exists():
+            return m.group(0)
+        return (f'<section id="{m.group(1)}" class="level2 autor">\n<div class="autor-topo">'
+                f'<img class="foto" src="autores/{arquivo.name}" alt="{m.group(2)}"><h2>{m.group(2)}</h2></div>')
+
+    return re.sub(r'<section id="([^"]+)" class="level2">\n<h2>(.*?)</h2>', foto, saida), notas
+
+
+def capitulos():
+    lista = []
+    for arquivo in sorted(CAPITULOS.glob("[0-9][0-9]-*.md")):
+        texto = arquivo.read_text(encoding="utf-8")
+        primeira, _, resto = texto.partition("\n")
+        info = cabecalho(primeira, arquivo.name)
+        prefixo = f"c{info['numero'] or arquivo.stem}-"
+        info["html"], info["notas"] = corpo(resto, prefixo)
+        info["html"] = info["html"].replace("?utm_source=claude_desktop", "")
+        lista.append(info)
+    blocos = []
+    for c in lista:
+        if c["notas"]:
+            nome = f"Capítulo {c['numero']}. {c['titulo']}" if c["numero"] else c["titulo"]
+            blocos.append(f'<section class="notas-capitulo"><h2>{html.escape(nome)}</h2>{c["notas"]}</section>')
+    if blocos:
+        notas = {"rotulo": "NOTAS", "numero": None, "titulo": "Notas", "complemento": "", "arquivo": "notas",
+                 "notas": "", "html": "".join(blocos)}
+        posicao = next((i for i, c in enumerate(lista) if c["arquivo"].endswith("referencias.md")), len(lista))
+        lista.insert(posicao, notas)
+    return lista
+
+
+def sumario(lista, paginas):
+    itens = []
+    for c in lista:
+        n = c["numero"] or ""
+        sub = f"<small>{html.escape(c['complemento'])}</small>" if c["complemento"] else ""
+        p = paginas.get(c["rotulo"], "")
+        itens.append(f'<li><span class="n">{n}</span><span class="t">{html.escape(c["titulo"])}{sub}</span><span class="p">{p}</span></li>')
+    return f'<section class="sumario"><h2>Sumário</h2><ol>{"".join(itens)}</ol></section>'
+
+
+def documento(lista, paginas):
+    partes = [capa(), rosto(), sumario(lista, paginas)]
+    for c in lista:
+        numero = f'<div class="numero">{c["numero"]}</div>' if c["numero"] else ""
+        compl = f'<div class="complemento">{html.escape(c["complemento"])}</div>' if c["complemento"] else ""
+        classe = "capitulo"
+        if c["arquivo"].endswith("referencias.md"):
+            classe += " referencias"
+        elif c["arquivo"] == "notas":
+            classe += " notas"
+        partes.append(
+            f'<article class="{classe}"><header class="abertura"><div class="rotulo">{c["rotulo"]}</div>{numero}'
+            f'<h1>{html.escape(c["titulo"])}</h1>{compl}{LINHA_ABERTURA}</header>{c["html"]}</article>')
+    return f"""<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>{TITULO}</title>
+<link rel="stylesheet" href="livro.css"></head>
+<body>{''.join(partes)}</body></html>"""
+
+
+IMPRIMIR = """
+const {chromium} = require('playwright');
+(async () => {
+  const [entrada, saida] = process.argv.slice(2);
+  const b = await chromium.launch();
+  const p = await b.newPage();
+  await p.goto('file://' + entrada, {waitUntil: 'networkidle'});
+  await p.evaluate(() => document.fonts.ready);
+  await p.pdf({path: saida, preferCSSPageSize: true, printBackground: true, displayHeaderFooter: false, tagged: true, outline: true});
+  await b.close();
+})();
+"""
+
+
+def imprimir(html_texto, destino):
+    entrada = FORMA / "_livro.html"
+    entrada.write_text(html_texto, encoding="utf-8")
+    with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False) as js:
+        js.write(IMPRIMIR)
+    try:
+        subprocess.run(["node", js.name, str(entrada), str(destino)], check=True)
+    finally:
+        pathlib.Path(js.name).unlink()
+        entrada.unlink()
+
+
+def paginas_dos_capitulos(pdf, lista):
+    total = int(re.search(r"Pages:\s+(\d+)", subprocess.run(["pdfinfo", str(pdf)], capture_output=True, text=True).stdout).group(1))
+    achadas = {}
+    rotulos = [c["rotulo"] for c in lista]
+    for pagina in range(1, total + 1):
+        texto = subprocess.run(["pdftotext", "-f", str(pagina), "-l", str(pagina), "-layout", str(pdf), "-"],
+                               capture_output=True, text=True).stdout
+        linhas = {re.sub(r"\s+", "", linha) for linha in texto.splitlines()}
+        for r in rotulos:
+            if r not in achadas and r.replace(" ", "") in linhas:
+                achadas[r] = pagina
+    return achadas
+
+
+def main():
+    lista = capitulos()
+    imprimir(documento(lista, {}), SAIDA)
+    paginas = paginas_dos_capitulos(SAIDA, lista)
+    imprimir(documento(lista, paginas), SAIDA)
+    faltam = [c["rotulo"] for c in lista if c["rotulo"] not in paginas]
+    print(f"PDF em {SAIDA}. Páginas no sumário: {paginas}. Sem página: {faltam or 'nenhum'}")
+
+
+if __name__ == "__main__":
+    main()

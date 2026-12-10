@@ -1,59 +1,72 @@
 # 8. Conclusão: o método só vale na prática
 
-Uma receita que fica na gaveta não cura ninguém. O paciente pode sair do consultório com o diagnóstico certo e o melhor tratamento escrito no papel, mas só melhora se tomar o remédio, na dose e nos dias marcados. Com o método deste livro acontece a mesma coisa: ler sobre o atendimento do erro não muda a sua nota, e o que muda é atender os seus erros de verdade, um por um.
+Você termina um livro sobre estudo, concorda com cada capítulo e decide que vai mudar a forma de estudar na segunda-feira. Na segunda, a bateria de questões é longa, o trabalho apertou e o registro fica para depois. Na quarta, você já voltou ao jeito antigo. O livro estava certo, mas ficou na estante.
 
-A ideia desta conclusão cabe numa frase: o método só tem valor quando você o aplica todo dia, às suas próprias questões, e ele se ajusta ao tempo que você tem até a prova.
+Uma receita que fica na gaveta não cura ninguém. O paciente pode sair do consultório com o diagnóstico certo e o melhor tratamento escrito no papel, mas só melhora se tomar o remédio, na dose e nos dias marcados. Ler sobre o atendimento do erro não muda a sua nota. O que muda a nota é atender os seus erros de verdade, um por um.
+
+::: tese
+O método só tem valor quando você o aplica todo dia, às suas próprias questões, e ele se ajusta ao tempo que você tem até a prova.
+:::
 
 ## A rotina de cada dia
 
-Nos capítulos anteriores, cada etapa apareceu separada, com a pesquisa que a sustenta. No dia a dia, elas se juntam numa rotina curta, que se repete enquanto houver prova pela frente:
+Nos capítulos anteriores, cada etapa apareceu separada, com a pesquisa que a sustenta. No dia a dia, elas se juntam numa rotina curta, que se repete enquanto houver prova pela frente: [Escolha do método]{.selo .escolha}
 
-1. Resolva a sua bateria de questões e anote, em cada uma, se você respondeu com certeza ou na dúvida.
-2. Para cada erro e cada acerto na dúvida, faça o diagnóstico no mesmo dia e escolha a causa entre as seis do capítulo 3.
-3. Faça o tratamento que a causa pede, anotando no seu próprio material, como o capítulo 4 mostrou.
-4. Faça as revisões marcadas para o dia, até o teto de 15, cada uma com uma questão diferente ou de memória.
+1. Comece pelas revisões marcadas para o dia, até o teto de 15, cada uma com uma questão diferente ou de memória.
+2. Depois, resolva a sua bateria de questões novas e anote, em cada uma, se você respondeu com certeza ou na dúvida.
+3. Para cada erro e cada acerto na dúvida do dia, das revisões e da bateria nova, faça o diagnóstico e escolha a causa entre as seis do capítulo 3.
+4. Faça o tratamento que a causa pede, anotando no seu próprio material, como o capítulo 4 mostrou.
 5. Quando um ponto der dois erros seguidos, volte à teoria antes de tentar de novo.
 
-O que pesa é a constância, porque cada etapa da rotina prepara a do dia seguinte, e uma revisão que não acontece no dia certo deixa o ponto mais tempo sem acompanhamento.
+As revisões vêm primeiro por um motivo prático. Quando elas ficam para o fim do dia, o cansaço ou a falta de tempo as empurram para amanhã, e a fila de retornos cresce até ficar impossível. Os erros que aparecem nas revisões passam pelo mesmo diagnóstico e pelo mesmo tratamento dos erros da bateria nova.
 
-[ilustração: uma receita médica presa na porta de uma geladeira, com os cinco passos da rotina escritos como posologia ("resolver a bateria, todos os dias", "diagnóstico e tratamento no mesmo dia", "revisões do dia, até 15") e um calendário ao lado com os dias marcados com um visto. A imagem mostra que o método é um tratamento contínuo, e não uma leitura.]
+O que pesa é a constância. Cada etapa da rotina prepara a do dia seguinte, e uma revisão que não acontece no dia certo deixa o ponto mais tempo sem acompanhamento.
+
+[ilustração: uma receita médica presa na porta de uma geladeira, com os cinco passos da rotina escritos como posologia ("revisões do dia, até 15, primeiro", "bateria nova, todos os dias", "diagnóstico e tratamento no mesmo dia") e um calendário ao lado com os dias marcados com um visto. A imagem mostra que o método é um tratamento contínuo, e não uma leitura.]
 
 ## Quando a prova está perto
 
-Agora faça as contas de um ponto que segue o caminho inteiro do método. Ele é errado no dia 1, recebe alta por volta do dia 9 e volta 30, 60 e 120 dias depois da alta. A revisão de 120 dias acontece perto do dia 220, então o ciclo completo de um ponto leva cerca de 220 dias, do primeiro erro à última revisão de controle.
+Agora faça as contas de um ponto que segue o caminho inteiro do método. Ele é errado no dia 1 e recebe alta no dia 9. As revisões de controle caem no dia 39, no dia 99 e no dia 219, porque cada intervalo conta a partir da revisão anterior. O ciclo completo de um ponto, do primeiro erro à terceira revisão de controle, leva cerca de 220 dias.
 
-Se a sua prova está a dois meses, o que você acha que deve fazer: desistir do método, porque o ciclo não cabe, ou usar o método mesmo assim?
+Se a sua prova está a dois meses, o ciclo não cabe. Mesmo assim, o método continua valendo, com dois ajustes.
 
-Pense antes de seguir.
+**A revisão geral.** Quando faltam 21 dias ou menos para a prova, começa a revisão geral. Nela entram três tipos de ponto: os que você errou com certeza em algum momento, os que tiveram reincidência e os que ainda não receberam alta. Eles aparecem com as suas anotações, ordenados pelo peso da disciplina na prova, para que as últimas semanas fiquem com o que tem mais risco de cair e de dar erro. [Escolha do método]{.selo .escolha}
 
----
+Um ponto que teve recaída depois da alta também pode entrar. Se a recaída foi um erro, ela contou como reincidência, e o ponto entra. Se foi um acerto na dúvida, o ponto entra enquanto não recebe a nova alta.
 
-Use o método mesmo assim, com dois ajustes. O primeiro é do próprio caderno: quando faltam 21 dias ou menos para a prova, começa a revisão geral. Nela entram os pontos que você errou com certeza em algum momento, os pontos com reincidência, ou seja, com um novo erro enquanto ainda estavam pendentes, e os pontos que ainda não receberam alta. Eles aparecem com as suas anotações, ordenados pelo peso da disciplina na prova, para que as últimas semanas vão para o que tem mais risco de cair e de dar erro.
+**A revisão que cairia depois da prova.** Quando a próxima revisão de controle de um ponto cair depois da prova, troque-a por uma revisão antes da prova. Marque essa revisão para um quinto, mais ou menos, do tempo que faltava para a prova no dia da revisão anterior. [Escolha do método]{.selo .escolha}
 
-O segundo ajuste é uma adaptação do método para quem tem pouco tempo, e não uma regra testada do jeito que está aqui. O capítulo 6 mostrou que o melhor intervalo entre as revisões depende da distância até a prova: ficou entre 20% e 40% desse tempo quando a prova estava a uma semana, e entre 5% e 10% quando estava a um ano (Cepeda et al., 2008). Isso quer dizer que, quanto mais perto a prova, maior a fração do tempo que sobra que o intervalo pode ocupar, e menor o intervalo em dias. Na prática, se a próxima revisão de controle de um ponto cairia depois da prova, adiante essa revisão para que ela aconteça antes, com um intervalo desde a revisão anterior que não passe de 20% a 40% do tempo que faltava para a prova naquele dia, a proporção que valeu para a prova mais próxima do estudo. O critério de alta, com dois acertos com certeza e uma semana entre eles, continua igual, porque é ele que diz que o ponto está resolvido.
+Esse um quinto vem do estudo que o capítulo 6 citou. Quando a prova estava a uma semana, o melhor intervalo entre duas revisões ficou entre 20% e 40% do tempo que separava a última revisão da prova.[^1] Com a revisão marcada a um quinto do tempo que faltava, o intervalo entre ela e a anterior fica em cerca de um quarto do tempo que sobra até a prova, dentro dessa faixa. Esse ajuste é uma adaptação do método para quem tem pouco tempo, e o caderno digital ainda não o faz sozinho. Por enquanto, você marca essa revisão à mão.
+
+O critério de alta continua igual, com dois acertos com certeza e uma semana entre eles, porque é ele que diz que o ponto está resolvido.
 
 ## A prova do exemplo
 
 Volte aos três pontos do exemplo, que receberam alta nos dias 9 e 10, com revisões de controle marcadas para os dias 39 e 40. Agora imagine que a sua prova é no dia 60.
 
-Antes de ver o resultado, responda duas perguntas. Em que dia começa a revisão geral, e qual dos três pontos entra nela?
+Antes de ver o resultado, responda a duas perguntas. Em que dia começa a revisão geral, e qual dos três pontos entra nela?
 
 ---
 
-A revisão geral começa no dia 39, quando faltam 21 dias para a prova. As revisões de controle dos dias 39 e 40 acontecem normalmente, e as revisões de 60 dias depois da alta, que cairiam nos dias 99 e 100, ficariam depois da prova e não acontecem.
+A revisão geral começa no dia 39, quando faltam 21 dias para a prova. As revisões de controle dos dias 39 e 40 acontecem normalmente. As revisões seguintes cairiam nos dias 99 e 100, depois da prova, e por isso são trocadas por revisões antes dela. No dia 39 faltavam 21 dias para a prova, e um quinto disso dá cerca de 4 dias, então os pontos do caput e das associações voltam no dia 43. No dia 40 faltavam 20 dias, e o ponto do direito de reunião volta no dia 44.
 
-Dos três pontos, só o do caput do art. 5º entra na revisão geral, porque no dia 1 você marcou com certeza que a saúde estava no caput, e era um erro cometido com certeza. Ele aparece com a anotação dos dois conceitos lado a lado, que separa os cinco direitos do caput dos direitos sociais do art. 6º. Os pontos do direito de reunião e das associações têm alta, nunca tiveram erro com certeza nem reincidência, e ficam fora da revisão geral.
+Dos três pontos, só o do caput do art. 5º entra na revisão geral. No dia 1, você marcou com certeza que a saúde estava no caput, e esse foi um erro com certeza. O ponto aparece com a anotação dos dois conceitos lado a lado, que separa os cinco direitos do caput dos direitos sociais do art. 6º. Os pontos do direito de reunião e das associações têm alta e nunca tiveram erro com certeza nem reincidência, e por isso ficam fora da revisão geral.
 
-| Ponto | Revisão de controle | Revisão de 60 dias | Revisão geral (dias 39 a 60) |
+| Ponto | Revisão de controle | Revisão antes da prova | Revisão geral (dias 39 a 60) |
 | --- | --- | --- | --- |
-| Art. 5º, caput: os cinco direitos | Dia 39 | Dia 99, depois da prova | Entra, por erro com certeza |
-| Art. 5º, XIX: dissolução e suspensão de associações | Dia 39 | Dia 99, depois da prova | Não entra |
-| Art. 5º, XVI: direito de reunião | Dia 40 | Dia 100, depois da prova | Não entra |
+| Art. 5º, caput | Dia 39 | Dia 43 | Entra, por erro com certeza |
+| Associações | Dia 39 | Dia 43 | Não entra |
+| Direito de reunião | Dia 40 | Dia 44 | Não entra |
 
-[ilustração: uma linha do tempo do dia 1 ao dia 60, com a prova marcada no fim, os dias 9 e 10 com o carimbo "alta", os dias 39 e 40 com as revisões de controle e uma faixa destacada do dia 39 ao dia 60 com o nome "revisão geral". Só o ponto do caput do art. 5º aparece dentro da faixa. A imagem mostra ao leitor como o método cabe nos dois meses antes da prova.]
+[ilustração: uma linha do tempo do dia 1 ao dia 60, com a prova marcada no fim, os dias 9 e 10 com o carimbo "alta", os dias 39 e 40 com as revisões de controle, os dias 43 e 44 com as revisões antes da prova e uma faixa destacada do dia 39 ao dia 60 com o nome "revisão geral". Só o ponto do caput do art. 5º aparece dentro da faixa. A imagem mostra ao leitor como o método cabe nos dois meses antes da prova.]
 
 ## O que fazer a partir de hoje
 
-Este livro começou com a tese de que quem aprende com cada erro, no tempo certo, rende mais do que quem resolve mais questões. Cada capítulo mostrou uma etapa desse aprendizado, do sintoma à alta, e esta conclusão mostrou que o método só tem valor quando você o aplica todo dia, às suas próprias questões, e que ele se ajusta ao tempo que você tem até a prova.
+Este livro começou pela sensação de estudar muito e continuar errando as mesmas coisas, e mostrou, etapa por etapa, como cada erro pode virar um ponto que você não erra mais. Daqui em diante, o trabalho é seu, e ele começa pela sua próxima bateria de questões:
 
-Comece pela sua próxima bateria de questões. Marque a certeza de cada resposta, faça o diagnóstico e o tratamento de cada erro e de cada acerto na dúvida no mesmo dia e marque o retorno de cada ponto. Se a sua prova já tem data, anote quando faltarão 21 dias para ela, porque é nesse dia que começa a sua revisão geral.
+1. Abra o caderno digital, ou o seu caderno de papel, e registre cada questão com o ponto, a alternativa, a certeza e o gabarito.
+2. Faça o diagnóstico e o tratamento de cada erro e de cada acerto na dúvida no mesmo dia.
+3. Marque o retorno de cada ponto e, a partir de amanhã, comece o dia pelas revisões.
+4. Se a sua prova já tem data, anote o dia em que faltarão 21 dias para ela, porque é nesse dia que começa a sua revisão geral.
+
+[^1]: Cepeda e colaboradores (2008).
