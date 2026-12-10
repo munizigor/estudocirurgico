@@ -2,7 +2,7 @@
 
 [ilustração: uma ficha de atendimento, como as de um consultório, com as etapas do método em sequência (sintomas, exame, diagnóstico, tratamento, novo exame, acompanhamento e alta) e o número do capítulo de cada uma ao lado. Ela é o mapa do livro, e o leitor pode voltar a ela sempre que quiser saber em que etapa está.]
 
-Este é um guia curto para quem estuda para concurso por conta própria e quer parar de errar as mesmas coisas. Ele não ensina a matéria do concurso, e sim o que fazer com cada questão que você resolve, e principalmente com as que você erra, para que cada erro vire um ponto que você não erra mais.
+Este livro é para quem estuda para concurso por conta própria e quer parar de errar as mesmas coisas. Ele não ensina a matéria do concurso, e sim o que fazer com cada questão que você resolve, e principalmente com as que você erra, para que cada erro vire um ponto que você não erra mais.
 
 A tese do livro é que quem aprende com cada erro, no tempo certo, rende mais do que quem resolve mais questões. Você vai encontrar essa ideia em todos os capítulos, porque cada etapa do método existe para que o erro seja tratado e não volte na prova.
 
