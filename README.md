@@ -11,17 +11,17 @@ O método tem seis etapas, e o caderno acompanha cada uma.
 3. Tratamento. O caderno mostra o tratamento da causa, e o aluno escreve o que mudou no próprio material. Sem essa anotação, o ponto fica em "falta tratar".
 4. Novo exame. Em outro dia, ele resolve uma questão diferente sobre o mesmo ponto, ou responde de memória quando não há outra questão.
 5. Acompanhamento. A revisão seguinte fica para um dia, uma semana ou mais, conforme os acertos. A lista de revisão do dia tem um teto, e dois erros seguidos mandam o aluno de volta à teoria.
-6. Alta. O ponto fica resolvido com dois acertos tendo certeza, com pelo menos uma semana entre os dois. Ele volta em 30, 60 e 120 dias e na revisão geral antes da prova.
+6. Alta. O ponto recebe alta com dois acertos tendo certeza, com pelo menos uma semana entre os dois. Ele volta em 30, 60 e 120 dias. Com a data da prova marcada, a revisão que cairia depois da prova vem para antes dela, a um quinto do tempo que faltava, e nos últimos 21 dias a tela de hoje mostra a revisão geral.
 
 Uma vez por semana, o aluno lê três números com a semana anterior ao lado, decide qual assunto recebe mais tempo e guarda uma cópia do diário.
 
-As telas são cinco: Hoje (tratar, voltar à teoria e revisar), Registrar (várias questões de uma vez, com + e −), Semana (os três números e as ações da semana), Assuntos (o histórico de cada assunto) e Mais (cópia, prova, tour e ajuda). Na primeira abertura, o aluno escolhe um edital modelo ou cria a prova à mão, e quem vem da versão 1 diz a disciplina dos assuntos antigos. Na primeira chegada à tela de hoje, um tour guiado apresenta as partes do caderno.
+As telas são cinco: Hoje (revisar, revisão geral perto da prova, tratar e voltar à teoria), Registrar (várias questões de uma vez, com + e −), Semana (os três números e as ações da semana), Pontos (o histórico de cada ponto) e Mais (cópia, prova, tour e ajuda). Na primeira abertura, o aluno escolhe um edital modelo ou cria a prova à mão, e quem vem da versão 1 diz a disciplina dos pontos antigos. Na primeira chegada à tela de hoje, um tour guiado apresenta as partes do caderno.
 
 ### Versão mínima
 
-O caderno começa numa versão mínima, com o ciclo do método: registrar, diagnosticar, tratar e revisar no dia certo. Os outros recursos estão prontos, mas desligados na constante `RECURSOS`, em `js/telas/base.js`: a lista de questões novas, a revisão geral antes da prova, o simulado, a medição, os números de apoio da semana, o formulário de foco, a aba de sessões e simulados, a edição do edital e o assunto separado do ponto. Para ligar um deles, troque o valor para `true`. O cálculo continua rodando por baixo, então o histórico do aluno já estará lá.
+O caderno começa numa versão mínima, com o ciclo do método e o que o livro descreve: registrar, diagnosticar, tratar, revisar no dia certo e, perto da prova, a revisão geral. Os outros recursos estão prontos, mas desligados na constante `RECURSOS`, em `js/telas/base.js`: a lista de questões novas, o simulado, a medição, os números de apoio da semana, o formulário de foco, a aba de sessões e simulados, a edição do edital e o assunto separado do ponto. Para ligar um deles, troque o valor para `true`. O cálculo continua rodando por baixo, então o histórico do aluno já estará lá.
 
-No registro, o aluno preenche um campo só, o Assunto. A lista sugere os assuntos do edital e os nomes que ele já usou. Por baixo, o que ele escreve é guardado como ponto: se for o nome de um assunto do edital, o ponto fica nesse assunto, e se não for, fica no assunto "Geral" da disciplina.
+No registro, o aluno preenche um campo só, o Ponto, que é o nome que o livro usa. A lista sugere os assuntos do edital e os nomes que ele já usou. Por baixo, o que ele escreve é guardado como ponto: se for o nome de um assunto do edital, o ponto fica nesse assunto, e se não for, fica no assunto "Geral" da disciplina.
 
 ## Onde ficam os dados
 

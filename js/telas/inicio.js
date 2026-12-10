@@ -120,7 +120,7 @@ function telaInicio(raiz, rota, app) {
       return mostrarErros(raiz, ["Não consegui criar a prova. Confira a internet."]);
     }
     const faltam = app.calc.aClassificar.filter((p) => !(app.cat.ponto(p.pontoId) || {}).exemplo).length;
-    app.dizer(faltam ? "Prova criada. Agora diga a disciplina dos assuntos antigos." : "Prova criada.");
+    app.dizer(faltam ? "Prova criada. Agora diga a disciplina dos pontos antigos." : "Prova criada.");
     app.ir(faltam ? "#classificar" : "#hoje");
   });
 }
@@ -137,7 +137,7 @@ function telaClassificar(raiz, rota, app) {
   const lote = todos.slice(0, 20);
   const opcoesAss = (disciplinaId) => `<option value="">Escolha o assunto</option>${cat.assuntosDe(disciplinaId).map((a) => `<option value="${esc(a.id)}">${esc(cat.nomeDoAssunto(a.id))}</option>`).join("")}${disciplinaId ? `<option value="__novo">Criar assunto novo</option>` : ""}`;
 
-  raiz.innerHTML = `<div class="pilha"><h1 tabindex="-1" id="faltam">Classificar assuntos antigos (${todos.length})</h1></div>
+  raiz.innerHTML = `<div class="pilha"><h1 tabindex="-1" id="faltam">Classificar pontos antigos (${todos.length})</h1></div>
     ${lote.map((p, i) => `<form class="cartao" data-ponto="${esc(p.pontoId)}" novalidate>
       <div class="topo"><b>${esc(p.nome)}</b><span class="data">${plural(contagem.get(p.pontoId) || 0, "tentativa", "tentativas")}</span></div>
       <div class="campo"><label for="c-disc-${i}">Disciplina</label><select id="c-disc-${i}" data-c="disc"><option value="">Escolha a disciplina</option>${cat.disciplinas.map((x) => `<option value="${esc(x.id)}"${x.id === p.disciplinaSugeridaId ? " selected" : ""}>${esc(x.nome)}</option>`).join("")}</select></div>

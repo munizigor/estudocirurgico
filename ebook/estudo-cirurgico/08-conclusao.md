@@ -36,7 +36,7 @@ Um ponto que teve recaída depois da alta também pode entrar. Se a recaída foi
 
 **A revisão que cairia depois da prova.** Quando a próxima revisão de controle de um ponto cair depois da prova, troque-a por uma revisão antes da prova. Marque essa revisão para um quinto, mais ou menos, do tempo que faltava para a prova no dia da revisão anterior. [Escolha do método]{.selo .escolha}
 
-Esse um quinto vem do estudo que o capítulo 6 citou. Quando a prova estava a uma semana, o melhor intervalo entre duas revisões ficou entre 20% e 40% do tempo que separava a última revisão da prova.[^1] Com a revisão marcada a um quinto do tempo que faltava, o intervalo entre ela e a anterior fica em cerca de um quarto do tempo que sobra até a prova, dentro dessa faixa. Esse ajuste é uma adaptação do método para quem tem pouco tempo, e o caderno digital ainda não o faz sozinho. Por enquanto, você marca essa revisão à mão.
+Esse um quinto vem do estudo que o capítulo 6 citou. Quando a prova estava a uma semana, o melhor intervalo entre duas revisões ficou entre 20% e 40% do tempo que separava a última revisão da prova.[^1] Com a revisão marcada a um quinto do tempo que faltava, o intervalo entre ela e a anterior fica em cerca de um quarto do tempo que sobra até a prova, dentro dessa faixa. Esse ajuste é uma adaptação do método para quem tem pouco tempo. O caderno digital faz as duas coisas sozinho quando você informa a data da prova: marca a revisão antes da prova e, nos últimos 21 dias, mostra a revisão geral na tela de hoje. No papel, você marca essa revisão à mão, uma vez para cada ponto.
 
 O critério de alta continua igual, com dois acertos com certeza e uma semana entre eles, porque é ele que diz que o ponto está resolvido.
 

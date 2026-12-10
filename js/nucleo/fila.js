@@ -11,7 +11,7 @@ function item(p) {
     pontoId: p.pontoId, nome: p.nome, assuntoId: p.assuntoId, disciplinaId: p.disciplinaId, situacao: p.situacao,
     proxima: p.proxima, atrasoDias: p.atrasoDias, ultimaData: p.ultimaData, ultimaLeitura: p.ultimaLeitura,
     reincidencias: p.reincidencias, pesoRelativo: p.pesoRelativo, voltarTeoria: p.voltarTeoria,
-    teoriaRevisoes: p.teoriaRevisoes, intervaloDias: p.intervaloDias,
+    teoriaRevisoes: p.teoriaRevisoes, intervaloDias: p.intervaloDias, antesDaProva: p.antesDaProva === true,
   };
 }
 

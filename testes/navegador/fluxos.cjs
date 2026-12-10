@@ -233,7 +233,7 @@ async function registrarSessao(p, { total, acertos, data, disciplina = 1 }) {
     // 20 da sessão mais 2 tentativas avulsas, com 21 acertos com certeza. Na anterior, 10 mais 2, com 11.
     assert.match(cartoes[0], /Acerto tendo certeza 95% 21 de 22 questões 92% semana anterior/);
     assert.match(cartoes[1], /Erros que voltam 1 nesta semana 0 semana anterior/);
-    assert.match(cartoes[2], /Assuntos resolvidos 1 nesta semana 0 semana anterior/);
+    assert.match(cartoes[2], /Pontos com alta 1 nesta semana 0 semana anterior/);
     assert.match(await p.innerText("#recomendacoes"), /Coloque mais tempo em/);
     // O cartão de foco guarda a decisão da semana num toque.
     await p.click("#recomendacoes button[data-foco-assunto]");

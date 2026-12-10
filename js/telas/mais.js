@@ -24,7 +24,7 @@ function telaMenu(raiz, rota, app) {
       <a href="#mais/copia"><b>Cópia entre aparelhos</b></a>
       <a href="#mais/concurso"><b>Prova e rotina</b></a>
       ${RECURSOS.edital ? `<a href="#mais/edital"><b>Edital</b></a>` : ""}
-      ${aClassificar ? `<a href="#classificar"><b>Classificar assuntos antigos (${aClassificar})</b></a>` : ""}
+      ${aClassificar ? `<a href="#classificar"><b>Classificar pontos antigos (${aClassificar})</b></a>` : ""}
       ${RECURSOS.retaFinal ? `<a href="#retafinal"><b>Revisão geral</b></a>` : ""}
       <a href="#hoje" id="ver-tour"><b>Ver o tour</b></a>
       <a href="#mais/ajuda"><b>Como usar</b></a>
@@ -332,21 +332,24 @@ function telaAjuda(raiz) {
   raiz.innerHTML = `<div class="pilha"><h1 tabindex="-1">Como usar</h1>
       <p>O caderno é a ferramenta do método do curso Estudo Cirúrgico. Você continua resolvendo questões onde já resolve, com o seu material. O caderno registra o que aconteceu e mostra o que fazer com cada erro, para ele não voltar na prova.</p></div>
     <section class="bloco"><h2>As seis etapas do método</h2>
-      ${passo("1. Exame", "Resolva a questão e marque se respondeu tendo certeza ou com dúvida, antes de conferir o gabarito. Depois, registre em Registrar: a disciplina, o texto da questão, o assunto, o que marcou, a certeza e o gabarito. Use o + para lançar várias de uma vez.")}
+      ${passo("1. Exame", "Resolva a questão e marque se respondeu tendo certeza ou com dúvida, antes de conferir o gabarito. Depois, registre em Registrar: a disciplina, o texto da questão, o ponto, o que marcou, a certeza e o gabarito. Use o + para lançar várias de uma vez.")}
       ${passo("2. Diagnóstico", "Quando não acertar tendo certeza, escolha uma de seis causas: não sabia, esqueci, confundi, interpretei mal, pegadinha ou desatenção. O acerto na dúvida também entra, porque na prova ele pode virar erro.")}
-      ${passo("3. Tratamento", "Cada causa pede uma ação, e o caderno mostra qual. Escreva o que você mudou no seu material: uma marcação na lei, uma linha no resumo ou um cartão de memória. Enquanto isso não estiver escrito, o assunto fica em Tratar.")}
-      ${passo("4. Novo exame", "Em outro dia, resolva uma questão diferente sobre o mesmo assunto e registre a revisão. Se não existir outra questão, responda ao cartão de memória e explique a regra em voz alta, sem olhar.")}
-      ${passo("5. Acompanhamento", "O caderno marca a revisão seguinte para um dia, uma semana ou mais, conforme os seus acertos. Um erro leva o assunto de volta ao começo. Dois erros seguidos mandam você rever a teoria antes da próxima questão.")}
-      ${passo("6. Alta", "O assunto fica resolvido com dois acertos tendo certeza, com pelo menos uma semana entre eles. A alta não é para sempre: ele volta em 30, 60 e 120 dias.")}
+      ${passo("3. Tratamento", "Cada causa pede uma ação, e o caderno mostra qual. Escreva o que você mudou no seu material: uma marcação na lei, uma linha no resumo ou um cartão de memória. Enquanto isso não estiver escrito, o ponto fica em Tratar.")}
+      ${passo("4. Novo exame", "Em outro dia, resolva uma questão diferente sobre o mesmo ponto e registre a revisão. Se não existir outra questão, responda ao cartão de memória e explique a regra em voz alta, sem olhar.")}
+      ${passo("5. Acompanhamento", "O caderno marca a revisão seguinte para um dia, uma semana ou mais, conforme os seus acertos. Um erro leva o ponto de volta ao começo. Dois erros seguidos mandam você rever a teoria antes da próxima questão.")}
+      ${passo("6. Alta", "O ponto recebe alta com dois acertos tendo certeza, com pelo menos uma semana entre eles. A alta não é para sempre: ele volta em 30, 60 e 120 dias.")}
     </section>
-    <section class="bloco"><h2>Assunto do edital ou assunto seu</h2>
-      <p>No campo Assunto, você pode escolher um assunto do edital ou escrever o seu. Um nome mais específico, como "Hífen com prefixos", deixa a revisão mais certeira do que um nome largo, como "Ortografia".</p>
+    <section class="bloco"><h2>O nome do ponto</h2>
+      <p>No campo Ponto, você pode escolher um assunto do edital ou escrever um ponto seu. Um ponto mais específico, como "Hífen com prefixos", deixa a revisão mais certeira do que um ponto largo, como "Ortografia".</p>
     </section>
     <section class="bloco"><h2>A rotina de todo dia</h2>
-      <p>Abra a tela de hoje antes de fazer questões novas. Trate o que ficou sem anotação, volte à teoria onde o caderno pedir e faça as revisões, que têm um teto por dia. Depois, siga para as questões novas.</p>
+      <p>Abra a tela de hoje antes de fazer questões novas. Comece pelas revisões, que têm um teto por dia. Depois, trate o que ficou sem anotação, volte à teoria onde o caderno pedir e siga para as questões novas.</p>
+    </section>
+    <section class="bloco"><h2>Quando a prova está perto</h2>
+      <p>Com a data da prova marcada em Mais, o caderno faz dois ajustes. Quando faltam 21 dias ou menos, a tela de hoje mostra a revisão geral, com os pontos que você já errou com certeza, os que tiveram o erro de volta e os que ainda não receberam alta. E, quando uma revisão de controle cairia depois da prova, o caderno a traz para antes dela, a cerca de um quinto do tempo que faltava.</p>
     </section>
     <section class="bloco"><h2>A rotina de toda semana</h2>
-      <p>Uma vez por semana, abra a tela da semana. Ela mostra três números, com a semana anterior ao lado: o acerto tendo certeza, os erros que voltam e os assuntos resolvidos. Escolha onde pôr mais tempo e guarde uma cópia do diário.</p>
+      <p>Uma vez por semana, abra a tela da semana. Ela mostra três números, com a semana anterior ao lado: o acerto tendo certeza, os erros que voltam e os pontos que receberam alta. Escolha onde pôr mais tempo e guarde uma cópia do diário.</p>
     </section>
     <section class="bloco"><h2>O que o caderno não faz</h2>
       <p>O caderno não é banco de questões, não usa meta de acerto, não estima a sua nota e não compara você com outros candidatos. A comparação é sua com você mesmo, de uma semana para a outra.</p>

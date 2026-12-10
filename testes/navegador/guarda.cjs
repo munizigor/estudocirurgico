@@ -89,7 +89,7 @@ async function trazerCopia(p, texto, esperado) {
     // A lista de hoje continua com as pendências da versão 1: um ponto a tratar e um em acompanhamento.
     await ir(p, "#hoje");
     assert.equal(await p.locator("#s-tratar .cartao").count(), 1);
-    assert.match(await p.innerText("#aviso-classificar"), /1 assunto antigo/);
+    assert.match(await p.innerText("#aviso-classificar"), /1 ponto antigo/);
     await p.reload();
     await pronto(p);
     banco = await lerBanco(p);

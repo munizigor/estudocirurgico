@@ -2,13 +2,13 @@
 // Abre sozinho na primeira vez que o aluno chega à tela de hoje com a prova escolhida, e pode ser revisto pela tela Mais.
 
 const PASSOS = [
-  { alvo: "#tela h1", titulo: "Esta é a tela de todo dia", texto: "Ela mostra o que fazer hoje, nesta ordem: tratar os erros, voltar à teoria e revisar. Depois, siga para as questões novas." },
-  { alvo: "#s-tratar", titulo: "Tratar", texto: "Erro sem anotação aparece aqui. Escreva o que mudou no seu material para o assunto seguir para a revisão." },
-  { alvo: "#s-revisar", titulo: "Revisar", texto: "Os assuntos com revisão marcada para hoje. Use uma questão diferente sobre o mesmo assunto. A lista nunca passa do seu teto." },
+  { alvo: "#tela h1", titulo: "Esta é a tela de todo dia", texto: "Ela mostra o que fazer hoje, nesta ordem: revisar, tratar os erros e voltar à teoria. Depois, siga para as questões novas." },
+  { alvo: "#s-revisar", titulo: "Revisar", texto: "Os pontos com revisão marcada para hoje. Comece o dia por aqui. Use uma questão diferente sobre o mesmo ponto. A lista nunca passa do seu teto." },
+  { alvo: "#s-tratar", titulo: "Tratar", texto: "Erro sem anotação aparece aqui. Escreva o que mudou no seu material para o ponto seguir para a revisão." },
   { alvo: "#s-testar", titulo: "Questões novas", texto: "Os assuntos do edital que você ainda não testou, começando pelos que mais pesam na prova." },
   { alvo: 'nav.pe a[data-t="registrar"]', titulo: "Registrar", texto: "Lance as questões que resolveu. Use o + para lançar várias de uma vez. Quando errar, escolha a causa e anote o que mudou." },
   { alvo: 'nav.pe a[data-t="semana"]', titulo: "Semana", texto: "Uma vez por semana, veja os três números e escolha onde pôr mais tempo na semana seguinte." },
-  { alvo: 'nav.pe a[data-t="pontos"]', titulo: "Assuntos", texto: "Cada assunto guarda o histórico, as causas e as suas anotações. Um nome mais específico deixa a revisão mais certeira." },
+  { alvo: 'nav.pe a[data-t="pontos"]', titulo: "Pontos", texto: "Cada ponto guarda o histórico, as causas e as suas anotações. Um ponto mais específico deixa a revisão mais certeira." },
   { alvo: 'nav.pe a[data-t="mais"]', titulo: "Mais", texto: "Aqui você guarda a cópia do diário, ajusta a prova e o teto e pode rever este tour." },
 ];
 
