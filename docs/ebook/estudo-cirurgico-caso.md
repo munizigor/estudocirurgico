@@ -77,7 +77,7 @@ No dia 3, o ponto do direito de reunião volta com outra questão redigida para 
 
 - Dia 9, ponto do caput do art. 5º: "A propriedade figura entre os direitos cuja inviolabilidade o caput do art. 5º da Constituição garante aos brasileiros e aos estrangeiros residentes no País." Gabarito: certo.
 - Dia 9, ponto das associações: "A suspensão das atividades de uma associação exige decisão judicial transitada em julgado." Gabarito: errado (art. 5º, XIX: a suspensão exige decisão judicial, e o trânsito em julgado só é exigido para a dissolução).
-- Dia 10, ponto do direito de reunião: "A Constituição assegura o direito de reunião pacífica, sem armas, em locais abertos ao público, exigindo apenas prévio aviso à autoridade competente." Gabarito: certo.
+- Dia 10, ponto do direito de reunião: "A Constituição assegura o direito de reunião pacífica, sem armas, em locais abertos ao público, independentemente de autorização, desde que não se frustre outra reunião anteriormente convocada para o mesmo local, exigido apenas o prévio aviso à autoridade competente." Gabarito: certo. A redação inclui a condição de não frustrar outra reunião, que a versão anterior omitia (crítica literária de dezembro de 2026). Fica para o Prof. Rodrigo avaliar se cita o Tema 855 do STF (RE 806.339), sobre a forma do aviso prévio, ou escreve "segundo o texto da Constituição".
 
 | Ponto | Primeiro acerto com certeza | Segundo acerto com certeza | Situação | Próxima revisão |
 | --- | --- | --- | --- | --- |
@@ -87,10 +87,10 @@ No dia 3, o ponto do direito de reunião volta com outra questão redigida para 
 
 O capítulo também mostra, como hipótese, a recaída: um erro no ponto do caput na revisão do dia 39 tiraria a alta e faria o ponto voltar no dia 40, depois de um novo diagnóstico e tratamento.
 
-**Capítulo 8 (Conclusão).** A prova é no dia 60. A revisão geral começa quando faltam 21 dias ou menos (`diasRetaFinal` em `js/nucleo/parametros.js`), ou seja, no dia 39. As revisões de controle dos dias 39 e 40 acontecem, e as de 60 dias depois da alta (dias 99 e 100) cairiam depois da prova e não acontecem. Na revisão geral entram os pontos com erro cometido com certeza, com reincidência ou ainda não resolvidos (`retaFinalDoContexto` em `js/nucleo/fila.js`). Do exemplo, entra só o ponto do caput do art. 5º, porque a questão 1 foi um erro cometido com certeza, e ele aparece com a anotação dos dois conceitos lado a lado. Os pontos do direito de reunião e das associações têm alta, nunca tiveram erro com certeza nem reincidência, e ficam fora da revisão geral.
+**Capítulo 8 (Conclusão).** A prova é no dia 60. A revisão geral começa quando faltam 21 dias ou menos (`diasRetaFinal` em `js/nucleo/parametros.js`), ou seja, no dia 39. As revisões de controle dos dias 39 e 40 acontecem. As seguintes, que os intervalos acumulados (30, depois 60) poriam nos dias 99 e 100, cairiam depois da prova, e o ajuste da prova próxima as troca por revisões antes dela, a um quinto do tempo que faltava: dia 43 (21 dias restantes no dia 39) e dia 44 (20 dias restantes no dia 40). Esse ajuste é escolha do método, e o caderno ainda não o faz. Na revisão geral entram os pontos com erro cometido com certeza, com reincidência ou ainda não resolvidos (`retaFinalDoContexto` em `js/nucleo/fila.js`). Do exemplo, entra só o ponto do caput do art. 5º, porque a questão 1 foi um erro cometido com certeza, e ele aparece com a anotação dos dois conceitos lado a lado. Os pontos do direito de reunião e das associações têm alta, nunca tiveram erro com certeza nem reincidência, e ficam fora da revisão geral.
 
-| Ponto | Revisão de controle | Revisão de 60 dias | Revisão geral (dias 39 a 60) |
+| Ponto | Revisão de controle | Revisão antes da prova | Revisão geral (dias 39 a 60) |
 | --- | --- | --- | --- |
-| Art. 5º, caput: os cinco direitos | Dia 39 | Dia 99, depois da prova | Entra, por erro com certeza |
-| Art. 5º, XIX: dissolução e suspensão de associações | Dia 39 | Dia 99, depois da prova | Não entra |
-| Art. 5º, XVI: direito de reunião | Dia 40 | Dia 100, depois da prova | Não entra |
+| Art. 5º, caput: os cinco direitos | Dia 39 | Dia 43 | Entra, por erro com certeza |
+| Art. 5º, XIX: dissolução e suspensão de associações | Dia 39 | Dia 43 | Não entra |
+| Art. 5º, XVI: direito de reunião | Dia 40 | Dia 44 | Não entra |

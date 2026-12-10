@@ -54,7 +54,7 @@ A grande revisão de técnicas de estudo classificou os testes práticos e a pr�
 
 Para o concurso, há um ponto importante. Questões de múltipla escolha funcionaram tão bem quanto questões abertas para melhorar a nota em provas posteriores, e o formato do treino não precisou ser igual ao da prova (McDermott et al., 2014).
 
-Uma ressalva vale para matemática e raciocínio lógico. Numa metanálise sobre matemática, o espaçamento teve efeito menor que em outras áreas (g = 0,26), e o efeito do teste não foi robusto, talvez por haver poucos estudos (Murray, Goebel e Horner, 2025).
+Uma ressalva vale para matemática e raciocínio lógico. Numa metanálise sobre matemática, o espaçamento teve efeito menor que em outras áreas (g = 0,28), e o efeito do teste não foi robusto, talvez por haver poucos estudos (Murray, Horner e Göbel, 2025).
 
 ## 2. Certeza: por que o acerto na dúvida conta como pendência
 
@@ -196,7 +196,7 @@ Butler, A. C. (2010). Repeated testing produces superior transfer of learning re
 
 Butler, A. C., Black-Maier, A. C., Raley, N. D. e Marsh, E. J. (2017). Retrieving and applying knowledge to different examples promotes transfer of learning. *Journal of Experimental Psychology: Applied*. https://doi.org/10.1037/xap0000142
 
-Butler, A. C. e Roediger, H. L. (2008). Feedback enhances the positive effects and reduces the negative effects of multiple-choice testing. *Memory & Cognition*. https://consensus.app/papers/details/w:f2c011a4-e8cd-48e3-8634-526a17632415/?utm_source=claude_desktop
+Butler, A. C. e Roediger, H. L. (2008). Feedback enhances the positive effects and reduces the negative effects of multiple-choice testing. *Memory & Cognition*. https://doi.org/10.3758/MC.36.3.604
 
 Butler, A. C., Fazio, L. K. e Marsh, E. J. (2011). The hypercorrection effect persists over a week, but high-confidence errors return. *Psychonomic Bulletin & Review*. https://doi.org/10.3758/s13423-011-0173-y
 
@@ -214,7 +214,7 @@ Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J. e Willingham, D. T. (20
 
 Eich, T. S., Stern, Y. e Metcalfe, J. (2013). The hypercorrection effect in younger and older adults. *Aging, Neuropsychology, and Cognition*. https://doi.org/10.1080/13825585.2012.754399
 
-Fazio, L. K. et al. (2010). Memorial consequences of multiple-choice testing on immediate and delayed tests. *Memory & Cognition*. https://consensus.app/papers/details/w:dd973cfd-8bd7-4b03-bc64-b2ebfeecf90d/?utm_source=claude_desktop
+Fazio, L. K., Agarwal, P. K., Marsh, E. J. e Roediger, H. L. (2010). Memorial consequences of multiple-choice testing on immediate and delayed tests. *Memory & Cognition*. https://doi.org/10.3758/MC.38.4.407
 
 Janes, J. L., Dunlosky, J., Rawson, K. A. e Jasnow, A. (2020). Successive relearning improves performance on a high-stakes exam in a difficult biopsychology course. *Applied Cognitive Psychology*. https://doi.org/10.1002/acp.3699
 
@@ -246,13 +246,13 @@ Larsen, D. P., Butler, A. C. e Roediger, H. L. (2013). Comparative effects of te
 
 Latimier, A., Peyre, H. e Ramus, F. (2021). A meta-analytic review of the benefit of spacing out retrieval practice episodes on retention. *Educational Psychology Review*. https://doi.org/10.1007/s10648-020-09572-8
 
-Little, J. L. et al. (2012). Multiple-choice tests exonerated, at least of some charges: Fostering test-induced learning and avoiding test-induced forgetting. *Psychological Science*. https://consensus.app/papers/details/w:7606f6fa-7228-4f3f-9a7b-c994198b4fc1/?utm_source=claude_desktop
+Little, J. L., Bjork, E. L., Bjork, R. A. e Angello, G. (2012). Multiple-choice tests exonerated, at least of some charges: Fostering test-induced learning and avoiding test-induced forgetting. *Psychological Science*. https://doi.org/10.1177/0956797612443370
 
-Little, J. L. et al. (2014). Optimizing multiple-choice tests as tools for learning. *Memory & Cognition*. https://consensus.app/papers/details/w:491aacd8-f5a0-4678-9ac5-10824ca82bd8/?utm_source=claude_desktop
+Little, J. L. e Bjork, E. L. (2014). Optimizing multiple-choice tests as tools for learning. *Memory & Cognition*. https://doi.org/10.3758/s13421-014-0452-8
 
-Marsh, E. J. et al. (2007). The memorial consequences of multiple-choice testing. *Psychonomic Bulletin & Review*. https://consensus.app/papers/details/w:5768780c-4b70-4994-af63-c85fda5e4086/?utm_source=claude_desktop
+Marsh, E. J., Roediger, H. L., Bjork, R. A. e Bjork, E. L. (2007). The memorial consequences of multiple-choice testing. *Psychonomic Bulletin & Review*. https://doi.org/10.3758/BF03194051
 
-Marsh, E. J. et al. (2009). Memorial consequences of answering SAT II questions. *Journal of Experimental Psychology: Applied*. https://consensus.app/papers/details/w:49732649-1e03-4912-85db-58721b9adbbc/?utm_source=claude_desktop
+Marsh, E. J., Agarwal, P. K. e Roediger, H. L. (2009). Memorial consequences of answering SAT II questions. *Journal of Experimental Psychology: Applied*. https://doi.org/10.1037/a0014721
 
 Marsh, E. J., Fazio, L. K. e Goswick, A. E. (2012). Memorial consequences of testing school-aged children. *Memory*. https://consensus.app/papers/details/w:c060cdf3-9304-40cd-b634-5d72150a1c82/?utm_source=claude_desktop
 
@@ -262,7 +262,7 @@ Metcalfe, J. (2017). Learning from errors. *Annual Review of Psychology*. https:
 
 Metcalfe, J., Xu, J., Vuorre, M., Siegler, R., Wiliam, D. e Bjork, R. A. (2024). Learning from errors versus explicit instruction in preparation for a test that counts. *British Journal of Educational Psychology*. https://doi.org/10.1111/bjep.12651
 
-Murray, E. B., Goebel, S. M. e Horner, A. J. (2025). A meta-analytic review of the effectiveness of spacing and retrieval practice for mathematics learning. Pré-publicação. https://doi.org/10.31219/osf.io/wdahf_v1
+Murray, E., Horner, A. J. e Göbel, S. M. (2025). A meta-analytic review of the effectiveness of spacing and retrieval practice for mathematics learning. *Educational Psychology Review*. https://doi.org/10.1007/s10648-025-10035-1
 
 Pan, S. C. e Rickard, T. C. (2018). Transfer of test-enhanced learning: Meta-analytic review and synthesis. *Psychological Bulletin*. https://doi.org/10.1037/bul0000151
 
@@ -278,13 +278,13 @@ Rawson, K. A. e Dunlosky, J. (2013). Retrieval-monitoring-feedback (RMF) techniq
 
 Rawson, K. A., Dunlosky, J. e Janes, J. L. (2020). All good things must come to an end: A potential boundary condition on the potency of successive relearning. *Educational Psychology Review*. https://doi.org/10.1007/s10648-020-09528-y
 
-Roediger, H. L. e Marsh, E. J. (2005). The positive and negative consequences of multiple-choice testing. *Journal of Experimental Psychology: Learning, Memory, and Cognition*. https://consensus.app/papers/details/w:f71892d0-8031-4984-be2b-4669ab54c053/?utm_source=claude_desktop
+Roediger, H. L. e Marsh, E. J. (2005). The positive and negative consequences of multiple-choice testing. *Journal of Experimental Psychology: Learning, Memory, and Cognition*. https://doi.org/10.1037/0278-7393.31.5.1155
 
 Roediger, H. L. e Karpicke, J. D. (2006). Test-enhanced learning: Taking memory tests improves long-term retention. *Psychological Science*. https://doi.org/10.1111/j.1467-9280.2006.01693.x
 
 Taylor, K. e Rohrer, D. (2010). The effects of interleaved practice. *Applied Cognitive Psychology*. https://doi.org/10.1002/acp.1598
 
-Toppino, T. C. et al. (1993). Generality of the negative suggestion effect in objective tests. *The Journal of Educational Research*. https://consensus.app/papers/details/w:3b4a11f2-c246-4e9d-8f7b-46b87bad891a/?utm_source=claude_desktop
+Toppino, T. C. e Luipersbeck, S. M. (1993). Generality of the negative suggestion effect in objective tests. *The Journal of Educational Research*. https://doi.org/10.1080/00220671.1993.9941229
 
 Vaughn, K. E., Dunlosky, J. e Rawson, K. A. (2016). Effects of successive relearning on recall: Does relearning override the effects of initial learning criterion? *Memory & Cognition*. https://doi.org/10.3758/s13421-016-0606-y
 

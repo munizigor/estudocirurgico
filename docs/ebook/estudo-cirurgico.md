@@ -64,6 +64,10 @@ A voz é a do Igor, na skill `voz` do plugin `metodo`, no palco "E-book". Aqui f
 - **Quem narra:** o Igor, em primeira pessoa quando o texto fala do autor. O Rodrigo aparece na capa e nos créditos, e não como narrador.
 - **A revisão do coautor:** o texto segue a voz do Igor, e o Rodrigo lê cada capítulo e pode pedir ajustes antes do ok do Igor.
 - **O tom dentro da voz:** leve, com a ciência por trás. O livro conversa com o concurseiro, explica cada etapa com um exemplo de questão e cita a pesquisa em uma frase, sem virar artigo.
+- **O molde de cada capítulo (desde a reescrita de 10/12/2026, a partir da crítica literária e da sugestão de escrita):** uma cena curta de concurseiro na abertura, em segunda pessoa e sem nome, com uma situação típica e genérica de preparação; a ligação com a consulta médica em poucas frases; a tese uma única vez, em destaque; no máximo uma pergunta ao leitor antes de um resultado de pesquisa, além do exercício do caso; o caso de exemplo; e o fecho "Antes de virar a página", com a tarefa e a ponte para o capítulo seguinte (no capítulo 8, "O que fazer a partir de hoje"). Saíram as fórmulas "A ideia do capítulo cabe numa frase" e "Tudo neste capítulo volta à mesma ideia".
+- **As fontes no texto:** notas numeradas, reunidas no capítulo "Notas", antes das Referências. O texto cita o pesquisador pelo nome só quando a história do experimento pede.
+- **O nível de evidência:** um selo discreto em cada regra, na primeira vez em que ela aparece e no fecho do capítulo ("Comprovado pela pesquisa", "Apoiado pela pesquisa" ou "Escolha do método"), no lugar da frase "nenhum dos estudos reunidos para este livro testou". A Introdução explica os três selos.
+- **O caderno digital:** o livro assume que o controle é feito no caderno (estudocirurgico.didatum.com/caderno), apresentado na Introdução, e descreve cada regra por inteiro para quem preferir papel ou planilha. Depois do livro, o caderno passa por revisão para acompanhar o texto: hoje a versão mínima deixa a revisão geral desligada e não faz o ajuste da revisão que cairia depois da prova (capítulo 8).
 - **As histórias do Igor que o livro pode usar:** nenhuma. Em 10/12/2026 o Igor decidiu tirar também a do capítulo 1, e o livro não tem história nem marca de história.
 
 ## As ilustrações
@@ -80,8 +84,8 @@ A voz é a do Igor, na skill `voz` do plugin `metodo`, no palco "E-book". Aqui f
 
 ## O tamanho
 
-- **Capítulos:** uma Introdução, sete capítulos, uma Conclusão (capítulo 8, desde 10/12/2026), as referências (`09-referencias.md`) e a página sobre os autores (`10-autores.md`), do sumário aprovado em 09/12/2026 (`docs/ebook/estudo-cirurgico-sumario.md`): sintomas, exame, diagnóstico, tratamento, novo exame, acompanhamento, alta e conclusão.
-- **Páginas:** 66 em A5, na versão preliminar de 10/12/2026. O plano era um guia curto, de cerca de 30 páginas, e o Igor decidiu tratá-lo como livro.
+- **Capítulos:** uma Introdução, sete capítulos, uma Conclusão (capítulo 8, desde 10/12/2026), as notas (montadas pelo `ebook/forma/montar_pdf.py` a partir das notas de cada capítulo), as referências (`09-referencias.md`) e a página sobre os autores (`10-autores.md`), do sumário aprovado em 09/12/2026 (`docs/ebook/estudo-cirurgico-sumario.md`): sintomas, exame, diagnóstico, tratamento, novo exame, acompanhamento, alta e conclusão.
+- **Páginas:** 72 em A5, na versão preliminar reescrita de 10/12/2026 (eram 66 antes da reescrita). O plano era um guia curto, de cerca de 30 páginas, e o Igor decidiu tratá-lo como livro.
 
 ## Onde fica o texto
 

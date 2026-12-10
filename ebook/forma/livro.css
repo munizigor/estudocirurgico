@@ -95,8 +95,8 @@ tbody tr:nth-child(even) td { background: #f3f7f6; }
 
 /* o caso de exemplo */
 section.exemplo { background: var(--papel); border-radius: 2.4mm; padding: 1mm 4.5mm 2.5mm; margin: 6mm 0 5mm; position: relative; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-section.exemplo::before { content: "Caso de exemplo"; display: inline-block; margin-top: 3.5mm; font: 700 6.2pt "Inter", sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #fff; background: var(--coral); padding: .9mm 2.2mm; border-radius: 1mm; }
-section.exemplo h2 { margin-top: 2.5mm; border-left: 0; padding-left: 0; }
+section.exemplo > h2 { break-inside: avoid; margin-top: 3.5mm; border-left: 0; padding-left: 0; }
+section.exemplo > h2::before { content: "Caso de exemplo"; display: block; width: max-content; margin-bottom: 2.2mm; font: 700 6.2pt "Inter", sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #fff; background: var(--coral); padding: .9mm 2.2mm; border-radius: 1mm; }
 section.exemplo table td { background: transparent; }
 section.exemplo tbody tr:nth-child(even) td { background: rgba(255,255,255,.55); }
 
@@ -109,6 +109,7 @@ section.receita h2::before { content: "℞"; font: 400 15pt "Fraunces", serif; c
 .referencias p { text-align: left; font-size: 8.2pt; line-height: 1.4; padding-left: 5mm; text-indent: -5mm; margin-bottom: 2mm; hyphens: none; overflow-wrap: anywhere; }
 .referencias p:first-of-type { font-size: 9.4pt; text-indent: 0; padding-left: 0; margin-bottom: 4mm; }
 a { color: var(--verde-medio); text-decoration: none; }
+.endereco p { text-align: left; font: 600 9.6pt "Inter", sans-serif; color: var(--verde); margin: 1mm 0 3mm; }
 
 /* sobre os autores */
 section.autor { margin-top: 6mm; }

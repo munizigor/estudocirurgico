@@ -35,7 +35,7 @@ O resultado também vale para adultos com uma prova difícil pela frente. Num en
 ::: ressalva
 **Uma ressalva para Matemática e Raciocínio Lógico**
 
-Numa metanálise recente sobre o ensino de matemática, o espaçamento teve um efeito menor do que em outras áreas, e o efeito de fazer testes não se mostrou firme. Uma explicação possível é que ainda existem poucos estudos controlados sobre o assunto. Esse trabalho também é uma pré-publicação, o que significa que ainda não passou pela avaliação de outros pesquisadores.[^6] Nessas matérias, resolver questões continua sendo a base do método, mas vale ajustar a expectativa, porque pontos de cálculo e de lógica costumam pedir mais prática até se firmarem.
+Numa metanálise recente sobre o ensino de matemática, o espaçamento teve um efeito menor do que em outras áreas, e o efeito de fazer testes não se mostrou firme. Uma explicação possível é que ainda existem poucos estudos controlados sobre o assunto.[^6] Nessas matérias, resolver questões continua sendo a base do método, mas vale ajustar a expectativa, porque pontos de cálculo e de lógica costumam pedir mais prática até se firmarem.
 :::
 
 ## Resolver mais questões não resolve sozinho
@@ -65,4 +65,4 @@ Ainda não é preciso corrigir nada. O objetivo é só ver quantos dos seus erro
 [^3]: Karpicke, Butler e Roediger (2009).
 [^4]: Yang e colaboradores (2021).
 [^5]: Larsen, Butler e Roediger (2009).
-[^6]: Murray, Goebel e Horner (2025). O trabalho ainda é uma pré-publicação.
+[^6]: Murray, Horner e Göbel (2025).
