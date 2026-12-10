@@ -15,7 +15,7 @@ O registro tem quatro partes, e você pode fazê-lo num caderno, numa planilha o
 
 [ilustração: uma ficha de prontuário preenchida para uma questão, com os quatro campos (ponto, alternativa marcada, certeza e gabarito) e um carimbo de "exame" no canto. A imagem mostra ao leitor, logo no começo, como fica o registro que o capítulo vai explicar parte por parte.]
 
-## 2.1 A questão de múltipla escolha também ensina
+## A questão de múltipla escolha também ensina
 
 Muita gente acha que questão de múltipla escolha serve para medir o que você sabe, e que para aprender de verdade seria preciso escrever a resposta, como numa questão discursiva. O que você acha: para aprender, resolver questões de múltipla escolha funciona tão bem quanto responder questões abertas?
 
@@ -27,7 +27,7 @@ Funciona tão bem quanto, como mostrou um estudo feito em sala de aula: os aluno
 
 Isso quer dizer que você não precisa trocar a sua forma de estudar por outra. O que muda é o que você faz com cada questão depois de responder, e isso começa pelo gabarito.
 
-## 2.2 O gabarito de toda questão, inclusive a que você acertou
+## O gabarito de toda questão, inclusive a que você acertou
 
 A questão de múltipla escolha tem um efeito colateral que pouca gente conhece. Para respondê-la, você lê alternativas erradas, e algumas delas são escritas justamente para parecer certas. O que você acha que acontece com uma alternativa errada que você leu, ou que marcou, se ninguém diz a você que ela estava errada?
 
@@ -45,7 +45,7 @@ Quem faz prova de certo ou errado precisa de um cuidado a mais. Num estudo com e
 
 É por isso que, no método, o gabarito entra no registro de toda questão. Quando você confere só as que errou, as alternativas erradas que você leu nas outras ficam sem correção, e algumas delas podem estar ensinando a você a coisa errada.
 
-## 2.3 A certeza que você tinha ao responder
+## A certeza que você tinha ao responder
 
 Volte à pergunta do começo do capítulo, sobre as questões que você acertou meio no chute. Imagine duas delas, que você acertou: numa, você tinha certeza; na outra, ficou entre duas alternativas e escolheu uma. Na sua contagem de desempenho, as duas valem um acerto. Você acha que elas dizem a mesma coisa sobre o que você sabe?
 
