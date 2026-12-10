@@ -73,4 +73,16 @@ Todas são de certo ou errado, sobre o art. 5º da Constituição.
 
 No dia 3, o ponto do direito de reunião volta com outra questão redigida para o livro: "O exercício do direito de reunião em local aberto ao público depende de prévia autorização da autoridade competente, que pode negá-la quando houver outra reunião marcada para o mesmo local." Gabarito: errado (art. 5º, XVI, dispensa a autorização e exige só o aviso prévio). O leitor marca errado, com certeza, e acerta; o próximo retorno fica para o dia 10. O capítulo também mostra, como hipótese, que um erro no dia 3 e outro no dia 4 mandariam o leitor de volta à teoria.
 
-**Capítulo 7 (Alta).** A preencher quando o capítulo for escrito. Pela regra do caderno, o segundo acerto com certeza, com pelo menos sete dias desde o primeiro, dá alta ao ponto: os pontos do caput e das associações podem receber alta no dia 9, e o do direito de reunião no dia 10.
+**Capítulo 7 (Alta).** Os três pontos voltam com questões diferentes, redigidas para o livro, e o leitor acerta as três com certeza.
+
+- Dia 9, ponto do caput do art. 5º: "A propriedade figura entre os direitos cuja inviolabilidade o caput do art. 5º da Constituição garante aos brasileiros e aos estrangeiros residentes no País." Gabarito: certo.
+- Dia 9, ponto das associações: "A suspensão das atividades de uma associação exige decisão judicial transitada em julgado." Gabarito: errado (art. 5º, XIX: a suspensão exige decisão judicial, e o trânsito em julgado só é exigido para a dissolução).
+- Dia 10, ponto do direito de reunião: "A Constituição assegura o direito de reunião pacífica, sem armas, em locais abertos ao público, exigindo apenas prévio aviso à autoridade competente." Gabarito: certo.
+
+| Ponto | Primeiro acerto com certeza | Segundo acerto com certeza | Situação | Próxima revisão |
+| --- | --- | --- | --- | --- |
+| Art. 5º, caput: os cinco direitos | Dia 2 | Dia 9 | Alta | Dia 39 |
+| Art. 5º, XIX: dissolução e suspensão de associações | Dia 2 | Dia 9 | Alta | Dia 39 |
+| Art. 5º, XVI: direito de reunião | Dia 3 | Dia 10 | Alta | Dia 40 |
+
+O capítulo também mostra, como hipótese, a recaída: um erro no ponto do caput na revisão do dia 39 tiraria a alta e faria o ponto voltar no dia 40, depois de um novo diagnóstico e tratamento.
