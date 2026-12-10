@@ -40,7 +40,7 @@ O caderno é gratuito e fica neste endereço:
 estudocirurgico.didatum.com/caderno
 :::
 
-Ele funciona no navegador, sem conta e sem cadastro, e os seus registros ficam guardados no seu próprio aparelho. Você pode usá-lo desde o capítulo 2, quando o livro começa a pedir que você registre as suas questões. Se preferir começar num caderno de papel ou numa planilha, o livro descreve cada regra por inteiro, e você pode fazer as contas à mão.
+Ele funciona no navegador do celular ou do computador. Você pode usá-lo desde o capítulo 2, quando o livro começa a pedir que você registre as suas questões. Se preferir começar num caderno de papel ou numa planilha, o livro descreve cada regra por inteiro, e você pode fazer as contas à mão.
 
 ## Um mesmo caso do começo ao fim
 

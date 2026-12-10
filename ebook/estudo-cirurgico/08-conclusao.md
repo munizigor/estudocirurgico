@@ -22,7 +22,7 @@ As revisões vêm primeiro por um motivo prático. Quando elas ficam para o fim 
 
 O que pesa é a constância. Cada etapa da rotina prepara a do dia seguinte, e uma revisão que não acontece no dia certo deixa o ponto mais tempo sem acompanhamento.
 
-[ilustração 08-receita-na-geladeira: uma receita médica presa na porta de uma geladeira, com os cinco passos da rotina escritos como posologia (revisões do dia, até 15, primeiro; bateria nova de questões; diagnóstico de cada erro; tratamento no seu material; dois erros seguidos, voltar à teoria) e um calendário ao lado com os dias marcados com um visto. A imagem mostra que o método é um tratamento contínuo, e não uma leitura.]
+[ilustração 08-receita-na-geladeira: uma receita presa na porta da geladeira, com o título "Receita de todo dia" e os cinco passos da rotina escritos por extenso, na ordem em que você os faz. Ao lado, o calendário da semana tem um visto em cada dia em que a receita foi seguida. A imagem mostra que o método é um tratamento contínuo, e não uma leitura.]
 
 ## Quando a prova está perto
 

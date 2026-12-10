@@ -144,7 +144,7 @@ def corpo(md, prefixo=""):
     saida = re.sub(r'<section id="([^"]+)" class="level2">\s*<h2>(.*?)</h2>', classe, saida)
 
     def foto(m):
-        arquivo = FORMA / "autores" / f"{m.group(1)}.webp"
+        arquivo = FORMA / "autores" / f"{m.group(1).removeprefix(prefixo)}.webp"
         if not arquivo.exists():
             return m.group(0)
         return (f'<section id="{m.group(1)}" class="level2 autor">\n<div class="autor-topo">'

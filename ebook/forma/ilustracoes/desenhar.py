@@ -3,7 +3,6 @@
 Uso: python3 desenhar.py
 Grava um .svg por ilustração nesta mesma pasta. A ficha de atendimento da
 Introdução (00-ficha-de-atendimento.svg) foi desenhada à parte e fica como está.
-As duas cenas (01 e 08) são imagens geradas e também ficam fora deste script.
 
 Todas usam a mesma caixa (300 x 190), o papel creme com a grade clínica e a
 paleta do livro. O texto usa as fontes do livro, que o PDF já carrega.
@@ -131,6 +130,74 @@ def svg(nome, descricao, corpo, alt=H):
                 + "\n" + corpo + "\n</svg>\n")
     (PASTA / f"{nome}.svg").write_text(conteudo, encoding="utf-8")
     print("ok", nome)
+
+
+# ---------------------------------------------------------------- capítulo 1
+
+def pessoa(cx, cy, cor):
+    """Estudante simples: cabeça e tronco, de roupa comum."""
+    return (circulo(cx, cy - 13, 7.5, fill="#e8c9a8")
+            + f'<path d="M{cx - 7.5} {cy - 15} a7.5 7.5 0 0 1 15 0 q-7.5 -4 -15 0 Z" fill="{TINTA}"/>'
+            + f'<path d="M{cx - 14} {cy + 14} v-8 a14 11 0 0 1 28 0 v8 Z" fill="{cor}"/>')
+
+
+def sala_de_espera():
+    c = []
+    # as duas pessoas, cada uma num cartão
+    for y, cor, cor_clara, titulo, sub in [
+        (14, CORAL, CORAL_CLARO, "Releu o resumo", "e saiu confiante"),
+        (98, VERDE, CLARO, "Resolveu questões", "sobre o mesmo texto"),
+    ]:
+        c.append(ret(10, y, 92, 78, fill=cor_clara, rx=4))
+        c.append(pessoa(34, y + 42, cor))
+        c.append(texto(56, y + 64, titulo, tam=6.2, peso=700, cor=cor, ancora="middle"))
+        c.append(texto(56, y + 72, sub, tam=5.2, fonte="Serif", italico=True, cor=CINZA, ancora="middle"))
+    # o resumo aberto e o balão
+    c.append(f'<path d="M48 50 l12 -3 v14 l-12 3 Z M60 47 l12 3 v14 l-12 -3 Z" fill="{BRANCO}" stroke="{CORAL}" stroke-width=".7"/>')
+    for k in range(3):
+        c.append(linha(50, 52 + k * 3, 58, 50 + k * 3, cor=CINZA_CLARO, sw=0.5))
+        c.append(linha(62, 50 + k * 3, 70, 52 + k * 3, cor=CINZA_CLARO, sw=0.5))
+    c.append(ret(62, 20, 34, 14, fill=BRANCO, stroke=CORAL, sw=0.7, rx=6))
+    c.append(f'<path d="M68 33.5 l-4 5 l8 -5" fill="{BRANCO}" stroke="{CORAL}" stroke-width=".7" stroke-linejoin="round"/>')
+    c.append(ret(66, 32.6, 7, 1.6, fill=BRANCO))
+    c.append(texto(79, 29.5, "Já sei!", tam=6.2, peso=700, cor=CORAL, ancora="middle"))
+    # a folha de questões
+    c.append(ret(50, 124, 22, 26, fill=BRANCO, stroke=VERDE, sw=0.7, rx=1.5))
+    for k in range(3):
+        c.append(ret(53, 128 + k * 7, 3.5, 3.5, fill="none", stroke=VERDE, sw=0.5))
+        c.append(linha(59, 130 + k * 7, 69, 130 + k * 7, cor=CINZA_CLARO, sw=0.6))
+    c.append(visto(53.3, 130, cor=VERDE, s=0.7, sw=0.8))
+    c.append(visto(53.3, 137, cor=VERDE, s=0.7, sw=0.8))
+
+    # o gráfico
+    gx, gy, gw, base = 122, 14, 168, 140
+    c.append(ret(110, 8, 184, 174, fill=BRANCO, rx=4))
+    c.append(texto(gx, gy + 10, "Quanto cada um lembrou do texto", tam=7.2, peso=700, cor=VERDE, fonte="Fraunces"))
+    c.append(texto(gx, gy + 19, "barra mais alta = lembrou mais", tam=5.2, fonte="Serif", italico=True, cor=CINZA))
+    c.append(linha(gx, base, gx + gw - 6, base, cor=TINTA, sw=0.8))
+    escala = 0.95
+    grupos = [("5 minutos", "depois", 81, 75), ("2 dias", "depois", 54, 68), ("1 semana", "depois", 42, 56)]
+    largura = 18
+    for i, (l1, l2, releu, testes) in enumerate(grupos):
+        x = gx + 10 + i * 54
+        for k, (v, cor) in enumerate([(releu, CORAL), (testes, VERDE)]):
+            hgt = v * escala
+            c.append(ret(x + k * (largura + 2), base - hgt, largura, hgt, fill=cor, rx=1.5))
+        venc = VERDE if testes > releu else CORAL
+        topo = base - max(releu, testes) * escala
+        xv = x + (largura + 2 if testes > releu else 0) + largura / 2
+        c.append(texto(xv, topo - 3, "★", tam=6.5, cor=venc, ancora="middle"))
+        c.append(texto(x + largura + 1, base + 9, l1, tam=5.6, peso=600, cor=TINTA, ancora="middle"))
+        c.append(texto(x + largura + 1, base + 16, l2, tam=5.2, fonte="Serif", italico=True, cor=CINZA, ancora="middle"))
+    # legenda
+    c.append(ret(gx, base + 24, 6, 6, fill=CORAL, rx=1))
+    c.append(texto(gx + 9, base + 29, "releu", tam=5.6, cor=TINTA))
+    c.append(ret(gx + 36, base + 24, 6, 6, fill=VERDE, rx=1))
+    c.append(texto(gx + 45, base + 29, "resolveu questões", tam=5.6, cor=TINTA))
+    c.append(texto(gx + 102, base + 29, "★ quem lembrou mais", tam=5.6, cor=CINZA))
+    svg("01-sala-de-espera",
+        "Dois estudantes: um releu o resumo e diz já sei, o outro resolveu questões. Ao lado, um gráfico de barras mostra quanto cada um lembrou do texto. Cinco minutos depois, quem releu lembrou um pouco mais. Dois dias e uma semana depois, quem resolveu questões lembrou mais",
+        "".join(c))
 
 
 # ---------------------------------------------------------------- capítulo 2
@@ -578,7 +645,58 @@ def linha_do_tempo():
         "".join(c))
 
 
+def receita_na_geladeira():
+    c = []
+    # a porta da geladeira
+    c.append(ret(14, 6, 186, 184, fill="#e9eeed", rx=8))
+    c.append(ret(14, 6, 186, 184, fill="none", stroke="#cfd8d6", sw=1, rx=8))
+    c.append(ret(22, 14, 5, 60, fill="#cfd8d6", rx=2.5))
+    # a receita, presa por um ímã
+    c.append(folha(38, 16, 152, 164, rot=-1.5, fill="#fffdf8"))
+    c.append(ret(38, 16, 152, 22, fill=CLARO, rx=2.5))
+    c.append(texto(46, 32, "℞", tam=12, peso=700, cor=CORAL, fonte="Serif"))
+    c.append(texto(62, 26, "RECEITA DE TODO DIA", tam=5.4, peso=700, cor=VERDE, esp=1))
+    c.append(texto(62, 34, "tomar nesta ordem", tam=5.4, fonte="Serif", italico=True, cor=CINZA))
+    passos = [
+        ("Faça primeiro as revisões do dia", "(no máximo 15)."),
+        ("Resolva as questões novas e anote", "se teve certeza ou dúvida."),
+        ("Para cada erro, descubra a causa", "(o diagnóstico)."),
+        ("Trate o erro no seu material,", "do jeito que a causa pede."),
+        ("Errou o mesmo ponto duas vezes", "seguidas? Volte à teoria."),
+    ]
+    y = 52
+    for i, (l1, l2) in enumerate(passos):
+        c.append(circulo(50, y - 2, 5, fill=VERDE if i < 4 else CORAL))
+        c.append(texto(50, y + 0.2, str(i + 1), tam=6, peso=700, cor=BRANCO, ancora="middle"))
+        c.append(texto(60, y, l1, tam=6.2, peso=600, cor=TINTA))
+        c.append(texto(60, y + 8, l2, tam=6.2, cor=TINTA))
+        if i < 4:
+            c.append(linha(46, y + 15, 182, y + 15, cor=LINHA))
+        y += 25
+    c.append("</g>")
+    c.append(circulo(176, 18, 6, fill=CORAL) + circulo(174.5, 16.5, 1.8, fill="#ffffff"))
+    # o calendário com os vistos
+    c.append(folha(210, 34, 80, 112, rot=2))
+    c.append(ret(210, 34, 80, 16, fill=VERDE, rx=2.5))
+    c.append(texto(250, 45, "ESTA SEMANA", tam=5, peso=700, cor=BRANCO, ancora="middle", esp=1))
+    dias = ["seg", "ter", "qua", "qui", "sex", "sáb", "dom"]
+    for i, d in enumerate(dias):
+        yy = 58 + i * 12
+        c.append(texto(218, yy + 3, d, tam=5.6, cor=CINZA))
+        c.append(ret(266, yy - 3.5, 9, 9, fill=BRANCO, stroke=CINZA_CLARO, sw=0.6, rx=1))
+        if i < 5:
+            c.append(visto(267.2, yy + 1, cor=VERDE, s=1.1, sw=1.2))
+    c.append("</g>")
+    c.append(texto(250, 160, "Um visto por dia", tam=5.8, peso=600, cor=VERDE, ancora="middle"))
+    c.append(texto(250, 168, "em que você seguiu", tam=5.4, fonte="Serif", italico=True, cor=CINZA, ancora="middle"))
+    c.append(texto(250, 176, "a receita.", tam=5.4, fonte="Serif", italico=True, cor=CINZA, ancora="middle"))
+    svg("08-receita-na-geladeira",
+        "Receita presa na porta da geladeira com os cinco passos de todo dia: revisões do dia primeiro, no máximo 15; questões novas anotando certeza ou dúvida; a causa de cada erro; o tratamento no seu material; dois erros seguidos no mesmo ponto, voltar à teoria. Ao lado, um calendário da semana com um visto em cada dia em que a receita foi seguida",
+        "".join(c))
+
+
 if __name__ == "__main__":
+    sala_de_espera()
     prontuario_exame()
     radiografia()
     termometro()
@@ -590,3 +708,4 @@ if __name__ == "__main__":
     calendario()
     prontuario_alta()
     linha_do_tempo()
+    receita_na_geladeira()

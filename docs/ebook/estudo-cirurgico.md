@@ -74,7 +74,7 @@ A voz é a do Igor, na skill `voz` do plugin `metodo`, no palco "E-book". Aqui f
 
 - **Se o livro tem ilustrações:** sim, e elas são parte importante do livro.
 - **A direção:** imagens de livro guia, que mostram o passo a passo do método, com a temática médica do livro (a consulta, a ficha de atendimento, o prontuário). Elas não seguem o estilo dos desenhos das aulas de RLM.
-- **Como são feitas:** de forma mista, como o Igor decidiu. As duas cenas com pessoas (a sala de espera do capítulo 1 e a geladeira do capítulo 8) são geradas pela API da OpenAI e guardadas em webp. As outras doze são desenhos em SVG, feitos pelo script `ebook/forma/ilustracoes/desenhar.py` (a ficha de atendimento da Introdução foi desenhada à parte), porque têm texto, datas e regras que precisam sair exatos.
+- **Como são feitas:** todas em SVG, pelo script `ebook/forma/ilustracoes/desenhar.py` (a ficha de atendimento da Introdução foi desenhada à parte), porque têm texto, datas e regras que precisam sair exatos. As duas cenas da primeira versão (a sala de espera do capítulo 1 e a geladeira do capítulo 8) eram imagens geradas pela OpenAI. Na revisão do Rodrigo, elas foram consideradas pouco explicativas e redesenhadas em SVG, com o texto que faltava. As imagens antigas ficam guardadas em `ebook/forma/ilustracoes/arquivo/`.
 - **Como entram no livro:** cada marca nos capítulos tem o nome do arquivo, como `[ilustração 02-termometro-de-certeza: descrição]`. O montador do PDF põe a imagem quando o arquivo existe em `ebook/forma/ilustracoes/` e, se não existe, mantém o quadro com a descrição. A descrição serve de texto alternativo.
 - **Nas cenas:** os estudantes usam roupa comum, e não jaleco ou uniforme de médico, porque o leitor é concurseiro e o consultório é só a metáfora.
 
