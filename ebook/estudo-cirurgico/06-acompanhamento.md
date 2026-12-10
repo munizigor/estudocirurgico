@@ -4,7 +4,7 @@ Um paciente em tratamento não volta ao consultório todo dia, nem some por um a
 
 A ideia do capítulo cabe numa frase: cada ponto volta na data que o seu último resultado indica, mais cedo quando ainda preocupa e mais tarde quando está firme, e dois erros seguidos mandam você de volta à teoria.
 
-Antes de entrar nas regras, um aviso sobre o que vem a seguir. O capítulo 5 mostrou que espaçar as revisões é uma das conclusões mais firmes da pesquisa. As datas exatas de cada retorno, a volta à teoria e o limite de revisões por dia são outra coisa: são escolhas do método, coerentes com a pesquisa, mas que nenhum estudo testou do jeito que o método usa. O capítulo diz por que cada uma foi feita assim.
+Antes de entrar nas regras, um aviso sobre o que vem a seguir. O capítulo 5 mostrou que espaçar as revisões é uma das conclusões mais firmes da pesquisa. As datas exatas de cada retorno, a volta à teoria e o limite de revisões por dia são outra coisa: são escolhas do método, coerentes com a pesquisa, mas que nenhum dos estudos reunidos para este livro testou do jeito que o método usa. O capítulo diz por que cada uma foi feita assim.
 
 ## A agenda dos retornos
 
@@ -14,7 +14,7 @@ No método, a data do próximo retorno depende do último resultado do ponto:
 | --- | --- |
 | Erro ou acerto na dúvida | No dia seguinte |
 | Primeiro acerto com certeza depois de uma pendência | Sete dias depois |
-| Segundo acerto com certeza, com pelo menos sete dias entre os dois | O ponto recebe alta, e os retornos passam a 30, 60 e 120 dias (capítulo 7) |
+| Segundo acerto com certeza, com pelo menos sete dias entre os dois | O ponto recebe alta, e as revisões de controle passam a 30, 60 e 120 dias (capítulo 7) |
 
 Qualquer erro ou acerto na dúvida, em qualquer momento, faz o ponto recomeçar pelo retorno no dia seguinte.
 
@@ -42,13 +42,13 @@ Faça a sua escolha antes de seguir.
 
 O método manda parar e voltar à teoria. Depois de dois erros seguidos no mesmo ponto, ele fica marcado para você estudar a teoria de novo, e só volta a um novo exame no dia seguinte a esse estudo.
 
-Nenhum estudo testou essa regra, e ela é uma escolha do método. A pesquisa sustenta a ideia geral por trás dela, que é tentar lembrar e depois estudar a resposta. Quando a tentativa de lembrar falha, voltar ao conteúdo permite trocar a forma de memorizar que não funcionou por outra melhor (Pyc e Rawson, 2012), e o que importa é tentar lembrar e depois ver a resposta, mais do que acertar a tentativa (Kornell, Klein e Rawson, 2015). Também se sabe que os itens difíceis continuam mais difíceis, mesmo quando são acertados o mesmo número de vezes que os fáceis (Vaughn, Rawson e Pyc, 2013). Dois erros seguidos são um sinal de que o problema provavelmente está no entendimento do ponto, e não só na memória, e por isso mais uma questão no dia seguinte tende a não resolver.
+Nenhum dos estudos reunidos para este livro testou essa regra, e ela é uma escolha do método. A pesquisa sustenta a ideia geral por trás dela, que é tentar lembrar e depois estudar a resposta. Quando a tentativa de lembrar falha, voltar ao conteúdo permite trocar a forma de memorizar que não funcionou por outra melhor (Pyc e Rawson, 2012), e o que importa é tentar lembrar e depois ver a resposta, mais do que acertar a tentativa (Kornell, Klein e Rawson, 2015). Também se sabe que os itens difíceis continuam mais difíceis, mesmo quando são acertados o mesmo número de vezes que os fáceis (Vaughn, Rawson e Pyc, 2013). Dois erros seguidos são um sinal de que o problema provavelmente está no entendimento do ponto, e não só na memória, e por isso mais uma questão no dia seguinte tende a não resolver.
 
 ## O limite de revisões por dia
 
 Com o tempo, a sua lista de retornos cresce, e alguns dias vão ter mais pontos do que você consegue revisar com calma. Para isso, o método tem um teto: por padrão, até 15 revisões com questão por dia. Os retornos que passam do teto ficam para os dias seguintes.
 
-O número 15 é uma escolha do método para tornar a rotina possível, e nenhum estudo testou um limite diário. Duas observações ajudam a justificar o teto. Quando ele adia uma revisão, o intervalo fica um pouco maior, e um espaçamento maior raramente prejudica (Cepeda et al., 2008; Karpicke e Bauernschmidt, 2011). Ao mesmo tempo, dividir o estudo em listas pequenas que se repetem diminui o espaçamento entre as revisões e piora o resultado (Kornell, 2009), então o teto serve para distribuir os retornos, e não para você revisar sempre os mesmos poucos pontos.
+O número 15 é uma escolha do método para tornar a rotina possível, e nenhum dos estudos reunidos para este livro testou um limite diário. Duas observações ajudam a justificar o teto. Quando ele adia uma revisão, o intervalo fica um pouco maior, e um espaçamento maior raramente prejudica (Cepeda et al., 2008; Karpicke e Bauernschmidt, 2011). Ao mesmo tempo, dividir o estudo em listas pequenas que se repetem diminui o espaçamento entre as revisões e piora o resultado (Kornell, 2009), então o teto serve para distribuir os retornos, e não para você revisar sempre os mesmos poucos pontos.
 
 ## O acompanhamento do exemplo
 

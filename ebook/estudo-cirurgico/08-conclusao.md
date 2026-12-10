@@ -14,7 +14,7 @@ Nos capítulos anteriores, cada etapa apareceu separada, com a pesquisa que a su
 4. Faça as revisões marcadas para o dia, até o teto de 15, cada uma com uma questão diferente ou de memória.
 5. Quando um ponto der dois erros seguidos, volte à teoria antes de tentar de novo.
 
-Repare que nenhum desses passos pede muito tempo sozinho. O que pesa é a constância, porque um diagnóstico deixado para a semana seguinte perde o detalhe de por que você errou, e uma revisão que não acontece no dia certo deixa o ponto mais tempo sem acompanhamento.
+O que pesa é a constância, porque cada etapa da rotina prepara a do dia seguinte, e uma revisão que não acontece no dia certo deixa o ponto mais tempo sem acompanhamento.
 
 [ilustração: uma receita médica presa na porta de uma geladeira, com os cinco passos da rotina escritos como posologia ("resolver a bateria, todos os dias", "diagnóstico e tratamento no mesmo dia", "revisões do dia, até 15") e um calendário ao lado com os dias marcados com um visto. A imagem mostra que o método é um tratamento contínuo, e não uma leitura.]
 

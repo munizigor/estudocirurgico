@@ -111,5 +111,5 @@ A Conclusão não faz afirmação nova da ficha. Ela aplica o que os capítulos 
 ## O que fica a decidir
 
 - **O fecho.** Resolvido em 10/12/2026: o Igor pediu o capítulo 8, Conclusão.
-- **A história do Igor.** O livro tem uma só, no capítulo 1, e o Igor a escreve no lugar marcado. Os outros capítulos não têm história.
+- **A história do Igor.** Resolvido em 10/12/2026: o livro não tem história do Igor, e a marca do capítulo 1 saiu.
 - **A assinatura.** O guia de voz ainda não decidiu se o e-book termina com "Tire suas próprias conclusões e até a próxima." só no fim do livro ou também em cada capítulo.

@@ -2,7 +2,7 @@
 
 Num consultório, o atendimento começa pelo exame, e o médico anota o resultado no prontuário, porque é com ele que vai decidir o resto. No seu estudo, o exame é a questão que você resolve, e o prontuário é o registro que você faz dela.
 
-Pense na última bateria de questões que você fez. Das que você acertou, quantas você acertou sabendo, e quantas acertou meio no chute, entre duas alternativas? Se você não sabe responder, não se preocupe, porque é o caso da maioria das pessoas que estudam sozinhas, e é exatamente o que este capítulo resolve.
+Pense na última bateria de questões que você fez. Das que você acertou, quantas você acertou sabendo, e quantas acertou meio no chute, entre duas alternativas? Se você não sabe responder, não se preocupe, porque é exatamente o que este capítulo resolve.
 
 A ideia do capítulo cabe numa frase: toda questão que você resolve é um exame, e o exame só serve se o resultado fica registrado, com o gabarito e com a certeza que você tinha ao responder.
 
@@ -23,7 +23,7 @@ Pense um pouco antes de seguir.
 
 ---
 
-Funciona tão bem quanto, como mostrou um estudo feito em sala de aula: os alunos que treinaram com questões de múltipla escolha foram tão bem nas provas seguintes quanto os que treinaram com questões abertas, e o formato do treino nem precisou ser igual ao da prova (McDermott et al., 2014). Isso é uma boa notícia para quem estuda para concurso, porque as questões que você já resolve, de múltipla escolha ou de certo ou errado, servem de exame e de treino ao mesmo tempo.
+Funciona tão bem quanto, como mostrou um estudo: os alunos que treinaram com questões de múltipla escolha foram tão bem nas provas seguintes quanto os que treinaram com questões abertas, e o formato do treino nem precisou ser igual ao da prova (McDermott et al., 2014). Isso é uma boa notícia para quem estuda para concurso, porque as questões que você já resolve, de múltipla escolha ou de certo ou errado, servem de exame e de treino ao mesmo tempo.
 
 Isso quer dizer que você não precisa trocar a sua forma de estudar por outra. O que muda é o que você faz com cada questão depois de responder, e isso começa pelo gabarito.
 

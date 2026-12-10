@@ -64,7 +64,7 @@ A voz é a do Igor, na skill `voz` do plugin `metodo`, no palco "E-book". Aqui f
 - **Quem narra:** o Igor, em primeira pessoa quando o texto fala do autor. O Rodrigo aparece na capa e nos créditos, e não como narrador.
 - **A revisão do coautor:** o texto segue a voz do Igor, e o Rodrigo lê cada capítulo e pode pedir ajustes antes do ok do Igor.
 - **O tom dentro da voz:** leve, com a ciência por trás. O livro conversa com o concurseiro, explica cada etapa com um exemplo de questão e cita a pesquisa em uma frase, sem virar artigo.
-- **As histórias do Igor que o livro pode usar:** uma só, no capítulo 1, que o Igor escreve no lugar marcado. Os outros capítulos não têm história nem marca de história.
+- **As histórias do Igor que o livro pode usar:** nenhuma. Em 10/12/2026 o Igor decidiu tirar também a do capítulo 1, e o livro não tem história nem marca de história.
 
 ## As ilustrações
 
@@ -80,7 +80,7 @@ A voz é a do Igor, na skill `voz` do plugin `metodo`, no palco "E-book". Aqui f
 
 ## O tamanho
 
-- **Capítulos:** uma Introdução, sete capítulos e uma Conclusão (capítulo 8, desde 10/12/2026), do sumário aprovado em 09/12/2026 (`docs/ebook/estudo-cirurgico-sumario.md`): sintomas, exame, diagnóstico, tratamento, novo exame, acompanhamento, alta e conclusão.
+- **Capítulos:** uma Introdução, sete capítulos uma Conclusão (capítulo 8, desde 10/12/2026) e as referências (`09-referencias.md`), do sumário aprovado em 09/12/2026 (`docs/ebook/estudo-cirurgico-sumario.md`): sintomas, exame, diagnóstico, tratamento, novo exame, acompanhamento, alta e conclusão.
 - **Páginas:** cerca de 30, um guia curto do método.
 
 ## Onde fica o texto

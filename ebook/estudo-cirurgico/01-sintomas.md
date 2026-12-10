@@ -1,7 +1,5 @@
 # 1. Sintomas: você resolve muita questão e erra as mesmas coisas
 
-[história do Igor: uma vez em que, estudando para concurso, ele releu um assunto, saiu com a sensação de que tinha aprendido e depois errou de novo uma questão desse mesmo assunto. Ela se liga ao ponto do capítulo, que é a diferença entre a sensação de ter aprendido, que a releitura dá, e o aprendizado que fica para a prova.]
-
 Talvez você conheça esta cena. Você termina uma bateria de questões, confere o gabarito e encontra um erro num assunto que já tinha estudado, que já tinha relido e que, pensando bem, já tinha errado no mês passado. Você resolve muitas questões por semana, e mesmo assim fica a impressão de que o estudo não está ficando, sem que você saiba dizer onde está o problema.
 
 Antes de seguir, lembre a última vez em que isso aconteceu com você e tente dizer o que fez logo depois de ver o erro. Se você leu o comentário, concordou com ele, talvez tenha voltado ao resumo para reler o assunto e passou para a próxima questão, guarde essa resposta, porque é dela que este capítulo trata.
@@ -30,7 +28,7 @@ O resultado do experimento não ficou no laboratório. A revisão mais ampla fei
 
 O resultado também vale para adultos que estudam com prova pela frente, como você. Num ensaio com médicos residentes, quem fez testes com a correção depois de cada um teve, seis meses depois, uma nota 13 pontos maior do que quem estudou por uma folha de revisão, com 39% de acerto contra 26% (Larsen, Butler e Roediger, 2009).
 
-Há uma ressalva que vale para quem estuda matemática e raciocínio lógico. Numa metanálise sobre o ensino de matemática, o efeito de fazer testes não se mostrou tão firme quanto em outras áreas, talvez porque ainda há poucos estudos sobre o assunto (Murray, Goebel e Horner, 2025). Nessas matérias, resolver questões continua sendo o caminho do método, mas pode ser preciso mais prática até o ponto fixar.
+Há uma ressalva que vale para quem estuda matemática e raciocínio lógico. Numa metanálise sobre o ensino de matemática, o espaçamento teve efeito menor que em outras áreas, e o efeito de fazer testes não se mostrou firme, talvez porque ainda há poucos estudos sobre o assunto (Murray, Goebel e Horner, 2025). Nessas matérias, resolver questões continua sendo o caminho do método, mas pode ser preciso mais prática até o ponto fixar.
 
 ## Resolver mais questões não resolve sozinho
 
