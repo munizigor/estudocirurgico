@@ -105,9 +105,17 @@ def cabecalho(linha, arquivo):
     return {"rotulo": rotulo, "numero": numero, "titulo": principal.strip(), "complemento": complemento, "arquivo": arquivo}
 
 
-def corpo(md):
-    saida = subprocess.run(["pandoc", "-f", "markdown-implicit_figures", "-t", "html", "--wrap=none", "--section-divs"],
+def corpo(md, prefixo=""):
+    """Converte um capítulo e devolve o HTML e a lista de notas dele, que vão para o fim do livro."""
+    saida = subprocess.run(["pandoc", "-f", "markdown-implicit_figures", "-t", "html", "--wrap=none", "--section-divs",
+                            f"--id-prefix={prefixo}"],
                            input=md, capture_output=True, text=True, check=True).stdout
+    notas = ""
+    m = re.search(r'<aside id="[^"]*footnotes"[^>]*>(.*?)</aside>', saida, flags=re.S)
+    if m:
+        notas = re.sub(r"<hr\s*/?>", "", m.group(1))
+        notas = re.sub(r'\s*<a href="#[^"]+" class="footnote-back"[^>]*>.*?</a>', "", notas, flags=re.S)
+        saida = saida[:m.start()] + saida[m.end():]
     saida = re.sub(
         r"<p>\[ilustração: (.*?)\]</p>",
         lambda m: f'<div class="ilustracao">{ICONE_ILUSTRACAO}<div><div class="rotulo">Ilustração prevista</div><p>{m.group(1)}</p></div></div>',
@@ -118,7 +126,7 @@ def corpo(md):
         extra = ""
         if "exemplo" in titulo:
             extra = " exemplo"
-        elif titulo.startswith("o que fazer a partir de hoje"):
+        elif titulo.startswith(("o que fazer a partir de hoje", "antes de virar a página")):
             extra = " receita"
         return f'<section id="{m.group(1)}" class="level2{extra}">\n<h2>{m.group(2)}</h2>'
 
@@ -131,7 +139,7 @@ def corpo(md):
         return (f'<section id="{m.group(1)}" class="level2 autor">\n<div class="autor-topo">'
                 f'<img class="foto" src="autores/{arquivo.name}" alt="{m.group(2)}"><h2>{m.group(2)}</h2></div>')
 
-    return re.sub(r'<section id="([^"]+)" class="level2">\n<h2>(.*?)</h2>', foto, saida)
+    return re.sub(r'<section id="([^"]+)" class="level2">\n<h2>(.*?)</h2>', foto, saida), notas
 
 
 def capitulos():
@@ -140,8 +148,20 @@ def capitulos():
         texto = arquivo.read_text(encoding="utf-8")
         primeira, _, resto = texto.partition("\n")
         info = cabecalho(primeira, arquivo.name)
-        info["html"] = corpo(resto).replace("?utm_source=claude_desktop", "")
+        prefixo = f"c{info['numero'] or arquivo.stem}-"
+        info["html"], info["notas"] = corpo(resto, prefixo)
+        info["html"] = info["html"].replace("?utm_source=claude_desktop", "")
         lista.append(info)
+    blocos = []
+    for c in lista:
+        if c["notas"]:
+            nome = f"Capítulo {c['numero']}. {c['titulo']}" if c["numero"] else c["titulo"]
+            blocos.append(f'<section class="notas-capitulo"><h2>{html.escape(nome)}</h2>{c["notas"]}</section>')
+    if blocos:
+        notas = {"rotulo": "NOTAS", "numero": None, "titulo": "Notas", "complemento": "", "arquivo": "notas",
+                 "notas": "", "html": "".join(blocos)}
+        posicao = next((i for i, c in enumerate(lista) if c["arquivo"].endswith("referencias.md")), len(lista))
+        lista.insert(posicao, notas)
     return lista
 
 
@@ -160,7 +180,11 @@ def documento(lista, paginas):
     for c in lista:
         numero = f'<div class="numero">{c["numero"]}</div>' if c["numero"] else ""
         compl = f'<div class="complemento">{html.escape(c["complemento"])}</div>' if c["complemento"] else ""
-        classe = "capitulo referencias" if c["arquivo"].endswith("referencias.md") else "capitulo"
+        classe = "capitulo"
+        if c["arquivo"].endswith("referencias.md"):
+            classe += " referencias"
+        elif c["arquivo"] == "notas":
+            classe += " notas"
         partes.append(
             f'<article class="{classe}"><header class="abertura"><div class="rotulo">{c["rotulo"]}</div>{numero}'
             f'<h1>{html.escape(c["titulo"])}</h1>{compl}{LINHA_ABERTURA}</header>{c["html"]}</article>')
@@ -203,8 +227,9 @@ def paginas_dos_capitulos(pdf, lista):
     for pagina in range(1, total + 1):
         texto = subprocess.run(["pdftotext", "-f", str(pagina), "-l", str(pagina), "-layout", str(pdf), "-"],
                                capture_output=True, text=True).stdout
+        linhas = {re.sub(r"\s+", "", linha) for linha in texto.splitlines()}
         for r in rotulos:
-            if r not in achadas and re.search(rf"^\s*{re.escape(r)}\s*$", texto, flags=re.M):
+            if r not in achadas and r.replace(" ", "") in linhas:
                 achadas[r] = pagina
     return achadas
 

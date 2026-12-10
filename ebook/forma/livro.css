@@ -115,3 +115,31 @@ section.autor { margin-top: 6mm; }
 section.autor .autor-topo { display: flex; align-items: center; gap: 4mm; margin-bottom: 3mm; break-after: avoid; }
 section.autor .foto { width: 22mm; height: 22mm; border-radius: 50%; object-fit: cover; object-position: 50% 35%; border: 1.2pt solid var(--verde-claro); box-shadow: 0 0 0 .6pt var(--verde-medio); }
 section.autor h2 { margin: 0; font-family: "Fraunces", serif; font-weight: 600; font-size: 15pt; border-left: 0; padding-left: 0; }
+
+/* a tese do capítulo */
+.tese { margin: 5mm 0 6mm; padding: 1mm 0 1mm 4.5mm; border-left: 2.4pt solid var(--coral); break-inside: avoid; }
+.tese p { font: italic 500 12.2pt/1.36 "Fraunces", serif; color: var(--verde); text-align: left; hyphens: none; margin: 0; font-variation-settings: "opsz" 36, "SOFT" 40; }
+
+/* o selo de evidência: discreto, ao lado da regra */
+.selo { display: inline-block; margin-left: 1.2mm; padding: .35mm 1.8mm .45mm; border-radius: 4mm; font: 600 5.6pt/1.4 "Inter", sans-serif; font-style: normal; letter-spacing: .08em; text-transform: uppercase; vertical-align: .35em; white-space: nowrap; }
+.selo.comprovado { background: var(--verde); color: #fff; }
+.selo.apoiado { border: .5pt solid var(--verde-medio); color: var(--verde-medio); }
+.selo.escolha { border: .5pt solid var(--coral); color: var(--coral); }
+.tese .selo { display: block; width: max-content; margin: 2mm 0 0; vertical-align: baseline; }
+
+/* a ressalva */
+.ressalva { break-inside: avoid; margin: 4mm 0 5mm; padding: 3mm 4mm 1mm; background: var(--coral-claro); border-radius: 2mm; }
+.ressalva p { font-size: 9pt; line-height: 1.45; }
+.ressalva p:first-child { font: 650 8pt "Inter", sans-serif; color: var(--coral); margin-bottom: 1.6mm; text-align: left; }
+.ressalva p:first-child strong { font-weight: 650; }
+
+/* chamada de nota */
+a.footnote-ref { color: var(--coral); }
+a.footnote-ref sup { font: 600 6pt "Inter", sans-serif; line-height: 0; vertical-align: .55em; padding-left: .2mm; }
+
+/* as notas no fim do livro */
+.notas h2 { font-size: 8.6pt; margin-top: 5mm; }
+.notas ol { padding-left: 6mm; }
+.notas li { font-size: 8.4pt; line-height: 1.4; margin-bottom: 1mm; }
+.notas li::marker { font: 600 7pt "Inter", sans-serif; color: var(--coral); }
+.notas li p { text-align: left; }
