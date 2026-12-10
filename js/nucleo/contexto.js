@@ -66,7 +66,7 @@ export function criarContexto(diario, hoje, { concursoId = null, parametros = PA
     const ponto = destinos[k];
     const assunto = assuntos.get(ponto.assuntoId);
     if (!assunto) continue; // ponto de outro concurso
-    const calculado = calcularPontoNasColunas(ponto, C, a, b, hoje, parametros);
+    const calculado = calcularPontoNasColunas(ponto, C, a, b, hoje, parametros, concurso ? concurso.dataProva : null);
     calculado.disciplinaId = assunto.disciplinaId;
     calculado.pesoRelativo = pesos.get(assunto.disciplinaId) ?? 1;
     pontos.push(calculado);

@@ -140,6 +140,39 @@ async function registrarSessao(p, { total, acertos, data, disciplina = 1 }) {
     await ctx.close();
   });
 
+  await caso("perto da prova, a tela de hoje começa pelas revisões, traz a revisão antes da prova e a revisão geral (caso do capítulo 8)", async () => {
+    const { ctx, p } = await abrirComProva(navegador, base);
+    // Hoje é o dia 43 do caso do livro, e a prova é no dia 60.
+    const d = (n) => n - 43;
+    await semear(p, [
+      { nome: "Art. 5º, caput", tentativas: [{ dias: d(1), l: "ec", causa: "Confundi" }, { dias: d(2), l: "ac" }, { dias: d(9), l: "ac" }, { dias: d(39), l: "ac" }] },
+      { nome: "Associações", tentativas: [{ dias: d(1), l: "ad" }, { dias: d(2), l: "ac" }, { dias: d(9), l: "ac" }, { dias: d(39), l: "ac" }] },
+      { nome: "Direito de reunião", tentativas: [{ dias: d(1), l: "ed", causa: "Pegadinha" }, { dias: d(2), l: "ad" }, { dias: d(3), l: "ac" }, { dias: d(10), l: "ac" }, { dias: d(40), l: "ac" }] },
+      { nome: "Ponto sem tratar", tentativas: [{ dias: 0, l: "ed", mudanca: "" }] },
+    ]);
+    await p.evaluate(async (prova) => {
+      const app = window.cadernoApp;
+      await app.caderno.atualizar("concursos", app.caderno.concursoAtivo, { dataProva: prova });
+    }, diaIso(17));
+    await ir(p, "#hoje");
+    await p.waitForSelector("#s-reta");
+    // A ordem da rotina: revisar primeiro, depois a revisão geral e o que falta tratar.
+    const ordem = await p.locator("#tela section.bloco").evaluateAll((l) => l.map((x) => x.id));
+    assert.deepEqual(ordem.slice(0, 3), ["s-revisar", "s-reta", "s-tratar"]);
+    const cartoes = await p.locator("#s-revisar .cartao").allInnerTexts();
+    assert.equal(cartoes.length, 2);
+    for (const texto of cartoes) assert.match(texto, /Antes da prova/);
+    // Entram o caput (erro com certeza) e o ponto que ainda não recebeu alta. Os outros dois têm alta e ficam fora.
+    assert.match(await p.innerText("#s-reta h2"), /Revisão geral antes da prova \(2\)/);
+    await p.click('#s-reta a.botao');
+    await p.waitForFunction(() => location.hash === "#retafinal" && /Revisão geral/.test(document.querySelector("#tela h1").textContent));
+    const geral = await p.locator("#tela .cartao").allInnerTexts();
+    assert.equal(geral.length, 2);
+    assert.ok(geral.some((t) => /Art\. 5º, caput/.test(t)) && geral.some((t) => /Ponto sem tratar/.test(t)));
+    assert.ok(!geral.some((t) => /Associações|Direito de reunião/.test(t)));
+    await ctx.close();
+  });
+
   await caso("o novo exame avisa sobre questão repetida e mesmo dia sem bloquear, aceita a tentativa de memória e dá alta", async () => {
     const { ctx, p } = await abrirComProva(navegador, base);
     await semear(p, [
@@ -233,7 +266,7 @@ async function registrarSessao(p, { total, acertos, data, disciplina = 1 }) {
     // 20 da sessão mais 2 tentativas avulsas, com 21 acertos com certeza. Na anterior, 10 mais 2, com 11.
     assert.match(cartoes[0], /Acerto tendo certeza 95% 21 de 22 questões 92% semana anterior/);
     assert.match(cartoes[1], /Erros que voltam 1 nesta semana 0 semana anterior/);
-    assert.match(cartoes[2], /Assuntos resolvidos 1 nesta semana 0 semana anterior/);
+    assert.match(cartoes[2], /Pontos com alta 1 nesta semana 0 semana anterior/);
     assert.match(await p.innerText("#recomendacoes"), /Coloque mais tempo em/);
     // O cartão de foco guarda a decisão da semana num toque.
     await p.click("#recomendacoes button[data-foco-assunto]");

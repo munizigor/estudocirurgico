@@ -214,7 +214,9 @@ Para uma tela só, dá para chamar as partes: `calcularHoje`, `calcularIndicador
 
 ### Ponto (em `pontos`)
 
-`pontoId`, `nome`, `assuntoId`, `disciplinaId`, `pesoRelativo`, `situacao`, `proxima` (data ou `null`), `atrasoDias`, `serie`, `intervaloDias` (do ponto resolvido), `resolvidoEm`, `altas` (todas as datas de alta), `reincidencias`, `voltarTeoria`, `teoriaRevistaEm`, `teoriaRevisoes`, `teveEc`, `causaPendente`, `tentativas`, `primeiraData`, `ultimaData`, `ultimaLeitura`, `ultimaTentativaId`.
+`pontoId`, `nome`, `assuntoId`, `disciplinaId`, `pesoRelativo`, `situacao`, `proxima` (data ou `null`), `atrasoDias`, `serie`, `intervaloDias` (do ponto resolvido), `antesDaProva` (a revisão marcada é a revisão antes da prova), `resolvidoEm`, `altas` (todas as datas de alta), `reincidencias`, `voltarTeoria`, `teoriaRevistaEm`, `teoriaRevisoes`, `teveEc`, `causaPendente`, `tentativas`, `primeiraData`, `ultimaData`, `ultimaLeitura`, `ultimaTentativaId`.
+
+Quando o concurso tem data de prova, a revisão de controle do ponto resolvido que cairia no dia da prova ou depois dele vira uma revisão antes da prova, marcada para um quinto do tempo que faltava (arredondado, com no mínimo um dia). Isso acontece uma vez por alta: a revisão seguinte volta à regra normal, e uma nova alta, depois de um erro, ganha a sua própria revisão antes da prova. É o ajuste do capítulo 8 do livro.
 
 ### As listas do dia (`hoje`)
 
@@ -354,6 +356,7 @@ Ficam todos em `js/nucleo/parametros.js`, num lugar só.
 | `diasParaAlta` | 7 |
 | `intervalosResolvido` | 30, 60 e 120 dias |
 | `diasRetaFinal` | 21 |
+| `fracaoAntesDaProva` | 5 (a revisão antes da prova fica a um quinto do tempo que faltava) |
 | `diasAssuntoFrio` | 30 |
 | `causaDominante` | 40% das tentativas em 28 dias, com mínimo de 10 |
 | `amostraPequena` | menos de 10 questões |

@@ -8,6 +8,8 @@ export const PARAMETROS = Object.freeze({
   diasParaAlta: 7,
   // Intervalos, em dias, das revisões do ponto resolvido. O último valor é o teto.
   intervalosResolvido: Object.freeze([30, 60, 120]),
+  // A revisão de controle que cairia depois da prova vira uma revisão antes dela, marcada para 1/5 do tempo que faltava.
+  fracaoAntesDaProva: 5,
   // A reta final começa quando faltam estes dias, ou menos, para a prova.
   diasRetaFinal: 21,
   // Assunto frio: dias sem nenhuma questão do assunto.

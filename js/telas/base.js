@@ -7,7 +7,7 @@ import { FAMILIAS, CAUSAS, prescricaoDaCausa } from "../nucleo/index.js";
 // de volta é só trocar o valor aqui: o histórico do aluno já estará lá.
 export const RECURSOS = Object.freeze({
   questoesNovas: false, // lista de assuntos nunca testados ou frios, na tela de hoje e nas ações da semana
-  retaFinal: false, // revisão geral antes da prova
+  retaFinal: true, // revisão geral antes da prova
   simulado: false,
   medicao: false,
   maisNumeros: false, // números de apoio na tela da semana
@@ -67,7 +67,7 @@ export const CAUSAS_POR_FAMILIA = Object.keys(FAMILIAS).map((f) => [FAMILIAS[f],
 
 // O tratamento de cada causa, escrito para o aluno. O código do tratamento vem do núcleo.
 const TRATAMENTOS = {
-  "voltar-a-fonte": "Volte à fonte e estude o assunto antes de fazer mais questões dele.",
+  "voltar-a-fonte": "Volte à fonte e estude o ponto antes de fazer mais questões dele.",
   "cartao-de-memoria": "Crie um cartão de memória com a pergunta que você errou.",
   "dois-conceitos": "Anote os dois conceitos lado a lado e diga a diferença entre eles.",
   "palavra-do-enunciado": "Anote a palavra do enunciado que enganou você.",

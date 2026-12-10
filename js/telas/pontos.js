@@ -6,7 +6,7 @@ import {
   camposDeAssunto, ligarAssunto, assuntoEscolhido,
 } from "./base.js";
 
-const abas = (atual) => (!RECURSOS.sessoesESimulados ? "" : `<nav class="abas" aria-label="Partes do diário"><a href="#pontos"${atual === "pontos" ? ' aria-current="page"' : ""}>Assuntos</a><a href="#pontos/sessoes"${atual === "sessoes" ? ' aria-current="page"' : ""}>Sessões e simulados</a></nav>`);
+const abas = (atual) => (!RECURSOS.sessoesESimulados ? "" : `<nav class="abas" aria-label="Partes do diário"><a href="#pontos"${atual === "pontos" ? ' aria-current="page"' : ""}>Pontos</a><a href="#pontos/sessoes"${atual === "sessoes" ? ' aria-current="page"' : ""}>Sessões e simulados</a></nav>`);
 const sem = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
 // Botão que pede um segundo toque antes de apagar.
@@ -22,7 +22,7 @@ function telaLista(raiz, rota, app) {
   const pontos = app.calc.pontos.slice().sort((a, b) => sem(a.nome).localeCompare(sem(b.nome)));
   let limite = 40;
   raiz.innerHTML = `${abas("pontos")}
-    <div class="pilha"><h1 tabindex="-1">Assuntos</h1></div>
+    <div class="pilha"><h1 tabindex="-1">Pontos</h1></div>
     <div class="campo"><label for="busca">Buscar</label><input type="search" id="busca" autocomplete="off"></div>
     <div class="campo"><label for="filtro">Mostrar</label><select id="filtro">
       <option value="">Todos</option><option value="tratar">Falta tratar</option><option value="acomp">Em acompanhamento</option>
@@ -35,7 +35,7 @@ function telaLista(raiz, rota, app) {
     const achados = pontos.filter((p) => (!termo || sem(p.nome).includes(termo)) && (!filtro || (filtro === "teoria" ? p.voltarTeoria : p.situacao === filtro)));
     $("#lista", raiz).innerHTML = achados.length ? achados.slice(0, limite).map((p) => `<a class="cartao" href="${link("ponto", p.pontoId)}">
         <div class="topo"><b>${esc(p.nome)}</b>${pill(p.situacao, SITUACOES[p.situacao])}</div></a>`).join("")
-      : `<p class="vazio">${pontos.length ? "Nenhum assunto encontrado." : "Sem assuntos ainda. Eles aparecem quando você registra questões."}</p>`;
+      : `<p class="vazio">${pontos.length ? "Nenhum ponto encontrado." : "Sem pontos ainda. Eles aparecem quando você registra questões."}</p>`;
     $("#mais", raiz).classList.toggle("oculto", achados.length <= limite);
   };
   $("#busca", raiz).addEventListener("input", listar);
@@ -91,7 +91,7 @@ function telaPonto(raiz, rota, app) {
   const cat = app.cat;
   const ponto = cat.ponto(rota.args[0]);
   if (!ponto || ponto.apagadoEm) {
-    raiz.innerHTML = `<h1 tabindex="-1">Assunto não encontrado</h1><p><a href="#pontos">Voltar</a></p>`;
+    raiz.innerHTML = `<h1 tabindex="-1">Ponto não encontrado</h1><p><a href="#pontos">Voltar</a></p>`;
     return;
   }
   const p = app.calc.pontos.find((x) => x.pontoId === ponto.id);
@@ -130,8 +130,8 @@ function telaPonto(raiz, rota, app) {
 ${!RECURSOS.assuntoObrigatorio ? "" : `      <details><summary>Mudar de assunto</summary><form id="form-mover" class="pilha" novalidate>
         ${camposDeAssunto(cat, { disciplinaId: assunto && !assunto.provisorio ? assunto.disciplinaId : "", assuntoId: assunto && !assunto.provisorio ? assunto.id : "", opcional: false, rotuloAssunto: "Assunto" })}
         <div class="linha"><button type="submit">Mover</button></div></form></details>`}
-      ${outros.length ? `<details><summary>Juntar com outro assunto</summary><form id="form-juntar" class="pilha" novalidate>
-        <div class="campo"><label for="f-outro">Outro assunto</label><input type="text" id="f-outro" list="lista-outros" autocomplete="off"><datalist id="lista-outros">${outros.slice(0, 500).map((x) => `<option value="${esc(x.nome)}">`).join("")}</datalist></div>
+      ${outros.length ? `<details><summary>Juntar com outro ponto</summary><form id="form-juntar" class="pilha" novalidate>
+        <div class="campo"><label for="f-outro">Outro ponto</label><input type="text" id="f-outro" list="lista-outros" autocomplete="off"><datalist id="lista-outros">${outros.slice(0, 500).map((x) => `<option value="${esc(x.nome)}">`).join("")}</datalist></div>
         <div class="linha"><button type="submit">Juntar</button></div></form></details>` : ""}
       <div id="erros" aria-live="assertive"></div>
     </section>
@@ -149,7 +149,7 @@ ${!RECURSOS.assuntoObrigatorio ? "" : `      <details><summary>Mudar de assunto<
     } else if (b.dataset.acao === "teoria") {
       const novo = app.nucleo.registrarTeoriaRevista(app.caderno.diario, { pontoId: ponto.id, data: app.hoje, agora: Date.now() });
       await app.guardar(() => app.caderno.aplicar(novo));
-      app.dizer("Anotado. O assunto volta à revisão amanhã.");
+      app.dizer("Anotado. O ponto volta à revisão amanhã.");
       app.redesenhar();
     }
   });
@@ -158,7 +158,7 @@ ${!RECURSOS.assuntoObrigatorio ? "" : `      <details><summary>Mudar de assunto<
     const nome = $("#f-nome", raiz).value.trim();
     if (!nome) return mostrarErros(raiz, ["Escreva o nome."], "#f-nome");
     const igual = app.nucleo.acharPontoPorNome(app.caderno.diario, nome);
-    if (igual && igual.id !== ponto.id) return mostrarErros(raiz, ["Já existe assunto com esse nome. Use Juntar."], "#f-nome");
+    if (igual && igual.id !== ponto.id) return mostrarErros(raiz, ["Já existe ponto com esse nome. Use Juntar."], "#f-nome");
     await app.guardar(() => app.caderno.atualizar("pontos", ponto.id, { nome }));
     app.dizer("Nome mudado.");
     app.redesenhar();
@@ -177,10 +177,10 @@ ${!RECURSOS.assuntoObrigatorio ? "" : `      <details><summary>Mudar de assunto<
     juntar.addEventListener("submit", async (ev) => {
       ev.preventDefault();
       const outro = app.nucleo.acharPontoPorNome(app.caderno.diario, $("#f-outro", raiz).value);
-      if (!outro || outro.id === ponto.id) return mostrarErros(raiz, ["Escolha o outro assunto na lista."], "#f-outro");
+      if (!outro || outro.id === ponto.id) return mostrarErros(raiz, ["Escolha o outro ponto na lista."], "#f-outro");
       const novo = app.nucleo.fundirPontos(app.caderno.diario, { origemId: outro.id, destinoId: ponto.id, agora: Date.now() });
       await app.guardar(() => app.caderno.aplicar(novo));
-      app.dizer("Assuntos juntados.");
+      app.dizer("Pontos juntados.");
       app.redesenhar();
     });
   }

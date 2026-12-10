@@ -118,7 +118,7 @@ function mostrarMedicao(raiz, app) {
 
 const ERROS_DA_QUESTAO = {
   data: "Informe o dia.",
-  pontoId: "Escreva o assunto.",
+  pontoId: "Escreva o ponto.",
   certeza: "Marque certeza ou dúvida.",
   marquei: "Marque a sua resposta.",
   gabarito: "Marque o gabarito.",
@@ -126,8 +126,8 @@ const ERROS_DA_QUESTAO = {
   causa: "Escolha a causa do erro.",
 };
 const AVISOS = {
-  "questao-repetida": "Questão já usada neste assunto. O método pede uma diferente.",
-  "mesmo-dia": "Já há tentativa deste assunto neste dia. O método pede outro dia.",
+  "questao-repetida": "Questão já usada neste ponto. O método pede uma diferente.",
+  "mesmo-dia": "Já há tentativa deste ponto neste dia. O método pede outro dia.",
 };
 
 function blocoDaCausa(causa, mudanca) {
@@ -170,7 +170,7 @@ function montarQuestao(raiz, app, cfg) {
   const referenciaAVista = cfg.origem === "revisao";
   const campoReferencia = `<div class="campo"><label for="f-ref">Questão (opcional)</label><input type="text" id="f-ref" value="${esc(t ? t.referencia : "")}" placeholder="Banca, ano, cargo, número" autocomplete="off"></div>`;
 
-  const campoDoPonto = `<div class="campo" id="c-ponto"><label for="f-ponto">Assunto</label>
+  const campoDoPonto = `<div class="campo" id="c-ponto"><label for="f-ponto">Ponto</label>
     <input type="text" id="f-ponto" list="lista-pontos" value="${esc(pontoDaEdicao ? pontoDaEdicao.nome : "")}" placeholder="Ex.: penas vedadas na Constituição"${disciplinaId && !t ? " data-foco" : ""}>
     <datalist id="lista-pontos"></datalist></div>`;
 
@@ -331,7 +331,7 @@ function blocoDeQuestao(i, app, { disciplinaId = "", assuntoId = "" } = {}) {
     <div class="campo"><label for="q-disc-${i}">Disciplina</label><select id="q-disc-${i}" data-c="disc">${opcoesDeDisciplina(cat, disciplinaId)}</select></div>
     <div class="campo"><label for="q-texto-${i}">Texto da questão</label>
       <textarea id="q-texto-${i}" data-c="texto" class="enunciado" placeholder="Cole o enunciado, ou escreva banca, ano e número"></textarea></div>
-    <div class="campo"><label for="q-ponto-${i}">${RECURSOS.assuntoObrigatorio ? "Ponto do conteúdo" : "Assunto"}</label>
+    <div class="campo"><label for="q-ponto-${i}">${RECURSOS.assuntoObrigatorio ? "Ponto do conteúdo" : "Ponto"}</label>
       <input type="text" id="q-ponto-${i}" data-c="ponto" list="q-lista-${i}" placeholder="${RECURSOS.assuntoObrigatorio ? "Ex.: penas vedadas na Constituição" : "Escolha um do edital ou escreva o seu"}" autocomplete="off"><datalist id="q-lista-${i}"></datalist></div>
     ${!RECURSOS.assuntoObrigatorio ? "" : `<div class="campo" data-c="caixa-assunto"><label for="q-ass-${i}">Assunto do ponto${RECURSOS.assuntoObrigatorio ? "" : " (opcional)"}</label><select id="q-ass-${i}" data-c="ass">${opcoesDeAssunto(cat, disciplinaId, assuntoId, { opcional: !RECURSOS.assuntoObrigatorio })}</select></div>
     <div class="campo oculto" data-c="caixa-novo"><label for="q-novo-${i}">Nome do assunto novo</label><input type="text" id="q-novo-${i}" data-c="novo" autocomplete="off"></div>`}

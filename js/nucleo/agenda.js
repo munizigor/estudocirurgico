@@ -36,10 +36,14 @@ const iso = (n) => (n === SEM_DATA ? null : dataDoNumero(n));
 // O laço trabalha com o número do dia, e as datas em texto só aparecem no resultado.
 // Além dos campos abaixo, o resultado traz em "interno" o que os outros cálculos reaproveitam (as colunas e o intervalo do ponto).
 // A linha do tempo de cada tentativa (próxima revisão, situação e marca de dois erros seguidos naquele momento) fica em pProx, pSit e pVt.
-export function calcularPontoNasColunas(ponto, C, a, b, hoje, parametros = PARAMETROS) {
+// Com a data da prova, a revisão de controle que cairia no dia da prova ou depois dele vira uma revisão antes da prova,
+// marcada para um quinto do tempo que faltava (capítulo 8 do livro). Isso acontece uma vez por alta: se a revisão seguinte
+// também cair depois da prova, ela fica onde a regra normal a põe, e o ponto só volta antes disso se for revisado ou errado.
+export function calcularPontoNasColunas(ponto, C, a, b, hoje, parametros = PARAMETROS, dataProva = null) {
   const intervalos = parametros.intervalosResolvido;
   const diasParaAlta = parametros.diasParaAlta;
   const hojeN = numeroDoDia(hoje);
+  const provaN = dataProva ? numeroDoDia(dataProva) : SEM_DATA;
   const { dn, cod, flags, pProx, pSit, pVt } = C;
 
   let serie = 0; // acertos com certeza seguidos no fim da sequência
@@ -54,6 +58,20 @@ export function calcularPontoNasColunas(ponto, C, a, b, hoje, parametros = PARAM
   const altas = [];
   let erroAnterior = false;
   let ultimoTemMudanca = false;
+  let antesDaProva = false; // a revisão marcada é a revisão antes da prova
+  let ajustouParaProva = false; // esta alta já teve a sua revisão antes da prova
+
+  // A revisão de controle marcada a partir do dia d: a do intervalo normal ou, se ela cairia na prova ou depois, a revisão antes da prova.
+  const controle = (d) => {
+    const normal = d + intervalos[passo];
+    antesDaProva = false;
+    if (provaN === SEM_DATA || ajustouParaProva || d >= provaN || normal < provaN) return normal;
+    const ajustada = d + Math.max(1, Math.round((provaN - d) / parametros.fracaoAntesDaProva));
+    if (ajustada >= provaN) return normal;
+    ajustouParaProva = true;
+    antesDaProva = true;
+    return ajustada;
+  };
 
   for (let i = a; i < b; i++) {
     const d = dn[i];
@@ -70,12 +88,13 @@ export function calcularPontoNasColunas(ponto, C, a, b, hoje, parametros = PARAM
         // O intervalo só cresce quando o acerto acontece na data marcada ou depois dela.
         // O acerto antecipado mantém o intervalo, contado a partir da tentativa feita.
         if (d >= proxima) passo = Math.min(passo + 1, intervalos.length - 1);
-        proxima = d + intervalos[passo];
+        proxima = controle(d);
       } else if (serie >= 2 && d - inicioSerie >= diasParaAlta) {
         resolvido = true;
         passo = 0;
         altas.push(d);
-        proxima = d + intervalos[0];
+        ajustouParaProva = false;
+        proxima = controle(d);
       } else if (serie === 1) {
         proxima = d + diasParaAlta;
       } else {
@@ -90,6 +109,7 @@ export function calcularPontoNasColunas(ponto, C, a, b, hoje, parametros = PARAM
       inicioSerie = SEM_DATA;
       resolvido = false;
       passo = 0;
+      antesDaProva = false;
       proxima = d + 1;
     }
     pProx[i] = pendencia ? proxima : SEM_DATA;
@@ -128,6 +148,7 @@ export function calcularPontoNasColunas(ponto, C, a, b, hoje, parametros = PARAM
     atrasoDias: proxima !== SEM_DATA && proxima < hojeN ? hojeN - proxima : 0,
     serie,
     intervaloDias: resolvido ? intervalos[passo] : null,
+    antesDaProva: resolvido && antesDaProva,
     resolvidoEm: resolvido ? dataDoNumero(altas[altas.length - 1]) : null,
     altas: altas.map(dataDoNumero),
     reincidencias,
@@ -146,8 +167,8 @@ export function calcularPontoNasColunas(ponto, C, a, b, hoje, parametros = PARAM
 }
 
 // A mesma conta, para uma sequência de tentativas de um ponto que já vem em ordem de data.
-export function calcularPonto(ponto, seq, hoje, parametros = PARAMETROS) {
-  return calcularPontoNasColunas(ponto, colunasDeSequencia(seq), 0, seq.length, hoje, parametros);
+export function calcularPonto(ponto, seq, hoje, parametros = PARAMETROS, dataProva = null) {
+  return calcularPontoNasColunas(ponto, colunasDeSequencia(seq), 0, seq.length, hoje, parametros, dataProva);
 }
 
 // As anotações de mudança no material de um ponto, em ordem de data.
