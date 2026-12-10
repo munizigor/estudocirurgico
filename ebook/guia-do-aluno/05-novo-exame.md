@@ -4,6 +4,8 @@ Na segunda-feira depois do tratamento, Lia refez as mesmas três questões e ace
 
 Wilson sorriu. "Se eu perguntar agora o que eu disse cinco minutos atrás, você acerta. Isso não prova que você entendeu. Prova só que você lembra o que acabou de ouvir."
 
+[ilustração g-cena-05: na manhã seguinte, a Lia resolve sozinha uma questão nova, com o resumo fechado e afastado na mesa e o dia marcado no calendário.]
+
 ## Por que uma questão diferente
 
 Wilson deu um exemplo da escola. "Lembra da prova de matemática? Tem aluno que decora a resposta do exercício. Se o professor repete o exercício, ele acerta. Se o professor muda os números, ele erra, porque decorou a resposta e não aprendeu a fazer a conta."

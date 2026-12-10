@@ -4,6 +4,8 @@ Antes de conhecer o método, Lia tinha uma lista de revisão. Toda sexta-feira, 
 
 Wilson ouviu a história e riu. "Eu não chamo todo paciente toda semana. Quem ainda preocupa volta logo. Quem está melhorando volta daqui a um tempo maior."
 
+[ilustração g-cena-06: a Lia e o tio Wilson diante de um calendário na parede, com os retornos de cada ponto marcados e cada vez mais afastados. O tio aponta um dia lá na frente.]
+
 ## A agenda dos retornos
 
 No método, cada ponto volta numa data que depende do último resultado dele:

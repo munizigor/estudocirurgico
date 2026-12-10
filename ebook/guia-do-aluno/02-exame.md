@@ -8,6 +8,8 @@ Lia ficou quieta. Ela lembrou de várias questões em que tinha ficado entre dua
 
 Wilson pegou uma prancheta na estante. "Quando um paciente chega ao consultório, eu não passo remédio na hora. Primeiro eu examino. Depois eu escrevo o que vi nesta ficha, que se chama prontuário. Na consulta seguinte, eu leio a ficha e sei o que aconteceu antes."
 
+[ilustração g-cena-02: a Lia mostra o celular com o seu índice de acerto, e o tio Wilson mostra a prancheta com uma ficha de prontuário.]
+
 "E o que isso tem a ver com questão?", perguntou Lia.
 
 "Cada questão que você resolve é um exame. Se você não anota nada, é como se eu examinasse o paciente e jogasse o resultado no lixo."

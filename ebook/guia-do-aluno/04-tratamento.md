@@ -16,6 +16,8 @@ Depois, cada causa recebe o seu remédio. E o remédio vai escrito no material o
 
 "Porque remédio que fica na farmácia não cura ninguém. A receita tem que estar no lugar onde você vai olhar de novo."
 
+[ilustração g-cena-04: a Lia, na escrivaninha do quarto, escreve no próprio resumo, que tem notas coloridas coladas nas páginas como pequenas receitas.]
+
 | Causa | O remédio que vai para o seu material |
 | --- | --- |
 | Não sabia | Estudar o ponto na fonte, antes de fazer mais questões dele |

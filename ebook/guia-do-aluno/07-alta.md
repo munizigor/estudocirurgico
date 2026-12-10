@@ -20,6 +20,8 @@ Os três pontos voltaram nos dias marcados, cada um com uma questão diferente, 
 
 Dez dias depois dos primeiros erros, os três pontos estavam resolvidos.
 
+[ilustração g-cena-07: a Lia comemora de braços erguidos, e o tio Wilson carimba a ficha na prancheta, como um médico que dá alta.]
+
 ## As consultas de controle
 
 "Então acabou?", perguntou Lia.

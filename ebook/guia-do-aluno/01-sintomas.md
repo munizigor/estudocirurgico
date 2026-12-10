@@ -10,6 +10,8 @@ Wilson perguntou o que ela fazia quando errava uma questão.
 
 "Então você faz como um paciente que lê a bula do remédio toda semana, mas nunca toma o remédio. Ele conhece a bula de cor e continua doente."
 
+[ilustração g-cena-01: à mesa do almoço, a Lia apoia o rosto na mão, desanimada, ao lado do resumo todo grifado. O tio Wilson segura a caixa de um remédio e a bula.]
+
 ## Reler engana
 
 Wilson contou para a Lia sobre um estudo famoso. Dois grupos de estudantes leram o mesmo texto. O primeiro grupo releu o texto. O segundo grupo fechou o texto e fez testes sobre ele. Depois, os dois grupos fizeram uma prova, em três momentos diferentes.

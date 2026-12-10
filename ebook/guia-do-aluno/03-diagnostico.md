@@ -6,6 +6,8 @@ No domingo seguinte, Lia mostrou a ficha das três questões. "Pronto, tio. Agor
 
 Com os erros é igual. Errar é o sinal. Antes de tratar, você precisa descobrir por que errou, porque cada causa pede um tratamento diferente.
 
+[ilustração g-cena-03: a Lia e o tio Wilson, lado a lado à mesa, olham a ficha das questões. Ao lado, três frascos de remédio de cores diferentes.]
+
 ## As seis causas
 
 Wilson ajudou a Lia a montar uma lista com as seis causas de erro. Elas se dividem em três grupos.
