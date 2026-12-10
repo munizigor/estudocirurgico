@@ -92,3 +92,13 @@ A voz é a do Igor, na skill `voz` do plugin `metodo`, no palco "E-book". Aqui f
 ## Onde fica o texto
 
 - **Pasta dos capítulos:** `ebook/estudo-cirurgico/`, um arquivo Markdown por capítulo, com o nome `NN-nome.md`.
+
+## O guia do aluno
+
+Na revisão de 10/12/2026, o Rodrigo achou o tom do livro professoral demais para os alunos. O Igor decidiu ter duas versões. O livro continua como está, para vender no futuro. O guia do aluno é a versão para distribuir aos alunos, mais curta e escrita para que uma criança de 12 anos entenda.
+
+- **Forma:** uma história contada de ponta a ponta. A Lia estuda para um concurso, e o tio dela, Wilson, que é médico, mostra nos almoços de domingo que estudar se parece com cuidar de um paciente. Cada parte é um domingo e termina com um quadro "Faça agora".
+- **Regras:** as mesmas do livro e o mesmo caso de exemplo (o art. 5º), sem notas, sem referências e sem os selos de nível da pesquisa. A última página remete ao livro para quem quiser os estudos.
+- **Voz:** frases curtas, palavras do dia a dia, muitas analogias (a bula do remédio, o rosto conhecido no ônibus, a fofoca que ninguém desmente, o caminho na grama) e as falas entre aspas, sem travessão.
+- **Ilustrações:** as do livro, mais duas só do guia (`g-lia-e-wilson` e `g-caminho-do-erro`), feitas pelo mesmo `desenhar.py`.
+- **Pasta:** `ebook/guia-do-aluno/`. O PDF sai com `python3 ebook/forma/montar_pdf.py --guia` e fica em `ebook/guia-do-aluno-preliminar.pdf`, com 37 páginas em A5.

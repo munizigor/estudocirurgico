@@ -695,6 +695,94 @@ def receita_na_geladeira():
         "".join(c))
 
 
+# ---------------------------------------------------------------- guia do aluno
+
+def lia(cx, cy):
+    """A Lia: cabelo comprido escuro, blusa coral."""
+    return (f'<path d="M{cx - 9.5} {cy - 13} a9.5 9.5 0 0 1 19 0 v13 h-19 Z" fill="{TINTA}"/>'
+            + circulo(cx, cy - 12, 7, fill="#e8c9a8")
+            + f'<path d="M{cx - 7.5} {cy - 13} a7.5 7.5 0 0 1 15 0 q-7.5 -3.5 -15 0 Z" fill="{TINTA}"/>'
+            + circulo(cx - 2.6, cy - 11, 0.8, fill=TINTA) + circulo(cx + 2.6, cy - 11, 0.8, fill=TINTA)
+            + f'<path d="M{cx - 15} {cy + 16} v-9 a15 12 0 0 1 30 0 v9 Z" fill="{CORAL}"/>')
+
+
+def wilson(cx, cy):
+    """O tio Wilson: cabelo grisalho, óculos, jaleco branco e estetoscópio."""
+    return (circulo(cx, cy - 13, 8, fill="#d9b48f")
+            + f'<path d="M{cx - 8} {cy - 15} a8 8 0 0 1 16 0 q-8 -3 -16 0 Z" fill="{CINZA_CLARO}"/>'
+            + circulo(cx - 3, cy - 12.5, 2.2, stroke=TINTA, sw=0.6) + circulo(cx + 3, cy - 12.5, 2.2, stroke=TINTA, sw=0.6)
+            + linha(cx - 0.8, cy - 12.5, cx + 0.8, cy - 12.5, cor=TINTA, sw=0.6)
+            + f'<path d="M{cx - 16} {cy + 16} v-9 a16 12 0 0 1 32 0 v9 Z" fill="{BRANCO}" stroke="{LINHA}" stroke-width=".8"/>'
+            + f'<path d="M{cx - 4} {cy - 4} v7 a4 4 0 0 0 8 0 v-7" fill="none" stroke="{VERDE}" stroke-width="1"/>'
+            + circulo(cx + 4, cy + 3, 1.6, fill=VERDE))
+
+
+def lia_e_wilson():
+    c = []
+    # a mesa
+    c.append(ret(30, 128, 240, 8, fill=MEDIO, rx=2))
+    c.append(ret(36, 136, 6, 44, fill=MEDIO) + ret(258, 136, 6, 44, fill=MEDIO))
+    # Lia, com o caderno e o celular
+    c.append(lia(92, 108))
+    c.append(f'<g transform="rotate(-6 100 122)">' + ret(84, 116, 34, 12, fill=BRANCO, stroke=CORAL, sw=0.7, rx=1)
+             + linha(101, 116, 101, 128, cor=CORAL, sw=0.5) + "</g>")
+    c.append(ret(122, 118, 9, 15, fill=TINTA, rx=1.5) + ret(123.2, 120, 6.6, 10.5, fill=CLARO, rx=0.6))
+    c.append(texto(92, 152, "Lia", tam=8, peso=700, cor=CORAL, ancora="middle", fonte="Fraunces"))
+    c.append(texto(92, 161, "estuda para um concurso", tam=5.6, fonte="Serif", italico=True, cor=CINZA, ancora="middle"))
+    # Wilson, com a prancheta
+    c.append(wilson(208, 108))
+    c.append(f'<g transform="rotate(8 240 116)">' + ret(228, 102, 22, 27, fill=VERDE, rx=2)
+             + ret(231, 106, 16, 20, fill=BRANCO, rx=1) + ret(235, 100, 8, 4, fill=MEDIO, rx=1)
+             + linha(233, 111, 245, 111, cor=CINZA_CLARO, sw=0.6) + linha(233, 115, 243, 115, cor=CINZA_CLARO, sw=0.6)
+             + linha(233, 119, 244, 119, cor=CINZA_CLARO, sw=0.6) + "</g>")
+    c.append(texto(208, 152, "Tio Wilson", tam=8, peso=700, cor=VERDE, ancora="middle", fonte="Fraunces"))
+    c.append(texto(208, 161, "médico", tam=5.6, fonte="Serif", italico=True, cor=CINZA, ancora="middle"))
+    # os balões
+    c.append(ret(28, 22, 112, 34, fill=BRANCO, stroke=CORAL, sw=0.8, rx=8))
+    c.append(f'<path d="M78 55.5 l8 13 l4 -13" fill="{BRANCO}" stroke="{CORAL}" stroke-width=".8" stroke-linejoin="round"/>' + ret(78.5, 54, 11, 2.2, fill=BRANCO))
+    c.append(texto(84, 36, "Tio, eu estudo todo dia", tam=6.6, peso=600, cor=TINTA, ancora="middle"))
+    c.append(texto(84, 46, "e erro sempre as mesmas coisas.", tam=6.6, peso=600, cor=TINTA, ancora="middle"))
+    c.append(ret(160, 30, 124, 34, fill=BRANCO, stroke=VERDE, sw=0.8, rx=8))
+    c.append(f'<path d="M206 63.5 l2 13 l8 -13" fill="{BRANCO}" stroke="{VERDE}" stroke-width=".8" stroke-linejoin="round"/>' + ret(205.5, 62, 11, 2.2, fill=BRANCO))
+    c.append(texto(222, 44, "Vamos tratar cada erro", tam=6.6, peso=600, cor=TINTA, ancora="middle"))
+    c.append(texto(222, 54, "como um paciente.", tam=6.6, peso=600, cor=TINTA, ancora="middle"))
+    svg("g-lia-e-wilson",
+        "A Lia, que estuda para um concurso, diz ao tio Wilson que estuda todo dia e erra sempre as mesmas coisas. O tio Wilson, médico, responde: vamos tratar cada erro como um paciente",
+        "".join(c))
+
+
+def caminho_do_erro():
+    c = []
+    paradas = [("Exame", "anote a questão", 2), ("Diagnóstico", "ache a causa", 3), ("Tratamento", "escreva o remédio", 4),
+               ("Novo exame", "outra questão, outro dia", 5), ("Acompanhamento", "volta na data certa", 6),
+               ("Alta", "dois acertos com certeza", 7)]
+    pos = [(55, 52), (150, 52), (245, 52), (245, 128), (150, 128), (55, 128)]
+    for i in range(5):
+        (x1, y1), (x2, y2) = pos[i], pos[i + 1]
+        if y1 == y2:
+            d = 1 if x2 > x1 else -1
+            c.append(linha(x1 + d * 40, y1, x2 - d * 44, y2, cor=MEDIO, sw=1.4))
+            c.append(f'<path d="M{x2 - d * 44} {y2 - 3.5} l{d * 5} 3.5 l{-d * 5} 3.5" fill="none" stroke="{MEDIO}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>')
+        else:
+            c.append(linha(x1, y1 + 22, x2, y2 - 26, cor=MEDIO, sw=1.4))
+            c.append(f'<path d="M{x2 - 3.5} {y2 - 26} l3.5 5 l3.5 -5" fill="none" stroke="{MEDIO}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>')
+    for (nome, sub, parte), (x, y) in zip(paradas, pos):
+        alta = nome == "Alta"
+        c.append(ret(x - 40, y - 20, 80, 40, fill=CORAL_CLARO if alta else BRANCO, stroke=CORAL if alta else VERDE, sw=0.9, rx=5))
+        c.append(texto(x, y - 3, nome, tam=8, peso=700, cor=CORAL if alta else VERDE, ancora="middle", fonte="Fraunces"))
+        c.append(texto(x, y + 7, sub, tam=5.4, fonte="Serif", italico=True, cor=CINZA, ancora="middle"))
+        c.append(texto(x, y + 15, f"parte {parte}", tam=4.6, peso=700, cor=CINZA_CLARO, ancora="middle", esp=0.6))
+    # o erro que volta
+    c.append(f'<path d="M150 107 V75" fill="none" stroke="{CORAL}" stroke-width="1.2" stroke-dasharray="3 2"/>')
+    c.append(f'<path d="M146.5 80 l3.5 -5 l3.5 5" fill="none" stroke="{CORAL}" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>')
+    c.append(texto(157, 88, "Errou de novo?", tam=6, peso=700, cor=CORAL))
+    c.append(texto(157, 96, "Volta ao diagnóstico.", tam=6, peso=600, cor=CORAL))
+    c.append(texto(15, 20, "Cada erro faz este caminho.", tam=7, peso=600, cor=VERDE, fonte="Fraunces"))
+    svg("g-caminho-do-erro",
+        "O caminho de cada erro em seis paradas: exame, diagnóstico, tratamento, novo exame, acompanhamento e alta. Uma seta mostra que, se o ponto errar de novo, ele volta ao diagnóstico",
+        "".join(c))
+
+
 if __name__ == "__main__":
     sala_de_espera()
     prontuario_exame()
@@ -709,3 +797,5 @@ if __name__ == "__main__":
     prontuario_alta()
     linha_do_tempo()
     receita_na_geladeira()
+    lia_e_wilson()
+    caminho_do_erro()

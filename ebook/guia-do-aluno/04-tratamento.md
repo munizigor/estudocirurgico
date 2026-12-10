@@ -1,0 +1,56 @@
+# 4. O tratamento: a receita vai para o seu material
+
+No domingo seguinte, Lia contou que já sabia a causa de cada erro. "E agora, tio? Qual é o remédio?"
+
+"Primeiro, o mais básico. Depois de errar, você precisa ver a resposta certa e entender por que ela é a certa. Só saber que errou não adianta."
+
+Lia confessou que muitas vezes olhava só a letra do gabarito e seguia em frente. Wilson balançou a cabeça. "A prova não vai repetir a sua questão. Ela vai trazer outra questão sobre o mesmo ponto. Por isso você precisa entender a explicação, e não só decorar a letra."
+
+A regra ficou assim: Lia lê o comentário da questão até conseguir dizer, com as próprias palavras, por que o gabarito é aquele.
+
+## Um remédio para cada causa
+
+Depois, cada causa recebe o seu remédio. E o remédio vai escrito no material onde a Lia estuda, seja o resumo, o caderno ou a apostila.
+
+"Por que no meu material?", perguntou Lia.
+
+"Porque remédio que fica na farmácia não cura ninguém. A receita tem que estar no lugar onde você vai olhar de novo."
+
+| Causa | O remédio que vai para o seu material |
+| --- | --- |
+| Não sabia | Estudar o ponto na fonte, antes de fazer mais questões dele |
+| Esqueci | Um cartão com a pergunta na frente e a resposta no verso |
+| Confundi | As duas coisas parecidas lado a lado, com a diferença entre elas |
+| Interpretei mal | A frase ou a palavra que confundiu você |
+| Pegadinha | A palavra que a banca trocou e o que ela fez com essa palavra |
+| Desatenção | A armadilha e o cuidado que evita cair nela, como sublinhar o "incorreta" |
+
+[ilustração 04-resumo-com-receitas: uma página de resumo com três receitas presas nos trechos certos, uma para confundi, uma para pegadinha e uma para esqueci.]
+
+## Os remédios da Lia
+
+Lia escreveu três receitas no próprio resumo:
+
+- **Questão 1, confundi.** As duas listas lado a lado: "Caput do art. 5º: vida, liberdade, igualdade, segurança e propriedade. Art. 6º: educação, saúde, alimentação, trabalho, moradia, transporte, lazer, segurança e outros. A saúde só está no art. 6º."
+- **Questão 2, pegadinha.** "Reunião: basta avisar antes. Não precisa de autorização. A banca troca 'aviso' por 'autorização'."
+- **Questão 3, esqueci.** Um cartão. Na frente: "O que a Constituição exige para dissolver uma associação à força? E para suspender as atividades dela?" No verso: "Para dissolver, decisão judicial com trânsito em julgado. Para suspender, só decisão judicial."
+
+## O erro com certeza
+
+Lia lembrou do mapa errado. "E a questão 1, que eu errei com certeza?"
+
+"Esse erro tem uma coisa curiosa. Os pesquisadores descobriram que ele é corrigido com mais facilidade do que o erro na dúvida. Uma explicação é o susto: quando você descobre que estava errada sobre algo de que tinha certeza, você presta mais atenção na resposta certa. Só que, se um dia você esquecer a resposta certa, a ideia errada antiga é a que mais volta."
+
+Por isso o erro com certeza recebe um destaque na ficha e precisa voltar num novo exame, para conferir se a correção ficou.
+
+[ilustração 04-prontuario-com-dois-erros: a ficha com dois erros. O erro com certeza aparece destacado em vermelho, com o aviso "atenção especial e novo exame".]
+
+## Faça agora
+
+Para cada erro e cada acerto na dúvida do dia:
+
+1. leia a explicação até conseguir dizer por que o gabarito é aquele;
+2. escreva no seu material o remédio que a causa pede;
+3. marque com um destaque os erros que você cometeu com certeza.
+
+No caderno digital, o ponto fica na lista "falta tratar" até você contar o que mudou no seu material.

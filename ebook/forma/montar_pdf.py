@@ -1,6 +1,9 @@
 """Monta o PDF preliminar do e-book a partir dos capítulos em Markdown.
 
-Uso: python3 -I ebook/forma/montar_pdf.py [saida.pdf]
+Uso: python3 -I ebook/forma/montar_pdf.py [--guia] [saida.pdf]
+
+Sem opção, monta o livro. Com --guia, monta o guia do aluno, a versão curta
+do método contada como uma história, que fica em ebook/guia-do-aluno.
 
 Precisa do pandoc, do pdftotext (poppler) e do Playwright com o Chromium.
 O PDF é gerado duas vezes: a primeira descobre a página de cada capítulo,
@@ -16,13 +19,31 @@ import tempfile
 
 RAIZ = pathlib.Path(__file__).resolve().parents[2]
 FORMA = RAIZ / "ebook" / "forma"
-CAPITULOS = RAIZ / "ebook" / "estudo-cirurgico"
-SAIDA = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else RAIZ / "ebook" / "estudo-cirurgico-preliminar.pdf"
+ARGS = [a for a in sys.argv[1:] if a != "--guia"]
+GUIA = "--guia" in sys.argv[1:]
 
-TITULO = "Estudo Cirúrgico"
-SUBTITULO = "Como transformar cada questão errada num ponto que você não erra mais"
 AUTORES = "Igor Muniz e Rodrigo Augusto"
 DATA = "Dezembro de 2026"
+
+if GUIA:
+    CAPITULOS = RAIZ / "ebook" / "guia-do-aluno"
+    SAIDA = pathlib.Path(ARGS[0]) if ARGS else RAIZ / "ebook" / "guia-do-aluno-preliminar.pdf"
+    TITULO = "Estudo Cirúrgico: o guia do aluno"
+    SUBTITULO = "A história da Lia, que aprendeu a tratar cada questão errada como um paciente"
+    TOPO = "O guia do aluno"
+    ROTULO = "PARTE"
+    AVISO = """<p>Versão preliminar para a revisão dos autores, gerada em {data}. O texto ainda pode mudar e não deve circular fora da revisão.</p>
+  <p>Este guia é a versão curta e contada como história do livro <i>Estudo Cirúrgico</i>, que traz os estudos por trás de cada regra.</p>"""
+else:
+    CAPITULOS = RAIZ / "ebook" / "estudo-cirurgico"
+    SAIDA = pathlib.Path(ARGS[0]) if ARGS else RAIZ / "ebook" / "estudo-cirurgico-preliminar.pdf"
+    TITULO = "Estudo Cirúrgico"
+    SUBTITULO = "Como transformar cada questão errada num ponto que você não erra mais"
+    TOPO = "Um guia passo a passo"
+    ROTULO = "CAPÍTULO"
+    AVISO = """<p>Versão preliminar para a revisão do coautor, gerada em {data}. O texto ainda pode mudar e não deve circular fora da revisão.</p>
+  <p>As ilustrações são uma primeira versão, para dar uma ideia do livro pronto.</p>
+  <p>As questões do caso de exemplo foram escritas para este livro e ainda passam pela conferência do conteúdo jurídico.</p>"""
 
 ETAPAS = ["Sintomas", "Exame", "Diagnóstico", "Tratamento", "Novo exame", "Acompanhamento", "Alta"]
 
@@ -65,7 +86,7 @@ def capa():
     {''.join(itens)}
   </g>
 </svg>
-<div class="topo"><span>Um guia passo a passo</span><span>Concursos</span></div>
+<div class="topo"><span>{TOPO}</span><span>Concursos</span></div>
 <h1>Estudo<br><em>Cirúrgico</em></h1>
 <p class="subtitulo">{html.escape(SUBTITULO)}</p>
 <div class="autores">Igor Muniz<br>Rodrigo Augusto</div>
@@ -82,9 +103,7 @@ def rosto():
   <div class="aut">{AUTORES}</div>
 </div>
 <div class="aviso">
-  <p>Versão preliminar para a revisão do coautor, gerada em {DATA.lower()}. O texto ainda pode mudar e não deve circular fora da revisão.</p>
-  <p>As ilustrações são uma primeira versão, para dar uma ideia do livro pronto.</p>
-  <p>As questões do caso de exemplo foram escritas para este livro e ainda passam pela conferência do conteúdo jurídico.</p>
+  {AVISO.format(data=DATA.lower())}
 </div>
 </section>"""
 
@@ -99,7 +118,7 @@ def cabecalho(linha, arquivo):
     if complemento:
         complemento = complemento[0].upper() + complemento[1:]
     if numero:
-        rotulo = f"CAPÍTULO {numero}"
+        rotulo = f"{ROTULO} {numero}"
     else:
         rotulo = principal.strip().upper()
     return {"rotulo": rotulo, "numero": numero, "titulo": principal.strip(), "complemento": complemento, "arquivo": arquivo}
@@ -137,14 +156,14 @@ def corpo(md, prefixo=""):
         extra = ""
         if "exemplo" in titulo:
             extra = " exemplo"
-        elif titulo.startswith(("o que fazer a partir de hoje", "antes de virar a página")):
+        elif titulo.startswith(("o que fazer a partir de hoje", "antes de virar a página", "faça agora")):
             extra = " receita"
         return f'<section id="{m.group(1)}" class="level2{extra}">\n<h2>{m.group(2)}</h2>'
 
     saida = re.sub(r'<section id="([^"]+)" class="level2">\s*<h2>(.*?)</h2>', classe, saida)
 
     def foto(m):
-        arquivo = FORMA / "autores" / f"{m.group(1)}.webp"
+        arquivo = FORMA / "autores" / f"{m.group(1).removeprefix(prefixo)}.webp"
         if not arquivo.exists():
             return m.group(0)
         return (f'<section id="{m.group(1)}" class="level2 autor">\n<div class="autor-topo">'
@@ -166,7 +185,7 @@ def capitulos():
     blocos = []
     for c in lista:
         if c["notas"]:
-            nome = f"Capítulo {c['numero']}. {c['titulo']}" if c["numero"] else c["titulo"]
+            nome = f"{ROTULO.capitalize()} {c['numero']}. {c['titulo']}" if c["numero"] else c["titulo"]
             blocos.append(f'<section class="notas-capitulo"><h2>{html.escape(nome)}</h2>{c["notas"]}</section>')
     if blocos:
         notas = {"rotulo": "NOTAS", "numero": None, "titulo": "Notas", "complemento": "", "arquivo": "notas",
@@ -200,9 +219,9 @@ def documento(lista, paginas):
             f'<article class="{classe}"><header class="abertura"><div class="rotulo">{c["rotulo"]}</div>{numero}'
             f'<h1>{html.escape(c["titulo"])}</h1>{compl}{LINHA_ABERTURA}</header>{c["html"]}</article>')
     return f"""<!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"><title>{TITULO}</title>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>{html.escape(TITULO)}</title>
 <link rel="stylesheet" href="livro.css"></head>
-<body>{''.join(partes)}</body></html>"""
+<body class="{"guia" if GUIA else "livro"}">{''.join(partes)}</body></html>"""
 
 
 IMPRIMIR = """

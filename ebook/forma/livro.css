@@ -149,3 +149,12 @@ a.footnote-ref sup { font: 600 6pt "Inter", sans-serif; line-height: 0; vertical
 .figura { break-inside: avoid; margin: 4mm 0 5mm; }
 .figura svg, .figura img { display: block; width: 100%; height: auto; }
 .figura.cena img { border-radius: 2mm; }
+
+/* ---------- Guia do aluno: aberturas mais compactas e desenhos um pouco menores ---------- */
+.guia .abertura { padding-top: 0; margin-bottom: 5mm; }
+.guia .abertura .numero { font-size: 40pt; margin-top: 1mm; }
+.guia .abertura h1 { font-size: 19pt; margin-top: 1.5mm; }
+.guia .abertura .complemento { font-size: 10pt; margin-top: 1.5mm; }
+.guia .abertura svg { height: 7mm; margin-top: 3mm; }
+.guia .figura { width: 90%; margin: 3mm auto 4mm; }
+.guia section.receita { margin-top: 5mm; }
