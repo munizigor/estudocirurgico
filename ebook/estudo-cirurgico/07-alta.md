@@ -64,6 +64,4 @@ Os três pontos que você errou ou acertou na dúvida no dia 1 estão resolvidos
 
 Tudo neste capítulo volta à ideia da alta com consultas de controle: o ponto recebe alta com dois acertos com certeza, com pelo menos uma semana entre eles, e depois disso continua voltando em revisões cada vez mais espaçadas, até a prova.
 
-Para cada ponto da sua lista que chegar ao segundo acerto com certeza, com uma semana desde o primeiro, marque a alta e agende as revisões de 30, 60 e 120 dias. Quando um ponto com alta der erro ou acerto na dúvida, trate como recaída: faça o diagnóstico e o tratamento de novo e volte com ele no dia seguinte.
-
-Com isso, você tem o atendimento completo que a Introdução prometeu: o exame registra cada questão, o diagnóstico descobre a causa de cada erro, o tratamento corrige o erro no seu material, o novo exame confere a correção em outro dia, o acompanhamento marca os retornos e a alta tira o ponto da lista sem tirá-lo da revisão. É esse atendimento, feito com cada erro e no tempo certo, que sustenta a tese deste livro: quem aprende com cada erro, no tempo certo, rende mais do que quem resolve mais questões.
+Para cada ponto da sua lista que chegar ao segundo acerto com certeza, com uma semana desde o primeiro, marque a alta e agende as revisões de 30, 60 e 120 dias. Quando um ponto com alta der erro ou acerto na dúvida, trate como recaída: faça o diagnóstico e o tratamento de novo e volte com ele no dia seguinte. O capítulo 8 fecha o livro e mostra como pôr o atendimento em prática, inclusive quando a prova está perto.

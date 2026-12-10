@@ -1,6 +1,6 @@
 # Sumário proposto: Estudo Cirúrgico
 
-Sumário do e-book, aprovado pelo Igor em 09/12/2026. A Introdução entrou no mesmo dia, também com o ok dele. Os capítulos seguem esta ordem.
+Sumário do e-book, aprovado pelo Igor em 09/12/2026. A Introdução entrou no mesmo dia, também com o ok dele, e a Conclusão (capítulo 8) em 10/12/2026. Os capítulos seguem esta ordem.
 
 O sumário parte da ficha (`docs/ebook/estudo-cirurgico.md`) e da revisão de literatura (`docs/revisao-de-literatura.md`). O livro segue a ordem de uma consulta médica: primeiro os sintomas, que o leitor sente, e depois o exame, o diagnóstico, o tratamento, o novo exame, o acompanhamento e a alta, que são as etapas do método. O livro é curto, com cerca de 30 páginas, então cada capítulo tem quatro ou cinco páginas, e o exame, que reúne mais regras, se divide em subcapítulos.
 
@@ -102,8 +102,14 @@ Ajuste da revisão que vale aqui: o espaçamento está comprovado (capítulo 5),
 
 Ajuste da revisão que vale aqui: apresentar a alta como critério do método, inspirado no reaprendizado sucessivo, e explicar que as revisões de 30, 60 e 120 dias completam as sessões que os estudos usam.
 
+## 8. Conclusão: o método só vale na prática
+
+**Objetivo:** fechar o livro dizendo que o método só tem valor quando vira rotina com as questões do próprio leitor, mostrar a rotina mínima de cada dia e o que fazer quando a prova está perto demais para o ciclo completo de um ponto (cerca de 220 dias, do primeiro erro à revisão de 120 dias), e voltar à tese da Introdução.
+
+A Conclusão não faz afirmação nova da ficha. Ela aplica o que os capítulos 5 a 7 já mostraram: o intervalo proporcional à distância até a prova (Cepeda et al., 2008, no capítulo 6) e a revisão geral das três últimas semanas, que é regra do caderno. O ajuste dos intervalos para quem tem pouco tempo é apresentado como adaptação do método.
+
 ## O que fica a decidir
 
-- **O fecho.** O livro pode fechar com a rotina da semana do caderno (os três números). Ele não traz afirmação nova, mas aumenta o livro além das 30 páginas.
+- **O fecho.** Resolvido em 10/12/2026: o Igor pediu o capítulo 8, Conclusão.
 - **A história do Igor.** O livro tem uma só, no capítulo 1, e o Igor a escreve no lugar marcado. Os outros capítulos não têm história.
 - **A assinatura.** O guia de voz ainda não decidiu se o e-book termina com "Tire suas próprias conclusões e até a próxima." só no fim do livro ou também em cada capítulo.
