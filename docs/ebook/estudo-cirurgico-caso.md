@@ -86,3 +86,11 @@ No dia 3, o ponto do direito de reunião volta com outra questão redigida para 
 | Art. 5º, XVI: direito de reunião | Dia 3 | Dia 10 | Alta | Dia 40 |
 
 O capítulo também mostra, como hipótese, a recaída: um erro no ponto do caput na revisão do dia 39 tiraria a alta e faria o ponto voltar no dia 40, depois de um novo diagnóstico e tratamento.
+
+**Capítulo 8 (Conclusão).** A prova é no dia 60. A revisão geral começa quando faltam 21 dias ou menos (`diasRetaFinal` em `js/nucleo/parametros.js`), ou seja, no dia 39. As revisões de controle dos dias 39 e 40 acontecem, e as de 60 dias depois da alta (dias 99 e 100) cairiam depois da prova e não acontecem. Na revisão geral entram os pontos com erro cometido com certeza, com reincidência ou ainda não resolvidos (`retaFinalDoContexto` em `js/nucleo/fila.js`). Do exemplo, entra só o ponto do caput do art. 5º, porque a questão 1 foi um erro cometido com certeza, e ele aparece com a anotação dos dois conceitos lado a lado. Os pontos do direito de reunião e das associações têm alta, nunca tiveram erro com certeza nem reincidência, e ficam fora da revisão geral.
+
+| Ponto | Revisão de controle | Revisão de 60 dias | Revisão geral (dias 39 a 60) |
+| --- | --- | --- | --- |
+| Art. 5º, caput: os cinco direitos | Dia 39 | Dia 99, depois da prova | Entra, por erro com certeza |
+| Art. 5º, XIX: dissolução e suspensão de associações | Dia 39 | Dia 99, depois da prova | Não entra |
+| Art. 5º, XVI: direito de reunião | Dia 40 | Dia 100, depois da prova | Não entra |
