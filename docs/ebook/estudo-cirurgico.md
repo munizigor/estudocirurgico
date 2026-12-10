@@ -80,7 +80,7 @@ A voz é a do Igor, na skill `voz` do plugin `metodo`, no palco "E-book". Aqui f
 
 ## O tamanho
 
-- **Capítulos:** uma Introdução, sete capítulos, uma Conclusão (capítulo 8, desde 10/12/2026) as referências (`09-referencias.md`) e a página sobre os autores (`10-autores.md`), do sumário aprovado em 09/12/2026 (`docs/ebook/estudo-cirurgico-sumario.md`): sintomas, exame, diagnóstico, tratamento, novo exame, acompanhamento, alta e conclusão.
+- **Capítulos:** uma Introdução, sete capítulos, uma Conclusão (capítulo 8, desde 10/12/2026), as referências (`09-referencias.md`) e a página sobre os autores (`10-autores.md`), do sumário aprovado em 09/12/2026 (`docs/ebook/estudo-cirurgico-sumario.md`): sintomas, exame, diagnóstico, tratamento, novo exame, acompanhamento, alta e conclusão.
 - **Páginas:** cerca de 30, um guia curto do método.
 
 ## Onde fica o texto
