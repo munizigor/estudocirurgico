@@ -28,12 +28,12 @@ DATA = "Dezembro de 2026"
 if GUIA:
     CAPITULOS = RAIZ / "ebook" / "guia-do-aluno"
     SAIDA = pathlib.Path(ARGS[0]) if ARGS else RAIZ / "ebook" / "guia-do-aluno-preliminar.pdf"
-    TITULO = "Estudo Cirúrgico: o guia do aluno"
+    TITULO = "O ciclo de domínio do erro"
     SUBTITULO = "Um método para parar de errar sempre as mesmas questões"
     TOPO = "O guia do aluno"
     ROTULO = "PARTE"
     AVISO = """<p>Versão preliminar para a revisão dos autores, gerada em {data}. O texto ainda pode mudar e não deve circular fora da revisão.</p>
-  <p>Este guia é a versão curta e contada como história do livro <i>Estudo Cirúrgico</i>, que traz os estudos por trás de cada regra.</p>"""
+  <p>O ciclo de domínio do erro foi criado pelo professor Rodrigo Augusto. Este guia conta o ciclo como uma história, e o livro <i>Estudo Cirúrgico</i>, dos mesmos autores, traz os estudos por trás de cada regra.</p>"""
 else:
     CAPITULOS = RAIZ / "ebook" / "estudo-cirurgico"
     SAIDA = pathlib.Path(ARGS[0]) if ARGS else RAIZ / "ebook" / "estudo-cirurgico-preliminar.pdf"
@@ -53,7 +53,55 @@ ICONE_ILUSTRACAO = """<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" 
 LINHA_ABERTURA = """<svg viewBox="0 0 400 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14 H250 L258 6 L266 24 L276 1 L284 14 H392" fill="none" stroke="#c8553d" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/><circle cx="396" cy="14" r="3" fill="#0f4f4a"/></svg>"""
 
 
+ESTILO_EXTRA = ('<style>@page { @top-left { content: "O ciclo de domínio do erro"; } }</style>' if GUIA else "")
+
+
+def capa_guia():
+    import math
+    grade = []
+    for i in range(0, 149, 5):
+        grade.append(f'<line x1="{i}" y1="0" x2="{i}" y2="210" stroke="#2f7d73" stroke-opacity=".08" stroke-width=".15"/>')
+    for j in range(0, 211, 5):
+        grade.append(f'<line x1="0" y1="{j}" x2="148" y2="{j}" stroke="#2f7d73" stroke-opacity=".08" stroke-width=".15"/>')
+    cx, cy, r = 92, 143, 26
+    partes = []
+    partes.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#2f7d73" stroke-width=".9" stroke-opacity=".55"/>')
+    for k in range(6):
+        a = math.radians(-90 + 60 * k + 30)
+        x, y = cx + r * math.cos(a), cy + r * math.sin(a)
+        dx, dy = -math.sin(a), math.cos(a)
+        partes.append(f'<path d="M{x - 2.2*dx - 1.6*math.cos(a):.2f} {y - 2.2*dy - 1.6*math.sin(a):.2f} L{x:.2f} {y:.2f} L{x - 2.2*dx + 1.6*math.cos(a):.2f} {y - 2.2*dy + 1.6*math.sin(a):.2f}" fill="none" stroke="#2f7d73" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round"/>')
+    for k, etapa in enumerate(ETAPAS):
+        a = math.radians(-90 + 60 * k)
+        x, y = cx + r * math.cos(a), cy + r * math.sin(a)
+        fim = k == len(ETAPAS) - 1
+        cor = "#c8553d" if fim else "#0f4f4a"
+        partes.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="5.2" fill="{"#f6e3dd" if fim else "#ffffff"}" stroke="{cor}" stroke-width=".8"/>')
+        partes.append(f'<text x="{x:.2f}" y="{y + 1.5:.2f}" text-anchor="middle" font-family="Inter" font-size="4.2" font-weight="700" fill="{cor}">{k + 1}</text>')
+        lx, ly = cx + (r + 9.5) * math.cos(a), cy + (r + 9.5) * math.sin(a)
+        ancora = "middle" if abs(math.cos(a)) < .2 else ("start" if math.cos(a) > 0 else "end")
+        if ancora != "middle":
+            lx = cx + (r + 7.5) * math.cos(a)
+        partes.append(f'<text x="{lx:.2f}" y="{ly + 1.3:.2f}" text-anchor="{ancora}" font-family="Inter" font-size="3.6" font-weight="{700 if fim else 600}" fill="{cor}">{etapa}</text>')
+    partes.append(f'<text x="{cx}" y="{cy - 1.5}" text-anchor="middle" font-family="Source Serif" font-style="italic" font-size="3.4" fill="#5d6a6b">cada erro</text>')
+    partes.append(f'<text x="{cx}" y="{cy + 3.4}" text-anchor="middle" font-family="Source Serif" font-style="italic" font-size="3.4" fill="#5d6a6b">passa pelo ciclo</text>')
+    return f"""
+<section class="capa capa-guia">
+<svg class="fundo" viewBox="0 0 148 210" preserveAspectRatio="none" aria-hidden="true">
+  <g>{''.join(grade)}</g>
+  {''.join(partes)}
+</svg>
+<div class="topo"><span>{TOPO}</span><span>Concursos</span></div>
+<h1>O ciclo<br><em>de domínio<br>do erro</em></h1>
+<p class="subtitulo">{html.escape(SUBTITULO)}</p>
+<div class="autores">Igor Muniz<br>Rodrigo Augusto</div>
+<div class="faixa"><span><b>Versão preliminar</b> para revisão</span><span>{DATA}</span></div>
+</section>"""
+
+
 def capa():
+    if GUIA:
+        return capa_guia()
     grade = []
     for i in range(0, 149, 5):
         peso = 0.35 if i % 25 == 0 else 0.15
@@ -221,7 +269,7 @@ def documento(lista, paginas):
             f'<h1>{html.escape(c["titulo"])}</h1>{compl}{LINHA_ABERTURA}</header>{c["html"]}</article>')
     return f"""<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><title>{html.escape(TITULO)}</title>
-<link rel="stylesheet" href="livro.css"></head>
+<link rel="stylesheet" href="livro.css">{ESTILO_EXTRA}</head>
 <body class="{"guia" if GUIA else "livro"}">{''.join(partes)}</body></html>"""
 
 

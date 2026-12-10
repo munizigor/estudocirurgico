@@ -158,3 +158,6 @@ a.footnote-ref sup { font: 600 6pt "Inter", sans-serif; line-height: 0; vertical
 .guia .abertura svg { height: 7mm; margin-top: 3mm; }
 .guia .figura { width: 90%; margin: 3mm auto 4mm; }
 .guia section.receita { margin-top: 5mm; }
+
+.capa-guia h1 { font-size: 40pt; line-height: .98; }
+.capa-guia .subtitulo { top: 86mm; }

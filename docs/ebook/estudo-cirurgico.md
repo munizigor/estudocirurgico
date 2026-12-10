@@ -118,4 +118,6 @@ Depois da primeira versão do guia, o Rodrigo mandou o material que ele já usa 
 | 7. Domínio | acertar, explicar e manter o acerto | Alta (dois acertos com certeza com uma semana entre eles) e as revisões de controle |
 | 8. A rotina | o ciclo todo dia | Receita |
 
+Com isso, o guia se descolou do livro e ganhou título e capa próprios. O título é **O ciclo de domínio do erro**, com o subtítulo "Um método para parar de errar sempre as mesmas questões". A capa troca o eletrocardiograma e a ficha de atendimento do livro pelo ciclo, com as seis etapas em volta de um círculo e o domínio em coral, e o cabeçalho das páginas traz o título do guia. A página de rosto diz que o ciclo é do Rodrigo e que o livro *Estudo Cirúrgico*, dos mesmos autores, traz os estudos. A história continua com a Lia e o tio Wilson, que segue médico, com as comparações do consultório.
+
 Os bordões dos cards (como "não conte erros, corrija erros") não entram no texto, porque o guia segue as regras de escrita do projeto. Os desenhos que o guia divide com o livro mantêm os nomes do livro, e o texto do guia explica a correspondência na parte 7.
