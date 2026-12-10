@@ -33,7 +33,7 @@ O método organiza o diagnóstico em seis causas, agrupadas em três famílias, 
 
 [ilustração: um quadro de diagnóstico de consultório, com três colunas para as três famílias (faltou conteúdo, a memória falhou, a leitura falhou), as seis causas distribuídas nelas e, ao lado de cada causa, um pequeno frasco de remédio com o nome do tratamento. A imagem dá ao leitor uma referência para consultar sempre que for diagnosticar um erro.]
 
-É importante você saber de onde vem essa lista. Nenhum estudo testou a divisão do erro nessas seis causas, nem a ideia de um tratamento para cada uma. Ela é uma escolha do método, feita a partir do princípio que a pesquisa sustenta, que é aprender com o erro entendendo o motivo dele. O apoio de cada causa também é diferente:
+É importante você saber de onde vem essa lista. Nenhum dos estudos reunidos para este livro testou a divisão do erro nessas seis causas, nem a ideia de um tratamento para cada uma. Ela é uma escolha do método, feita a partir do princípio que a pesquisa sustenta, que é aprender com o erro entendendo o motivo dele. O apoio de cada causa também é diferente:
 
 - O tratamento de "não sabia" combina com o que a pesquisa mostra sobre tentar responder antes de estudar, já que a questão que você não soube prepara o terreno para o estudo que vem depois (Kornell, Hays e Bjork, 2009).
 - O cartão de memória de "esqueci" é prática de recuperação, a parte mais bem comprovada do método, que o capítulo 1 apresentou.
