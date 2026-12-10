@@ -1,16 +1,24 @@
-# 4. Tratamento: corrigir o erro e lapidar o material
+# 6. O material como organismo vivo
 
 No domingo seguinte, Lia contou que já sabia a causa de cada erro. "E agora, tio? Qual é o remédio?"
 
-"Primeiro, o mais básico. Depois de errar, você precisa ver a resposta certa e entender por que ela é a certa. Só saber que errou não adianta."
+"Agora vêm os passos 2 a 5 da sua lista. Primeiro, volte à teoria. Depois de errar, você precisa ver a resposta certa e entender por que ela é a certa. Só saber que errou não adianta."
 
 Lia confessou que muitas vezes olhava só a letra do gabarito e seguia em frente. Wilson balançou a cabeça. "A prova não vai repetir a sua questão. Ela vai trazer outra questão sobre o mesmo ponto. Por isso você precisa entender a explicação, e não só decorar a letra."
 
-A regra ficou assim: Lia lê o comentário da questão até conseguir dizer, com as próprias palavras, por que o gabarito é aquele.
+A regra ficou assim: Lia lê o comentário da questão até conseguir dizer, com as próprias palavras, por que o gabarito é aquele. Se a causa foi "não sabia", ela estuda o ponto na fonte antes de fazer mais questões dele.
 
-## O material como organismo vivo
+## O material muda com as questões
 
-Depois, cada causa recebe o seu remédio. E o remédio vai escrito no material onde a Lia estuda, seja a lei, o resumo, o PDF ou a apostila. Wilson comparou o material a um corpo vivo. "Ele não fica igual do começo ao fim da preparação. As questões mostram o que está faltando, o que ainda não foi consolidado, as exceções importantes, as pegadinhas da banca e os pontos que você continua esquecendo. É assim que o material evolui."
+Depois, cada causa recebe o seu remédio, e o remédio vai escrito no material onde a Lia estuda, seja a lei, o resumo, o PDF ou a apostila. Wilson comparou o material a um organismo vivo. "Ele não fica igual do começo ao fim da preparação. Ele cresce e se ajusta, e quem diz onde ajustar são as questões."
+
+As questões mostram cinco coisas sobre o seu material:
+
+1. o que está faltando;
+2. o que ainda não foi consolidado;
+3. as exceções importantes;
+4. as pegadinhas da banca;
+5. os pontos que você continua esquecendo.
 
 Para cada fragilidade, Lia passou a perguntar se o conteúdo estava no material dela. Se não estava, ela acrescentava. Se estava, ela destacava o trecho e deixava claro o que tinha enganado. Isso se chama lapidar o material.
 
@@ -18,16 +26,29 @@ Para cada fragilidade, Lia passou a perguntar se o conteúdo estava no material 
 
 "Porque remédio que fica na farmácia não cura ninguém. A receita tem que estar no lugar onde você vai olhar de novo."
 
-[ilustração g-cena-04: a Lia, na escrivaninha do quarto, escreve no próprio resumo, que tem notas coloridas coladas nas páginas como pequenas receitas.]
+[ilustração g-cena-06: a Lia, na escrivaninha do quarto, escreve no próprio resumo, que tem notas coloridas coladas nas páginas como pequenas receitas.]
+
+## Do erro à ação concreta
+
+Lapidar o material quer dizer fazer uma destas quatro coisas, conforme o erro:
+
+1. melhorar a marcação da lei;
+2. lapidar o resumo;
+3. criar um flashcard, com a pergunta na frente e a resposta no verso;
+4. registrar o erro no caderno de erros.
+
+Cada causa pede um tipo de remédio:
 
 | Causa | O remédio que vai para o seu material |
 | --- | --- |
-| Não sabia | Estudar o ponto na fonte, antes de fazer mais questões dele |
+| Não sabia | Estudar o ponto na fonte e acrescentar ao resumo o que faltava |
 | Esqueci | Um flashcard, com a pergunta na frente e a resposta no verso |
-| Confundi | As duas coisas parecidas lado a lado, com a diferença entre elas |
-| Interpretei mal | A frase ou a palavra que confundiu você |
+| Confundi | As duas coisas parecidas lado a lado no resumo, com a diferença entre elas |
+| Interpretei mal | A frase ou a palavra que confundiu você, anotada no caderno de erros |
 | Pegadinha | A palavra que a banca trocou e o que ela fez com essa palavra, marcada também na lei |
 | Desatenção | A armadilha e o cuidado que evita cair nela, como sublinhar o "incorreta" |
+
+A pegadinha merece um cuidado a mais, porque é o passo 4 da lista. Entender a pegadinha é descobrir qual palavra a banca trocou e por quê. A mesma troca costuma aparecer em outras provas, e quem já marcou a palavra na lei reconhece a troca na hora.
 
 [ilustração 04-resumo-com-receitas: uma página de resumo com três receitas presas nos trechos certos, uma para confundi, uma para pegadinha e uma para esqueci.]
 
@@ -45,7 +66,7 @@ Lia lembrou do mapa errado. "E a questão 1, que eu errei com certeza?"
 
 "Esse erro tem uma coisa curiosa. Os pesquisadores descobriram que ele é corrigido com mais facilidade do que o erro na dúvida. Uma explicação é o susto: quando você descobre que estava errada sobre algo de que tinha certeza, você presta mais atenção na resposta certa. Só que, se um dia você esquecer a resposta certa, a ideia errada antiga é a que mais volta."
 
-Por isso o erro com certeza recebe um destaque na ficha e precisa voltar num confronto, para conferir se a correção ficou.
+Por isso, no passo 5, o erro com certeza é registrado com um destaque na ficha, e o ponto precisa voltar num confronto para conferir se a correção ficou.
 
 [ilustração 04-prontuario-com-dois-erros: a ficha com dois erros. O erro com certeza aparece destacado em vermelho, com o aviso "atenção especial e novo exame".]
 
@@ -55,6 +76,6 @@ Para cada fragilidade do dia:
 
 1. leia a explicação até conseguir dizer por que o gabarito é aquele;
 2. lapide o seu material com o remédio que a causa pede, seja na marcação da lei, no resumo, num flashcard ou no caderno de erros;
-3. marque com um destaque os erros que você cometeu com certeza.
+3. registre com um destaque os erros que você cometeu com certeza.
 
 No caderno digital, o ponto fica na lista "falta tratar" até você contar o que mudou no seu material.

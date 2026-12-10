@@ -10,7 +10,7 @@ A receita tinha cinco passos, nesta ordem:
 
 1. Faça primeiro as revisões marcadas para o dia, no máximo 15, cada uma com uma questão diferente ou de memória.
 2. Resolva as questões novas e anote, em cada uma, se você respondeu com certeza ou na dúvida.
-3. Para cada fragilidade do dia, que é o erro ou o acerto na dúvida, descubra a causa entre as seis da parte 3.
+3. Para cada fragilidade do dia, que é o erro ou o acerto na dúvida, descubra a causa entre as seis da parte 5.
 4. Faça o tratamento que a causa pede e lapide o seu material.
 5. Quando um ponto der dois erros seguidos, volte à teoria antes de tentar de novo.
 
@@ -40,7 +40,7 @@ O caderno digital faz esses dois ajustes sozinho quando você informa a data da 
 
 No dia 60, a prova da Lia trouxe uma questão sobre o direito de reunião. A frase dizia que a reunião dependia de "prévia autorização". Lia reconheceu a troca na hora, porque era a mesma pegadinha que ela tinha tratado no dia 1, e marcou "errado" com certeza.
 
-[ilustração g-cena-08: no dia da prova, a Lia, tranquila, marca as respostas na sala de prova.]
+[ilustração g-cena-10: no dia da prova, a Lia, tranquila, marca as respostas na sala de prova.]
 
 ## Faça agora
 

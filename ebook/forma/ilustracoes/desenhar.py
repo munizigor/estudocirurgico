@@ -699,9 +699,9 @@ def receita_na_geladeira():
 
 def ciclo_de_dominio():
     c = []
-    etapas = [("Fragilidade", "o que a questão mostra", 2), ("Diagnóstico", "por que você errou", 3),
-              ("Tratamento", "corrigir e lapidar", 4), ("Confronto", "outra questão, outro dia", 5),
-              ("Revisão", "volta na data certa", 6), ("Domínio", "acertar, explicar, manter", 7)]
+    etapas = [("Fragilidade", "o que a questão mostra", 3), ("Diagnóstico", "por que você errou", 5),
+              ("Tratamento", "corrigir e lapidar", 6), ("Confronto", "outra questão, outro dia", 7),
+              ("Revisão", "volta na data certa", 7), ("Domínio", "acertar, explicar, manter", 7)]
     pos = [(55, 56), (150, 56), (245, 56), (245, 134), (150, 134), (55, 134)]
     for i in range(5):
         (x1, y1), (x2, y2) = pos[i], pos[i + 1]
@@ -749,7 +749,7 @@ def teoria_ao_dominio():
             c.append(linha(x + 82, 94, x + 93, 94, cor=MEDIO, sw=1.4))
             c.append(f'<path d="M{x + 89} 90.5 l4 3.5 l-4 3.5" fill="none" stroke="{MEDIO}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>')
     c.append(texto(150, 32, "A teoria é só a primeira etapa", tam=8.4, peso=600, cor=VERDE, ancora="middle", fonte="Fraunces"))
-    c.append(texto(150, 162, "A teoria apresenta. As questões consolidam.", tam=6.2, fonte="Serif", italico=True, cor=CINZA, ancora="middle"))
+    c.append(texto(150, 162, "É nas questões que o assunto fica firme.", tam=6.2, fonte="Serif", italico=True, cor=CINZA, ancora="middle"))
     svg("g-teoria-ao-dominio",
         "Três etapas: a teoria, que apresenta o assunto; o processo de construção, com as questões e o ciclo, que consolida o assunto; e o domínio",
         "".join(c))
@@ -784,6 +784,37 @@ def placar_ou_diagnostico():
         "".join(c))
 
 
+def teoria_e_questoes():
+    c = []
+    c.append(texto(150, 22, "Teoria e questões caminham juntas", tam=8.4, peso=600, cor=VERDE, ancora="middle", fonte="Fraunces"))
+    caixas = [("Teoria", "apresenta o assunto", 112, 50), ("Questões", "buscam na memória", 176, 132), ("Volta ao material", "no ponto exato", 48, 132)]
+    for i, (nome, sub, x, y) in enumerate(caixas):
+        c.append(ret(x - 38, y - 15, 76, 30, fill=BRANCO, stroke=VERDE, sw=0.9, rx=5))
+        c.append(circulo(x - 38, y - 15, 5.5, fill=VERDE))
+        c.append(texto(x - 38, y - 12.9, str(i + 1), tam=6, peso=700, cor=BRANCO, ancora="middle"))
+        c.append(texto(x, y - 1, nome, tam=6.8, peso=700, cor=VERDE, ancora="middle", fonte="Fraunces"))
+        c.append(texto(x, y + 8, sub, tam=5, fonte="Serif", italico=True, cor=CINZA, ancora="middle"))
+    def seta(d, px, py, ang):
+        import math
+        a = math.radians(ang)
+        c.append(f'<path d="{d}" fill="none" stroke="{MEDIO}" stroke-width="1.4"/>')
+        for s_ in (-1, 1):
+            b = a + math.pi + s_ * 0.5
+            c.append(linha(px, py, px + 5 * math.cos(b), py + 5 * math.sin(b), cor=MEDIO, sw=1.4))
+    seta("M150 56 Q180 70 182 115", 182, 115, 88)
+    seta("M138 136 Q112 152 86 136", 86, 136, 150)
+    seta("M42 115 Q44 70 74 56", 74, 56, -28)
+    c.append(texto(112, 96, "o círculo se repete", tam=5.4, fonte="Serif", italico=True, cor=CINZA, ancora="middle"))
+    c.append(texto(112, 104, "até o ponto ficar firme", tam=5.4, fonte="Serif", italico=True, cor=CINZA, ancora="middle"))
+    c.append(linha(215, 132, 230, 132, cor=CORAL, sw=1.3))
+    c.append(f'<path d="M226 128.5 l5 3.5 l-5 3.5" fill="none" stroke="{CORAL}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>')
+    c.append(ret(233, 116, 56, 32, fill=CORAL_CLARO, stroke=CORAL, sw=1, rx=5))
+    c.append(texto(261, 130, "Domínio", tam=7.4, peso=700, cor=CORAL, ancora="middle", fonte="Fraunces"))
+    c.append(texto(261, 140, "o ponto está firme", tam=4.8, fonte="Serif", italico=True, cor=CINZA, ancora="middle"))
+    svg("g-teoria-e-questoes",
+        "Um círculo com três paradas: a teoria, que apresenta o assunto; as questões, que buscam o assunto na memória; e a volta ao material, no ponto exato. Quando o ponto fica firme, ele sai do círculo para o domínio",
+        "".join(c))
+
 if __name__ == "__main__":
     sala_de_espera()
     prontuario_exame()
@@ -801,3 +832,4 @@ if __name__ == "__main__":
     ciclo_de_dominio()
     teoria_ao_dominio()
     placar_ou_diagnostico()
+    teoria_e_questoes()
