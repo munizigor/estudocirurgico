@@ -33,7 +33,7 @@ if GUIA:
     TOPO = "O guia do aluno"
     ROTULO = "PARTE"
     AVISO = """<p>Versão preliminar para a revisão dos autores, gerada em {data}. O texto ainda pode mudar e não deve circular fora da revisão.</p>
-  <p>O ciclo de domínio do erro foi criado pelo professor Rodrigo Augusto. Este guia segue as aulas dele e conta o ciclo como uma história, e o livro <i>Estudo Cirúrgico</i>, dos mesmos autores, traz os estudos por trás de cada regra.</p>"""
+  <p>O ciclo de domínio do erro foi criado pelo professor Rodrigo Augusto. Este guia segue as aulas dele e conta o ciclo como uma história.</p>"""
 else:
     CAPITULOS = RAIZ / "ebook" / "estudo-cirurgico"
     SAIDA = pathlib.Path(ARGS[0]) if ARGS else RAIZ / "ebook" / "estudo-cirurgico-preliminar.pdf"

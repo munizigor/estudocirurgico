@@ -1,6 +1,6 @@
 # Para saber mais
 
-Este guia segue as aulas do professor Rodrigo Augusto sobre o estudo por questões, e o ciclo de domínio do erro, que fecha essas aulas, foi criado por ele e já é usado com os alunos dele. As regras do ciclo foram conferidas com pesquisas sobre como a gente aprende e lembra. Algumas regras foram comprovadas por muitos estudos, outras têm apoio da pesquisa, e outras são escolhas do método, feitas para a rotina funcionar. O livro *Estudo Cirúrgico*, dos mesmos autores, explica cada regra com os estudos por trás dela e diz em qual desses três grupos ela está.
+Este guia segue as aulas do professor Rodrigo Augusto sobre o estudo por questões, e o ciclo de domínio do erro, que fecha essas aulas, foi criado por ele e já é usado com os alunos dele. As regras do ciclo foram conferidas com pesquisas sobre como a gente aprende e lembra. Algumas regras foram comprovadas por muitos estudos, outras têm apoio da pesquisa, e outras são escolhas do método, feitas para a rotina funcionar.
 
 ## Rodrigo Augusto
 
