@@ -18,7 +18,7 @@ Na prova feita cinco minutos depois, quem releu o texto lembrou mais do que quem
 
 Essa inversão explica a armadilha. A releitura dá um conforto imediato. A cada passagem pelo resumo, as frases ficam mais familiares, e é fácil confundir a facilidade de ler com o domínio do assunto. Só que a prova de concurso não acontece cinco minutos depois da sua revisão. Ela acontece semanas ou meses depois. No domingo da prova, ter reconhecido uma frase com o resumo aberto não ajuda você a responder à questão quando o resumo não está ali.
 
-[ilustração: dois estudantes na sala de espera de um consultório, um com o resumo aberto e cara de confiante, o outro resolvendo questões. Ao lado, uma ficha mostra quanto cada um lembrava minutos depois do estudo e uma semana depois, sem números, só a inversão entre os dois. A imagem ajuda o leitor a ver que a confiança de quem relê não acompanha o que ele lembra.]
+[ilustração 01-sala-de-espera: dois estudantes na sala de espera de um consultório, um com o resumo aberto e cara de confiante, o outro resolvendo questões. Ao lado, uma ficha mostra quanto cada um lembrava minutos depois do estudo e uma semana depois, sem números, só a inversão entre os dois. A imagem ajuda o leitor a ver que a confiança de quem relê não acompanha o que ele lembra.]
 
 A grande revisão das técnicas de estudo chegou à mesma conclusão por outro caminho. Ela avaliou dez técnicas populares e classificou os testes práticos e a prática espaçada como as duas de maior utilidade. A releitura e o grifo ficaram entre as de baixa utilidade.[^2]
 

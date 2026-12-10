@@ -28,7 +28,7 @@ Há um porém. O efeito continua uma semana depois, mas, quando a pessoa esquece
 
 Se você tem mais idade, vale um cuidado a mais. Num estudo com adultos mais velhos, a hipercorreção foi bem menor do que nos jovens.[^7] Isso não muda o método, mas o erro com certeza pode precisar de mais revisões até ficar corrigido.
 
-[ilustração: um prontuário com dois erros anotados, um marcado com o selo "certeza" e destacado em vermelho, com a observação "atenção especial e novo exame", e outro marcado com "dúvida". A imagem mostra ao leitor que o erro cometido com certeza ganha um destaque no tratamento.]
+[ilustração 04-prontuario-com-dois-erros: um prontuário com dois erros anotados, um marcado com o selo "certeza" e destacado em vermelho, com a observação "atenção especial e novo exame", e outro marcado com "dúvida". A imagem mostra ao leitor que o erro cometido com certeza ganha um destaque no tratamento.]
 
 ## A correção vai para o seu material
 
@@ -45,7 +45,7 @@ O método pede que cada tratamento vire uma anotação no seu próprio material,
 
 No caderno digital, o ponto fica na lista "falta tratar" até você escrever o que mudou no seu material.
 
-[ilustração: uma página de resumo de estudo com anotações de tratamento coladas como receitas médicas, cada uma presa ao trecho do resumo a que se refere, com a causa escrita no alto da receita. A imagem mostra ao leitor como a correção passa a morar no próprio material, e não numa lista à parte.]
+[ilustração 04-resumo-com-receitas: uma página de resumo de estudo com anotações de tratamento coladas como receitas médicas, cada uma presa ao trecho do resumo a que se refere, com a causa escrita no alto da receita. A imagem mostra ao leitor como a correção passa a morar no próprio material, e não numa lista à parte.]
 
 Escrever a correção com as suas palavras ajuda. Num ensaio com estudantes de medicina, gerar explicações melhorou a retenção seis meses depois, em comparação com só estudar o conteúdo.[^8] O mesmo estudo, porém, mostrou que fazer testes foi mais eficaz do que gerar explicações. Outro estudo encontrou que a prática de recuperação ensinou mais do que estudar fazendo mapas conceituais, inclusive em questões que pediam inferência.[^9]
 

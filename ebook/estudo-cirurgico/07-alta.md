@@ -24,7 +24,7 @@ O intervalo só cresce quando a revisão acontece na data marcada, ou depois del
 
 Essa parte do método é a mais bem sustentada do capítulo. Fora do laboratório, o reaprendizado sucessivo melhorou em pelo menos 10% o desempenho numa prova difícil que valia nota.[^5] Há um limite conhecido, que vale para quem estuda matemática e raciocínio lógico. Com procedimentos de matemática, o ganho foi pequeno.[^6] Nessas matérias, como o capítulo 1 já avisou, pode ser preciso mais prática até o ponto ficar firme.
 
-[ilustração: um prontuário com o carimbo "alta" e, logo abaixo, uma pequena agenda de consultas de controle marcadas para os dias 39, 99 e 219, com um aviso no rodapé: "se o problema voltar, o tratamento recomeça". A imagem mostra ao leitor que a alta vem acompanhada de retornos de controle, cada vez mais espaçados.]
+[ilustração 07-prontuario-de-alta: um prontuário com o carimbo "alta" e, logo abaixo, uma pequena agenda de consultas de controle marcadas para os dias 39, 99 e 219, com um aviso no rodapé: "se o problema voltar, o tratamento recomeça". A imagem mostra ao leitor que a alta vem acompanhada de retornos de controle, cada vez mais espaçados.]
 
 ## Quando o ponto volta a dar erro
 

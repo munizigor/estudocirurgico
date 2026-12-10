@@ -15,7 +15,7 @@ O registro tem quatro partes. O caderno digital pede as quatro numa tela só, e 
 3. a certeza que você tinha ao marcar, se respondeu com certeza ou na dúvida;
 4. o gabarito.
 
-[ilustração: uma ficha de prontuário preenchida para uma questão, com os quatro campos (ponto, alternativa marcada, certeza e gabarito) e um carimbo de "exame" no canto. A imagem mostra ao leitor, logo no começo, como fica o registro que o capítulo vai explicar parte por parte.]
+[ilustração 02-prontuario-da-questao: uma ficha de prontuário preenchida para uma questão, com os quatro campos (ponto, alternativa marcada, certeza e gabarito) e um carimbo de "exame" no canto. A imagem mostra ao leitor, logo no começo, como fica o registro que o capítulo vai explicar parte por parte.]
 
 ## O que é um ponto
 
@@ -45,7 +45,7 @@ Isso não é motivo para fugir das questões. Numa revisão dos mesmos pesquisad
 
 Quem faz prova de certo ou errado precisa de um cuidado a mais. Num estudo com universitários, ler afirmações falsas numa prova fez com que elas parecessem verdadeiras uma semana depois, mesmo quando voltavam escritas com outras palavras.[^7] Na questão de certo ou errado, a afirmação errada é o próprio enunciado. Por isso cada item que você julgou precisa do gabarito conferido, inclusive os que você acertou.
 
-[ilustração: uma questão de múltipla escolha vista como uma radiografia, com a alternativa certa nítida e uma alternativa errada parecida com ela, marcada com um alerta. Ao lado, a mão de quem estuda confere o gabarito e anota no prontuário. A imagem ajuda o leitor a lembrar que a alternativa errada que parece certa é o risco, e que o gabarito é o que o elimina.]
+[ilustração 02-radiografia-da-questao: uma questão de múltipla escolha vista como uma radiografia, com a alternativa certa nítida e uma alternativa errada parecida com ela, marcada com um alerta. Ao lado, a mão de quem estuda confere o gabarito e anota no prontuário. A imagem ajuda o leitor a lembrar que a alternativa errada que parece certa é o risco, e que o gabarito é o que o elimina.]
 
 É por isso que, no método, o gabarito entra no registro de toda questão. Quando você confere só as que errou, as alternativas erradas que você leu nas outras ficam sem correção, e algumas delas podem fixar uma informação falsa na sua memória.
 
@@ -61,7 +61,7 @@ A pesquisa apoia essa regra, com uma ressalva. Num experimento com questões de 
 
 Marcar a certeza também separa os erros. Quando você erra uma questão que marcou com certeza, o registro fica como erro com certeza. Ele é o erro de quem tinha uma ideia errada e não sabia disso, e o capítulo 4 mostra por que ele recebe uma atenção especial no tratamento.
 
-[ilustração: um termômetro de certeza ao lado da ficha de prontuário, com dois acertos na mesma questão, um no alto da escala (certeza) e outro no meio (dúvida). O acerto na dúvida recebe uma etiqueta de "pendente" e uma data de retorno. A imagem mostra ao leitor que dois acertos iguais na contagem recebem tratamentos diferentes no método.]
+[ilustração 02-termometro-de-certeza: um termômetro de certeza ao lado da ficha de prontuário, com dois acertos na mesma questão, um no alto da escala (certeza) e outro no meio (dúvida). O acerto na dúvida recebe uma etiqueta de "pendente" e uma data de retorno. A imagem mostra ao leitor que dois acertos iguais na contagem recebem tratamentos diferentes no método.]
 
 Com a certeza registrada, um índice de acerto alto, cheio de acertos na dúvida, passa a dizer o que de fato diz. Você enxerga quais pontos já estão firmes e quais ainda precisam de atendimento.
 

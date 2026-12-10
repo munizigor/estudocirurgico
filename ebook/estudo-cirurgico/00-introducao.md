@@ -1,6 +1,6 @@
 # Introdução: o atendimento do erro
 
-[ilustração: uma ficha de atendimento, como as de um consultório, com as etapas do método em sequência (sintomas, exame, diagnóstico, tratamento, novo exame, acompanhamento e alta) e o número do capítulo de cada uma ao lado. Ela é o mapa do livro, e o leitor pode voltar a ela sempre que quiser saber em que etapa está.]
+[ilustração 00-ficha-de-atendimento: uma ficha de atendimento, como as de um consultório, com as etapas do método em sequência (sintomas, exame, diagnóstico, tratamento, novo exame, acompanhamento e alta) e o número do capítulo de cada uma ao lado. Ela é o mapa do livro, e o leitor pode voltar a ela sempre que quiser saber em que etapa está.]
 
 Este livro é para quem estuda para concurso por conta própria e quer parar de errar as mesmas coisas. Ele não ensina a matéria do concurso. Ele ensina o que fazer com cada questão que você resolve, e principalmente com as que você erra, para que cada erro vire um ponto que você não erra mais.
 

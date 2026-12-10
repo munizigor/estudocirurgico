@@ -144,3 +144,8 @@ a.footnote-ref sup { font: 600 6pt "Inter", sans-serif; line-height: 0; vertical
 .notas li { font-size: 8.4pt; line-height: 1.4; margin-bottom: 1mm; }
 .notas li::marker { font: 600 7pt "Inter", sans-serif; color: var(--coral); }
 .notas li p { text-align: left; }
+
+/* as ilustrações */
+.figura { break-inside: avoid; margin: 4mm 0 5mm; }
+.figura svg, .figura img { display: block; width: 100%; height: auto; }
+.figura.cena img { border-radius: 2mm; }

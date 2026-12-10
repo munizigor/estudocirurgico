@@ -74,7 +74,9 @@ A voz é a do Igor, na skill `voz` do plugin `metodo`, no palco "E-book". Aqui f
 
 - **Se o livro tem ilustrações:** sim, e elas são parte importante do livro.
 - **A direção:** imagens de livro guia, que mostram o passo a passo do método, com a temática médica do livro (a consulta, a ficha de atendimento, o prontuário). Elas não seguem o estilo dos desenhos das aulas de RLM.
-- **Como são feitas:** no passo da forma, e podem ser geradas pela API da OpenAI. Nos capítulos, o lugar de cada ilustração fica marcado com o que ela mostra.
+- **Como são feitas:** de forma mista, como o Igor decidiu. As duas cenas com pessoas (a sala de espera do capítulo 1 e a geladeira do capítulo 8) são geradas pela API da OpenAI e guardadas em webp. As outras doze são desenhos em SVG, feitos pelo script `ebook/forma/ilustracoes/desenhar.py` (a ficha de atendimento da Introdução foi desenhada à parte), porque têm texto, datas e regras que precisam sair exatos.
+- **Como entram no livro:** cada marca nos capítulos tem o nome do arquivo, como `[ilustração 02-termometro-de-certeza: descrição]`. O montador do PDF põe a imagem quando o arquivo existe em `ebook/forma/ilustracoes/` e, se não existe, mantém o quadro com a descrição. A descrição serve de texto alternativo.
+- **Nas cenas:** os estudantes usam roupa comum, e não jaleco ou uniforme de médico, porque o leitor é concurseiro e o consultório é só a metáfora.
 
 ## O caso de exemplo
 
@@ -85,7 +87,7 @@ A voz é a do Igor, na skill `voz` do plugin `metodo`, no palco "E-book". Aqui f
 ## O tamanho
 
 - **Capítulos:** uma Introdução, sete capítulos, uma Conclusão (capítulo 8, desde 10/12/2026), as notas (montadas pelo `ebook/forma/montar_pdf.py` a partir das notas de cada capítulo), as referências (`09-referencias.md`) e a página sobre os autores (`10-autores.md`), do sumário aprovado em 09/12/2026 (`docs/ebook/estudo-cirurgico-sumario.md`): sintomas, exame, diagnóstico, tratamento, novo exame, acompanhamento, alta e conclusão.
-- **Páginas:** 72 em A5, na versão preliminar reescrita de 10/12/2026 (eram 66 antes da reescrita). O plano era um guia curto, de cerca de 30 páginas, e o Igor decidiu tratá-lo como livro.
+- **Páginas:** 76 em A5, na versão preliminar com as ilustrações (eram 72 com os quadros no lugar delas e 66 antes da reescrita). O plano era um guia curto, de cerca de 30 páginas, e o Igor decidiu tratá-lo como livro.
 
 ## Onde fica o texto
 
