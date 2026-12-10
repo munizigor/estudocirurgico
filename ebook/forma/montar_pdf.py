@@ -122,7 +122,16 @@ def corpo(md):
             extra = " receita"
         return f'<section id="{m.group(1)}" class="level2{extra}">\n<h2>{m.group(2)}</h2>'
 
-    return re.sub(r'<section id="([^"]+)" class="level2">\s*<h2>(.*?)</h2>', classe, saida)
+    saida = re.sub(r'<section id="([^"]+)" class="level2">\s*<h2>(.*?)</h2>', classe, saida)
+
+    def foto(m):
+        arquivo = FORMA / "autores" / f"{m.group(1)}.webp"
+        if not arquivo.exists():
+            return m.group(0)
+        return (f'<section id="{m.group(1)}" class="level2 autor">\n<div class="autor-topo">'
+                f'<img class="foto" src="autores/{arquivo.name}" alt="{m.group(2)}"><h2>{m.group(2)}</h2></div>')
+
+    return re.sub(r'<section id="([^"]+)" class="level2">\n<h2>(.*?)</h2>', foto, saida)
 
 
 def capitulos():
