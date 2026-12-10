@@ -29,7 +29,7 @@ if GUIA:
     CAPITULOS = RAIZ / "ebook" / "guia-do-aluno"
     SAIDA = pathlib.Path(ARGS[0]) if ARGS else RAIZ / "ebook" / "guia-do-aluno-preliminar.pdf"
     TITULO = "Estudo Cirúrgico: o guia do aluno"
-    SUBTITULO = "Um jeito simples de parar de errar sempre as mesmas questões"
+    SUBTITULO = "Um método para parar de errar sempre as mesmas questões"
     TOPO = "O guia do aluno"
     ROTULO = "PARTE"
     AVISO = """<p>Versão preliminar para a revisão dos autores, gerada em {data}. O texto ainda pode mudar e não deve circular fora da revisão.</p>
