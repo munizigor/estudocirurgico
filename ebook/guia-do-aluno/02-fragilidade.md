@@ -1,4 +1,4 @@
-# 2. O exame: a ficha de cada questão
+# 2. Fragilidade: o que a questão mostra
 
 No domingo seguinte, Lia chegou à casa do tio Wilson com o celular na mão. Ela queria mostrar o site de questões, que marcava 82% de acerto na semana. "Olha, tio. Eu acerto quase tudo."
 
@@ -12,7 +12,7 @@ Wilson pegou uma prancheta na estante. "Quando um paciente chega ao consultório
 
 "E o que isso tem a ver com questão?", perguntou Lia.
 
-"Cada questão que você resolve é um exame. Se você não anota nada, é como se eu examinasse o paciente e jogasse o resultado no lixo."
+"Cada questão que você resolve é um exame. Ela mostra as suas fragilidades, que são os pontos que você ainda não domina. Se você não anota nada, é como se eu examinasse o paciente e jogasse o resultado no lixo."
 
 ## As quatro coisas da ficha
 
@@ -37,11 +37,13 @@ Lia só conferia o gabarito das questões que errava. Wilson explicou por que is
 
 Com as alternativas erradas acontece a mesma coisa. Algumas são escritas de propósito para parecer certas. Se ninguém avisa que estavam erradas, a cabeça guarda aquela frase como verdade. O gabarito é o que desmente a fofoca, e por isso Lia passou a conferir o gabarito de todas as questões, até das que acertou.
 
-## Certeza ou dúvida
+## O acerto sem fundamento também é fragilidade
 
 "Agora vem a parte mais importante", disse Wilson. "Imagine dois pacientes que melhoraram. Um tomou o remédio certo. O outro melhorou por sorte. Hoje os dois parecem iguais, mas só um está curado."
 
-Com os acertos é igual. O acerto com certeza mostra um ponto que a Lia sabe. O acerto na dúvida pode ter sido sorte. Por isso, daquele dia em diante, só o acerto com certeza contou como acerto. O acerto na dúvida ficou pendente e voltou no dia seguinte, como se fosse um erro.
+Com os acertos é igual. O acerto com certeza mostra um ponto que a Lia sabe. O acerto no chute, na insegurança ou sem fundamento pode ter sido sorte. Por isso, a fragilidade não é só o erro. Ela é o erro, o chute, a insegurança e o acerto sem fundamento.
+
+Daquele dia em diante, só o acerto com certeza contou como acerto. O acerto na dúvida virou uma fragilidade, como o erro, e voltou no dia seguinte.
 
 [ilustração 02-termometro-de-certeza: dois acertos na mesma questão. O acerto com certeza conta, e o acerto na dúvida fica pendente e volta no dia seguinte.]
 
@@ -59,8 +61,8 @@ Lia refez a ficha das três questões do art. 5º da semana. Ficou assim:
 | 2 | Direito de reunião | Na dúvida | Errou |
 | 3 | Associações | Na dúvida | Acertou |
 
-A questão 3 foi um acerto, mas na dúvida. Por isso ela também ficou pendente, junto com os dois erros.
+A questão 3 foi um acerto, mas na dúvida. Por isso ela também virou uma fragilidade, junto com os dois erros.
 
 ## Faça agora
 
-Na sua próxima bateria de questões, anote as quatro coisas de cada uma: o ponto, a resposta que você marcou, a certeza e o gabarito. Se preferir, use o caderno digital, que pede as quatro numa tela só. No fim, separe os erros e os acertos na dúvida, porque é com eles que a próxima parte começa.
+Na sua próxima bateria de questões, anote as quatro coisas de cada uma: o ponto, a resposta que você marcou, a certeza e o gabarito. Se preferir, use o caderno digital, que pede as quatro numa tela só. No fim, separe as fragilidades, que são os erros e os acertos na dúvida, porque é com elas que a próxima parte começa.

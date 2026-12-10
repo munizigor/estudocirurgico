@@ -45,7 +45,8 @@ else:
   <p>As ilustrações são uma primeira versão, para dar uma ideia do livro pronto.</p>
   <p>As questões do caso de exemplo foram escritas para este livro e ainda passam pela conferência do conteúdo jurídico.</p>"""
 
-ETAPAS = ["Sintomas", "Exame", "Diagnóstico", "Tratamento", "Novo exame", "Acompanhamento", "Alta"]
+ETAPAS = (["Fragilidade", "Diagnóstico", "Tratamento", "Confronto", "Revisão", "Domínio"] if GUIA
+          else ["Sintomas", "Exame", "Diagnóstico", "Tratamento", "Novo exame", "Acompanhamento", "Alta"])
 
 ICONE_ILUSTRACAO = """<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="2" fill="#fff" stroke="#2f7d73" stroke-width="1.3"/><circle cx="8.5" cy="9.5" r="1.8" fill="none" stroke="#c8553d" stroke-width="1.3"/><path d="M3.5 18 L9.5 12.5 L13 15.5 L16 13 L20.5 17" fill="none" stroke="#2f7d73" stroke-width="1.3" stroke-linejoin="round"/></svg>"""
 
@@ -63,10 +64,10 @@ def capa():
     itens = []
     for k, etapa in enumerate(ETAPAS):
         y = 140 + k * 6.3
-        cor = "#c8553d" if etapa == "Alta" else "#2f7d73"
+        cor = "#c8553d" if etapa == ETAPAS[-1] else "#2f7d73"
         itens.append(
             f'<text x="72" y="{y + 1.4}" font-family="Inter" font-size="2.6" font-weight="600" fill="#9aa5a5">{k + 1:02d}</text>'
-            f'<text x="79" y="{y + 1.4}" font-family="Inter" font-size="3.4" font-weight="{600 if etapa == "Alta" else 500}" fill="#1f2a2b">{etapa}</text>'
+            f'<text x="79" y="{y + 1.4}" font-family="Inter" font-size="3.4" font-weight="{600 if etapa == ETAPAS[-1] else 500}" fill="#1f2a2b">{etapa}</text>'
             f'<rect x="122" y="{y - 2.4}" width="4.4" height="4.4" rx=".8" fill="none" stroke="{cor}" stroke-width=".45"/>'
             f'<path d="M122.9 {y} L124.1 {y + 1.3} L126.2 {y - 1.3}" fill="none" stroke="{cor}" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round"/>'
             f'<line x1="72" y1="{y + 3.3}" x2="127" y2="{y + 3.3}" stroke="#dde5e3" stroke-width=".25"/>'

@@ -1,6 +1,6 @@
 # 3. O diagnóstico: descobrir por que você errou
 
-No domingo seguinte, Lia mostrou a ficha das três questões. "Pronto, tio. Agora é só estudar de novo esses três pontos."
+No domingo seguinte, Lia mostrou a ficha com as três fragilidades. "Pronto, tio. Agora é só estudar de novo esses três pontos."
 
 "Calma. Quando alguém chega com febre, eu não dou o mesmo remédio para todo mundo. A febre é só um sinal. Ela pode vir de uma gripe, de uma infecção na garganta ou de outra coisa. Se eu não descobrir a causa, posso passar o remédio errado."
 
@@ -41,6 +41,18 @@ Wilson deu um aviso. "Tem paciente que mente para o médico, porque tem vergonha
 
 No estudo, a vergonha aparece de outro jeito. Quando você erra um assunto que já estudou, dá vontade de escrever "desatenção", que parece mais leve do que "não sabia". Só que a causa errada leva ao remédio errado. Escolha a causa que explica o que aconteceu de verdade.
 
+## As perguntas depois de cada erro
+
+Para não pular nenhuma etapa, Lia passou a fazer cinco perguntas depois de cada fragilidade:
+
+1. Por que eu errei?
+2. Qual era a regra correta?
+3. O conteúdo estava no meu material?
+4. Eu não sabia, esqueci, confundi ou fui desatenta?
+5. O que vou fazer para não repetir esse erro?
+
+As perguntas 1 e 4 são o diagnóstico desta parte. As perguntas 2, 3 e 5 já preparam o tratamento, que é o assunto do próximo domingo.
+
 ## O diagnóstico da Lia
 
 Lia olhou cada questão e escreveu a causa:
@@ -55,4 +67,4 @@ Lia olhou cada questão e escreveu a causa:
 
 ## Faça agora
 
-Pegue a lista de erros e de acertos na dúvida que você separou na parte 2. Ao lado de cada questão, escreva uma das seis causas. Se ficar em dúvida entre duas causas de leitura, use as três perguntas, na ordem.
+Pegue a lista de fragilidades que você separou na parte 2. Ao lado de cada questão, escreva uma das seis causas. Se ficar em dúvida entre duas causas de leitura, use as três perguntas, na ordem.

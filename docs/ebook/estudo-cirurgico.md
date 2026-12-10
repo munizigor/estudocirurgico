@@ -100,5 +100,22 @@ Na revisão de 10/12/2026, o Rodrigo achou o tom do livro professoral demais par
 - **Forma:** uma história contada de ponta a ponta. A Lia estuda para um concurso, e o tio dela, Wilson, que é médico, mostra nos almoços de domingo que estudar se parece com cuidar de um paciente. Cada parte é um domingo e termina com um quadro "Faça agora".
 - **Regras:** as mesmas do livro e o mesmo caso de exemplo (o art. 5º), sem notas, sem referências e sem os selos de nível da pesquisa. A última página remete ao livro para quem quiser os estudos.
 - **Voz:** frases curtas, palavras do dia a dia, muitas analogias (a bula do remédio, o rosto conhecido no ônibus, a fofoca que ninguém desmente, o caminho na grama) e as falas entre aspas, sem travessão.
-- **Ilustrações:** cada parte tem uma cena da história (`g-cena-00` a `g-cena-08`, em webp), gerada pela API da OpenAI a partir de um retrato da Lia e do tio Wilson aprovado pelo Igor, para os dois ficarem iguais em todas as cenas. As cenas não têm texto. O que explica o método fica nos desenhos em SVG, os mesmos do livro, mais o caminho de cada erro (`g-caminho-do-erro`), feito pelo mesmo `desenhar.py`.
-- **Pasta:** `ebook/guia-do-aluno/`. O PDF sai com `python3 ebook/forma/montar_pdf.py --guia` e fica em `ebook/guia-do-aluno-preliminar.pdf`, com 37 páginas em A5.
+- **Ilustrações:** cada parte tem uma cena da história (`g-cena-00` a `g-cena-08`, em webp), gerada pela API da OpenAI a partir de um retrato da Lia e do tio Wilson aprovado pelo Igor, para os dois ficarem iguais em todas as cenas. As cenas não têm texto. O que explica o método fica nos desenhos em SVG, os mesmos do livro, mais três do guia feitos pelo mesmo `desenhar.py`: o ciclo de domínio do erro (`g-ciclo-de-dominio`), o caminho da teoria ao domínio (`g-teoria-ao-dominio`) e a diferença entre placar e diagnóstico (`g-placar-ou-diagnostico`).
+- **Pasta:** `ebook/guia-do-aluno/`. O PDF sai com `python3 ebook/forma/montar_pdf.py --guia` e fica em `ebook/guia-do-aluno-preliminar.pdf`, com 45 páginas em A5.
+
+### O guia segue o ciclo do Rodrigo
+
+Depois da primeira versão do guia, o Rodrigo mandou o material que ele já usa com os alunos, em cards de Instagram, e o Igor decidiu que o guia segue esse material. O guia passou a ser organizado pelo **ciclo de domínio do erro**, do Rodrigo, e usa os termos dele. O que a revisão de literatura levantou entra para conferir e detalhar cada etapa, com as datas, a certeza e os limites do método. O livro continua com os nomes médicos.
+
+| Parte do guia | Etapa do Rodrigo | O que corresponde no livro |
+| --- | --- | --- |
+| 1. O erro que se repete | da teoria ao domínio; placar ou diagnóstico | Sintomas |
+| 2. Fragilidade | fragilidade: erro, chute, insegurança e acerto sem fundamento | Exame (o erro e o acerto na dúvida) |
+| 3. Diagnóstico | as perguntas depois de cada erro | Diagnóstico (as seis causas) |
+| 4. Tratamento | corrigir o erro e lapidar o material | Tratamento |
+| 5. Confronto | outra questão, em outro dia | Novo exame |
+| 6. Revisão | a data em que cada ponto volta | Acompanhamento |
+| 7. Domínio | acertar, explicar e manter o acerto | Alta (dois acertos com certeza com uma semana entre eles) e as revisões de controle |
+| 8. A rotina | o ciclo todo dia | Receita |
+
+Os bordões dos cards (como "não conte erros, corrija erros") não entram no texto, porque o guia segue as regras de escrita do projeto. Os desenhos que o guia divide com o livro mantêm os nomes do livro, e o texto do guia explica a correspondência na parte 7.

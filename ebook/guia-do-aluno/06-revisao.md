@@ -1,4 +1,4 @@
-# 6. O acompanhamento: quando cada ponto volta
+# 6. Revisão: quando cada ponto volta
 
 Antes de conhecer o método, Lia tinha uma lista de revisão. Toda sexta-feira, ela revisava todos os assuntos que já tinha errado. Na primeira semana, deu certo. Na quarta semana, a lista tinha sessenta itens, e a sexta-feira inteira ia embora com ela. Na quinta semana, Lia desistiu da lista.
 
@@ -14,7 +14,7 @@ No método, cada ponto volta numa data que depende do último resultado dele:
 | --- | --- |
 | Erro ou acerto na dúvida | No dia seguinte |
 | Primeiro acerto com certeza depois disso | Sete dias depois |
-| Segundo acerto com certeza, pelo menos sete dias depois do primeiro | O ponto recebe alta (parte 7) |
+| Segundo acerto com certeza, pelo menos sete dias depois do primeiro | O ponto chega ao domínio (parte 7) |
 
 Qualquer erro ou acerto na dúvida, em qualquer momento, faz o ponto voltar no dia seguinte e recomeçar o caminho. E todo erro que aparece numa revisão recebe diagnóstico e tratamento, como um erro novo.
 
@@ -26,7 +26,7 @@ Qualquer erro ou acerto na dúvida, em qualquer momento, faz o ponto voltar no d
 
 ## Dois erros seguidos: volta à teoria
 
-Às vezes, um ponto erra no novo exame e erra de novo no dia seguinte. Wilson explicou o que fazer. "Se o remédio falhou duas vezes seguidas, eu não dou a terceira dose do mesmo remédio. Eu examino o paciente de novo, com mais cuidado."
+Às vezes, um ponto erra no confronto e erra de novo no dia seguinte. Wilson explicou o que fazer. "Se o remédio falhou duas vezes seguidas, eu não dou a terceira dose do mesmo remédio. Eu examino o paciente de novo, com mais cuidado."
 
 No estudo, dois erros seguidos no mesmo ponto mandam você de volta à teoria. Você para de fazer questões desse ponto, estuda o assunto de novo na fonte e só volta às questões no dia seguinte. O acerto na dúvida não conta como erro nessa regra.
 
@@ -36,7 +36,7 @@ Com o tempo, alguns dias vão ter mais retornos do que você consegue fazer com 
 
 ## A agenda da Lia
 
-Chame de dia 1 o dia do primeiro erro e do tratamento, e de dia 2 o dia do novo exame. A agenda da Lia ficou assim:
+Chame de dia 1 o dia do primeiro erro e do tratamento, e de dia 2 o dia do confronto. A agenda da Lia ficou assim:
 
 | Ponto | Resultado no dia 2 | Próximo retorno |
 | --- | --- | --- |
@@ -48,4 +48,4 @@ No dia 3, o direito de reunião voltou com mais uma questão diferente. Desta ve
 
 ## Faça agora
 
-Depois de cada novo exame, marque a data do próximo retorno de cada ponto pela tabela da agenda. Se usar o caderno digital, ele marca as datas sozinho. Comece cada dia pelos retornos marcados para aquele dia, até o limite de 15.
+Depois de cada confronto, marque a data do próximo retorno de cada ponto pela tabela da agenda. Se usar o caderno digital, ele marca as datas sozinho. Comece cada dia pelos retornos marcados para aquele dia, até o limite de 15.

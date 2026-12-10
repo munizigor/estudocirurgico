@@ -1,4 +1,4 @@
-# 4. O tratamento: a receita vai para o seu material
+# 4. Tratamento: corrigir o erro e lapidar o material
 
 No domingo seguinte, Lia contou que já sabia a causa de cada erro. "E agora, tio? Qual é o remédio?"
 
@@ -8,9 +8,11 @@ Lia confessou que muitas vezes olhava só a letra do gabarito e seguia em frente
 
 A regra ficou assim: Lia lê o comentário da questão até conseguir dizer, com as próprias palavras, por que o gabarito é aquele.
 
-## Um remédio para cada causa
+## O material como organismo vivo
 
-Depois, cada causa recebe o seu remédio. E o remédio vai escrito no material onde a Lia estuda, seja o resumo, o caderno ou a apostila.
+Depois, cada causa recebe o seu remédio. E o remédio vai escrito no material onde a Lia estuda, seja a lei, o resumo, o PDF ou a apostila. Wilson comparou o material a um corpo vivo. "Ele não fica igual do começo ao fim da preparação. As questões mostram o que está faltando, o que ainda não foi consolidado, as exceções importantes, as pegadinhas da banca e os pontos que você continua esquecendo. É assim que o material evolui."
+
+Para cada fragilidade, Lia passou a perguntar se o conteúdo estava no material dela. Se não estava, ela acrescentava. Se estava, ela destacava o trecho e deixava claro o que tinha enganado. Isso se chama lapidar o material.
 
 "Por que no meu material?", perguntou Lia.
 
@@ -21,21 +23,21 @@ Depois, cada causa recebe o seu remédio. E o remédio vai escrito no material o
 | Causa | O remédio que vai para o seu material |
 | --- | --- |
 | Não sabia | Estudar o ponto na fonte, antes de fazer mais questões dele |
-| Esqueci | Um cartão com a pergunta na frente e a resposta no verso |
+| Esqueci | Um flashcard, com a pergunta na frente e a resposta no verso |
 | Confundi | As duas coisas parecidas lado a lado, com a diferença entre elas |
 | Interpretei mal | A frase ou a palavra que confundiu você |
-| Pegadinha | A palavra que a banca trocou e o que ela fez com essa palavra |
+| Pegadinha | A palavra que a banca trocou e o que ela fez com essa palavra, marcada também na lei |
 | Desatenção | A armadilha e o cuidado que evita cair nela, como sublinhar o "incorreta" |
 
 [ilustração 04-resumo-com-receitas: uma página de resumo com três receitas presas nos trechos certos, uma para confundi, uma para pegadinha e uma para esqueci.]
 
 ## Os remédios da Lia
 
-Lia escreveu três receitas no próprio resumo:
+Lia lapidou o próprio resumo com três receitas e marcou na lei a palavra "aviso", do direito de reunião:
 
 - **Questão 1, confundi.** As duas listas lado a lado: "Caput do art. 5º: vida, liberdade, igualdade, segurança e propriedade. Art. 6º: educação, saúde, alimentação, trabalho, moradia, transporte, lazer, segurança e outros. A saúde só está no art. 6º."
 - **Questão 2, pegadinha.** "Reunião: basta avisar antes. Não precisa de autorização. A banca troca 'aviso' por 'autorização'."
-- **Questão 3, esqueci.** Um cartão. Na frente: "O que a Constituição exige para dissolver uma associação à força? E para suspender as atividades dela?" No verso: "Para dissolver, decisão judicial com trânsito em julgado. Para suspender, só decisão judicial."
+- **Questão 3, esqueci.** Um flashcard. Na frente: "O que a Constituição exige para dissolver uma associação à força? E para suspender as atividades dela?" No verso: "Para dissolver, decisão judicial com trânsito em julgado. Para suspender, só decisão judicial."
 
 ## O erro com certeza
 
@@ -43,16 +45,16 @@ Lia lembrou do mapa errado. "E a questão 1, que eu errei com certeza?"
 
 "Esse erro tem uma coisa curiosa. Os pesquisadores descobriram que ele é corrigido com mais facilidade do que o erro na dúvida. Uma explicação é o susto: quando você descobre que estava errada sobre algo de que tinha certeza, você presta mais atenção na resposta certa. Só que, se um dia você esquecer a resposta certa, a ideia errada antiga é a que mais volta."
 
-Por isso o erro com certeza recebe um destaque na ficha e precisa voltar num novo exame, para conferir se a correção ficou.
+Por isso o erro com certeza recebe um destaque na ficha e precisa voltar num confronto, para conferir se a correção ficou.
 
 [ilustração 04-prontuario-com-dois-erros: a ficha com dois erros. O erro com certeza aparece destacado em vermelho, com o aviso "atenção especial e novo exame".]
 
 ## Faça agora
 
-Para cada erro e cada acerto na dúvida do dia:
+Para cada fragilidade do dia:
 
 1. leia a explicação até conseguir dizer por que o gabarito é aquele;
-2. escreva no seu material o remédio que a causa pede;
+2. lapide o seu material com o remédio que a causa pede, seja na marcação da lei, no resumo, num flashcard ou no caderno de erros;
 3. marque com um destaque os erros que você cometeu com certeza.
 
 No caderno digital, o ponto fica na lista "falta tratar" até você contar o que mudou no seu material.
